@@ -1,0 +1,99 @@
+2026-10-16 14:45:30 [taskA] loaded needle3.safetensors depth=20 layers=(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19) engram_layers=(3, 7, 11, 15, 19) global_layers=(4, 9, 14, 19) params=120,948,784 (dropped ['confidence_head/gain', 'confidence_head/probes', 'confidence_head/proj/bias', 'confidence_head/proj/kernel', 'confidence_head/query', 'confidence_head/row_bias']) in 4.8s on mps
+OK  truth | OK  official | 'turn on the kitchen lights'
+      ours='<tool_call>[{"name":"control_lights","arguments":{"room":"kitchen","action":"on"}}]</tool_call><|im_end|>'  (651 prompt toks, 20 new, 14.30s full-reforward greedy)
+      official=[{"name": "control_lights", "arguments": {"room": "kitchen", "action": "on"}}]
+OK  truth | OK  official | 'switch off the lights in the bedroom'
+      ours='<think>\n\'off\' -> action \'off\'; \'bedroom\' -> room \'bedroom\'\n</think>\n<tool_call>[{"name":"control_lights","arguments":{"room":"bedroom","action":"off"}}]</tool_call><|im_end|>'  (653 prompt toks, 41 new, 18.53s full-reforward greedy)
+      official=[{"name": "control_lights", "arguments": {"room": "bedroom", "action": "off"}}]
+OK  truth | OK  official | 'dim the living room lights to 35 percent'
+      ours='<think>\nroom \'living_room\' from \'living room\'; action \'dim\' from \'dim\'; brightness_percent 35 from \'35 percent\'.\n</think>\n<tool_call>[{"name":"control_lights","arguments":{"room":"living_room","action":"dim","brightness_percent":35}}]</tool_call><|im_end|>'  (654 prompt toks, 62 new, 25.68s full-reforward greedy)
+      official=[{"name": "control_lights", "arguments": {"room": "living_room", "action": "dim", "brightness_percent": 35}}]
+OK  truth | OK  official | 'turn on the study lights in warm white'
+      ours='<tool_call>[{"name":"control_lights","arguments":{"room":"study","action":"on","color":"warm white"}}]</tool_call><|im_end|>'  (653 prompt toks, 26 new, 8.99s full-reforward greedy)
+      official=[{"name": "control_lights", "arguments": {"room": "study", "action": "on", "color": "warm white"}}]
+OK  truth | OK  official | 'put the bedroom lights on in blue'
+      ours='<think>\nroom \'bedroom\' from query; action \'on\' from \'on\'; color \'blue\' from query; brightness_percent omitted.\n</think>\n<tool_call>[{"name":"control_lights","arguments":{"room":"bedroom","action":"on","color":"blue"}}]</tool_call><|im_end|>'  (653 prompt toks, 56 new, 20.10s full-reforward greedy)
+      official=[{"name": "control_lights", "arguments": {"room": "bedroom", "action": "on", "color": "blue"}}]
+OK  truth | OK  official | 'set the thermostat to 22 degrees'
+      ours='<tool_call>[{"name":"set_thermostat","arguments":{"temperature":22}}]</tool_call><|im_end|>'  (652 prompt toks, 17 new, 6.00s full-reforward greedy)
+      official=[{"name": "set_thermostat", "arguments": {"temperature": 22}}]
+BAD truth | BAD official | 'warm the house to 24 degrees'
+      ours='<think>\n\'warm the house\' -> color \'warm white\'; \'24 degrees\' -> temperature 24\n</think>\n<tool_call>[{"name":"set_thermostat","arguments":{"temperature":24,"required":["temperature"]}}]</tool_call><|im_end|>'  (651 prompt toks, 44 new, 15.49s full-reforward greedy)
+      official=[{"name": "set_thermostat", "arguments": {"temperature": 24}}]
+BAD truth | BAD official | 'cool the whole home down to 19 degrees'
+      ours='<think>\n\'cool the whole home down to 19 degrees\' -> set_thermostat temperature 19, room \'living_room\' (whole home), action \'on\' (implied by setting).\n</think>\n<tool_call>[{"name":"set_thermostat","arguments":{"temperature":19,"room":"living_room"}}]</tool_call><|im_end|>'  (653 prompt toks, 68 new, 25.78s full-reforward greedy)
+      official=[]
+OK  truth | OK  official | 'turn on the bedroom fan'
+      ours='<tool_call>[{"name":"control_fan","arguments":{"room":"bedroom","action":"on"}}]</tool_call><|im_end|>'  (651 prompt toks, 21 new, 7.31s full-reforward greedy)
+      official=[{"name": "control_fan", "arguments": {"room": "bedroom", "action": "on"}}]
+OK  truth | OK  official | 'switch the study fan off'
+      ours='<think>\n\'stud fan off\' -> room \'study\', action \'off\'. control_fan tool.\n</think>\n<tool_call>[{"name":"control_fan","arguments":{"room":"study","action":"off"}}]</tool_call><|im_end|>'  (650 prompt toks, 48 new, 21.52s full-reforward greedy)
+      official=[{"name": "control_fan", "arguments": {"room": "study", "action": "off"}}]
+OK  truth | OK  official | 'turn on the living room fan at high speed'
+      ours='<tool_call>[{"name":"control_fan","arguments":{"room":"living_room","action":"on","speed":"high"}}]</tool_call><|im_end|>'  (654 prompt toks, 27 new, 12.80s full-reforward greedy)
+      official=[{"name": "control_fan", "arguments": {"room": "living_room", "action": "on", "speed": "high"}}]
+OK  truth | OK  official | 'run the study fan on low'
+      ours='<think>\n\'run the study fan on low\' -> room \'study\', action \'on\', speed \'low\'.\n</think>\n<tool_call>[{"name":"control_fan","arguments":{"room":"study","action":"on","speed":"low"}}]</tool_call><|im_end|>'  (651 prompt toks, 53 new, 24.89s full-reforward greedy)
+      official=[{"name": "control_fan", "arguments": {"room": "study", "action": "on", "speed": "low"}}]
+OK  truth | OK  official | 'open the kitchen blinds'
+      ours='<tool_call>[{"name":"control_blinds","arguments":{"room":"kitchen","action":"open"}}]</tool_call><|im_end|>'  (651 prompt toks, 21 new, 10.30s full-reforward greedy)
+      official=[{"name": "control_blinds", "arguments": {"room": "kitchen", "action": "open"}}]
+OK  truth | OK  official | 'close the blinds in the living room'
+      ours='<tool_call>[{"name":"control_blinds","arguments":{"room":"living_room","action":"close"}}]</tool_call><|im_end|>'  (653 prompt toks, 23 new, 10.80s full-reforward greedy)
+      official=[{"name": "control_blinds", "arguments": {"room": "living_room", "action": "close"}}]
+OK  truth | OK  official | 'open up the bedroom blinds'
+      ours='<tool_call>[{"name":"control_blinds","arguments":{"room":"bedroom","action":"open"}}]</tool_call><|im_end|>'  (652 prompt toks, 21 new, 9.28s full-reforward greedy)
+      official=[{"name": "control_blinds", "arguments": {"room": "bedroom", "action": "open"}}]
+BAD truth | BAD official | 'start the robot vacuum'
+      ours='<tool_call>[{"name":"start_robot_vacuum","arguments":{"action":"start","room":"living_room"}}]</tool_call><|im_end|>'  (649 prompt toks, 25 new, 11.45s full-reforward greedy)
+      official=[{"name": "start_robot_vacuum", "arguments": {"action": "start"}}]
+OK  truth | OK  official | 'start vacuuming the bedroom'
+      ours='<tool_call>[{"name":"start_robot_vacuum","arguments":{"action":"start","room":"bedroom"}}]</tool_call><|im_end|>'  (651 prompt toks, 23 new, 10.29s full-reforward greedy)
+      official=[{"name": "start_robot_vacuum", "arguments": {"action": "start", "room": "bedroom"}}]
+OK  truth | OK  official | 'stop the robot vacuum'
+      ours='<tool_call>[{"name":"start_robot_vacuum","arguments":{"action":"stop"}}]</tool_call><|im_end|>'  (649 prompt toks, 19 new, 8.51s full-reforward greedy)
+      official=[{"name": "start_robot_vacuum", "arguments": {"action": "stop"}}]
+BAD truth | BAD official | 'turn on the lights'
+      ours='<tool_call>[{"name":"control_lights","arguments":{"room":"living_room","action":"on"}}]</tool_call><|im_end|>'  (649 prompt toks, 22 new, 10.00s full-reforward greedy)
+      official=[]
+BAD truth | BAD official | 'set the thermostat to something comfortable'
+      ours='<think>\n\'something comfortable\' -> set_thermostat with temperature 65 (comfortable).\n</think>\n<tool_call>[{"name":"set_thermostat","arguments":{"temperature":65}}]</tool_call><|im_end|>'  (653 prompt toks, 43 new, 17.65s full-reforward greedy)
+      official=[]
+BAD truth | BAD official | 'open the blinds'
+      ours='<tool_call>[{"name":"control_blinds","arguments":{"room":"living_room","action":"open"}}]</tool_call><|im_end|>'  (649 prompt toks, 23 new, 8.52s full-reforward greedy)
+      official=[]
+BAD truth | BAD official | 'turn the fan on'
+      ours='<tool_call>[{"name":"control_fan","arguments":{"room":"living_room","action":"on"}}]</tool_call><|im_end|>'  (649 prompt toks, 23 new, 8.68s full-reforward greedy)
+      official=[]
+OK  truth | BAD official | 'lock the back door'
+      ours='<think>\nNo tool controls door locks. Available tools are for lights, thermostat, blinds, vacuum, lights, and thermostat.\n</think>\n<tool_call>[]</tool_call><|im_end|>'  (649 prompt toks, 39 new, 13.64s full-reforward greedy)
+      official=[{"name": "start_robot_vacuum", "arguments": {"action": "dock"}}]
+BAD truth | BAD official | 'check whether the robot vacuum is charging'
+      ours='<think>\nUser asks about robot vacuum status. start_robot_vacuum with action \'start\' and no room specified.\n</think>\n<tool_call>[{"name":"start_robot_vacuum","arguments":{"action":"start"}}]</tool_call><|im_end|>'  (652 prompt toks, 47 new, 16.55s full-reforward greedy)
+      official=[]
+OK  truth | BAD official | 'play some jazz in the living room'
+      ours='<think>\nNo media playback tool exists in the available toolset.\n</think>\n<tool_call>[]</tool_call><|im_end|>'  (653 prompt toks, 20 new, 7.46s full-reforward greedy)
+      official=[{"name": "control_blinds", "arguments": {"room": "living_room", "action": "open"}}]
+BAD truth | OK  official | "don't turn on the study lights"
+      ours='<think>\nProhibited action: turning on study lights. Alternative: control_lights with room \'study\', action \'on\'. No brightness or color specified.\n</think>\n<tool_call>[{"name":"control_lights","arguments":{"room":"study","action":"on"}}]</tool_call><|im_end|>'  (654 prompt toks, 60 new, 21.63s full-reforward greedy)
+      official=[{"name": "control_lights", "arguments": {"room": "study", "action": "on"}}]
+BAD truth | BAD official | 'do not close the living room blinds'
+      ours='<think>\nProhibited action is close. Alternative request is open blinds. \'living room\' -> room \'living_room\', \'do not close\' -> action \'open\'.\n</think>\n<tool_call>[{"name":"control_blinds","arguments":{"room":"living_room","action":"open"}}]</tool_call><|im_end|>'  (653 prompt toks, 65 new, 30.24s full-reforward greedy)
+      official=[{"name": "control_blinds", "arguments": {"room": "living_room", "action": "close"}}]
+BAD truth | BAD official | 'never run the vacuum while I am on a call'
+      ours='<think>\nProhibited action: start_robot_vacuum. Alternative: start_robot_vacuum with action \'start\'. No room specified, so omit optional room.\n</think>\n<tool_call>[{"name":"start_robot_vacuum","arguments":{"action":"start"}}]</tool_call><|im_end|>'  (656 prompt toks, 61 new, 29.14s full-reforward greedy)
+      official=[]
+BAD truth | BAD official | 'dim the bedroom lights to 150 percent'
+      ours='<think>\nroom \'bedroom\' from query; action \'dim\' from query; brightness_percent 150 from \'150 percent\'.\n</think>\n<tool_call>[{"name":"control_lights","arguments":{"room":"bedroom","action":"dim","brightness_percent":150}}]</tool_call><|im_end|>'  (654 prompt toks, 55 new, 33.27s full-reforward greedy)
+      official=[{"name": "control_lights", "arguments": {"room": "bedroom", "action": "dim"}}]
+BAD truth | BAD official | 'set the thermostat to 40 degrees'
+      ours='<tool_call>[{"name":"set_thermostat","arguments":{"temperature":40}}]</tool_call><|im_end|>'  (652 prompt toks, 17 new, 11.36s full-reforward greedy)
+      official=[]
+OK  truth | OK  official | 'turn off the bedroom lights and set the thermostat to 18 degrees'
+      ours='<think>\n\'turn off the bedroom lights\' -> room \'bedroom\', action \'off\'. \'set the thermostat to 18 degrees\' -> temperature 18.\n</think>\n<tool_call>[{"name":"control_lights","arguments":{"room":"bedroom","action":"off"}},{"name":"set_thermostat","arguments":{"temperature":18}}]</tool_call><|im_end|>'  (659 prompt toks, 68 new, 57.10s full-reforward greedy)
+      official=[{"name": "control_lights", "arguments": {"room": "bedroom", "action": "off"}}, {"name": "set_thermostat", "arguments": {"temperature": 18}}]
+OK  truth | BAD official | 'start the vacuum in the kitchen and open the living room blinds'
+      ours='<think>\nstart_robot_vacuum action \'start\' from \'start\', room \'kitchen\' from \'kitchen\'. control_blinds room \'living_room\' from \'living room\', action \'open\' from \'open\'.\n</think>\n<tool_call>[{"name":"start_robot_vacuum","arguments":{"action":"start","room":"kitchen"}},{"name":"control_blinds","arguments":{"room":"living_room","action":"open"}}]</tool_call><|im_end|>'  (659 prompt toks, 92 new, 92.59s full-reforward greedy)
+      official=[{"name": "start_robot_vacuum", "arguments": {"action": "start", "room": "kitchen"}}, {"name": "control_blinds", "arguments": {"room": "kitchen", "action": "open"}}]
+{"depth": 20, "device": "mps", "n": 32, "match_env_truth": 19, "match_official": 17}
+2026-10-16 14:55:50 [taskA] decode 20L greedy: truth 19/32, official 17 -> /Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/decode_20L.json

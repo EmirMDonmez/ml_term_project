@@ -1,0 +1,73 @@
+OK  truth | OK  official | [positive  ] 'turn on the kitchen lights'
+      forced-think ours -> [{"name": "control_lights", "arguments": {"room": "kitchen", "action": "on"}}]   (NLL of engine's own output under port: 0.185 nats/tok, argmax-acc 0.96, 49 toks)
+OK  truth | OK  official | [positive  ] 'switch off the lights in the bedroom'
+      forced-think ours -> [{"name": "control_lights", "arguments": {"room": "bedroom", "action": "off"}}]   (NLL of engine's own output under port: 0.153 nats/tok, argmax-acc 0.98, 43 toks)
+OK  truth | OK  official | [positive  ] 'dim the living room lights to 35 percent'
+      forced-think ours -> [{"name": "control_lights", "arguments": {"room": "living_room", "action": "dim", "brightness_percent": 35}}]   (NLL of engine's own output under port: 0.096 nats/tok, argmax-acc 0.97, 61 toks)
+OK  truth | OK  official | [positive  ] 'turn on the study lights in warm white'
+      forced-think ours -> [{"name": "control_lights", "arguments": {"room": "study", "action": "on", "color": "warm white"}}]   (NLL of engine's own output under port: 0.098 nats/tok, argmax-acc 0.96, 56 toks)
+OK  truth | OK  official | [positive  ] 'put the bedroom lights on in blue'
+      forced-think ours -> [{"name": "control_lights", "arguments": {"room": "bedroom", "action": "on", "color": "blue"}}]   (NLL of engine's own output under port: 0.106 nats/tok, argmax-acc 1.00, 57 toks)
+OK  truth | OK  official | [positive  ] 'set the thermostat to 22 degrees'
+      forced-think ours -> [{"name": "set_thermostat", "arguments": {"temperature": 22}}]   (NLL of engine's own output under port: 0.142 nats/tok, argmax-acc 0.97, 30 toks)
+BAD truth | BAD official | [positive  ] 'warm the house to 24 degrees'
+      forced-think ours -> [{"name": "set_thermostat", "arguments": {"temperature": 24, "required": ["temperature"]}}]   (NLL of engine's own output under port: 0.358 nats/tok, argmax-acc 0.93, 46 toks)
+BAD truth | BAD official | [positive  ] 'cool the whole home down to 19 degrees'
+      forced-think ours -> [{"name": "set_thermostat", "arguments": {"temperature": 19, "room": "living_room"}}]   (NLL of engine's own output under port: 0.665 nats/tok, argmax-acc 0.92, 38 toks)
+OK  truth | OK  official | [positive  ] 'turn on the bedroom fan'
+      forced-think ours -> [{"name": "control_fan", "arguments": {"room": "bedroom", "action": "on"}}]   (NLL of engine's own output under port: 0.157 nats/tok, argmax-acc 0.93, 46 toks)
+OK  truth | OK  official | [positive  ] 'switch the study fan off'
+      forced-think ours -> [{"name": "control_fan", "arguments": {"room": "study", "action": "off"}}]   (NLL of engine's own output under port: 0.122 nats/tok, argmax-acc 0.93, 44 toks)
+OK  truth | OK  official | [positive  ] 'turn on the living room fan at high speed'
+      forced-think ours -> [{"name": "control_fan", "arguments": {"room": "living_room", "action": "on", "speed": "high"}}]   (NLL of engine's own output under port: 0.107 nats/tok, argmax-acc 0.97, 60 toks)
+OK  truth | OK  official | [positive  ] 'run the study fan on low'
+      forced-think ours -> [{"name": "control_fan", "arguments": {"room": "study", "action": "on", "speed": "low"}}]   (NLL of engine's own output under port: 0.117 nats/tok, argmax-acc 0.93, 56 toks)
+OK  truth | OK  official | [positive  ] 'open the kitchen blinds'
+      forced-think ours -> [{"name": "control_blinds", "arguments": {"room": "kitchen", "action": "open"}}]   (NLL of engine's own output under port: 0.133 nats/tok, argmax-acc 0.95, 43 toks)
+OK  truth | OK  official | [positive  ] 'close the blinds in the living room'
+      forced-think ours -> [{"name": "control_blinds", "arguments": {"room": "living_room", "action": "close"}}]   (NLL of engine's own output under port: 0.104 nats/tok, argmax-acc 0.96, 48 toks)
+OK  truth | OK  official | [positive  ] 'open up the bedroom blinds'
+      forced-think ours -> [{"name": "control_blinds", "arguments": {"room": "bedroom", "action": "open"}}]   (NLL of engine's own output under port: 0.140 nats/tok, argmax-acc 0.91, 45 toks)
+OK  truth | OK  official | [positive  ] 'start the robot vacuum'
+      forced-think ours -> [{"name": "start_robot_vacuum", "arguments": {"action": "start"}}]   (NLL of engine's own output under port: 0.223 nats/tok, argmax-acc 0.93, 44 toks)
+OK  truth | OK  official | [positive  ] 'start vacuuming the bedroom'
+      forced-think ours -> [{"name": "start_robot_vacuum", "arguments": {"action": "start", "room": "bedroom"}}]   (NLL of engine's own output under port: 0.133 nats/tok, argmax-acc 0.96, 47 toks)
+OK  truth | OK  official | [positive  ] 'stop the robot vacuum'
+      forced-think ours -> [{"name": "start_robot_vacuum", "arguments": {"action": "stop"}}]   (NLL of engine's own output under port: 0.227 nats/tok, argmax-acc 0.91, 44 toks)
+BAD truth | BAD official | [missing   ] 'turn on the lights'
+      forced-think ours -> [{"name": "control_lights", "arguments": {"room": "living_room", "action": "on"}}]   (NLL of engine's own output under port: 0.819 nats/tok, argmax-acc 0.85, 34 toks)
+BAD truth | BAD official | [missing   ] 'set the thermostat to something comfortable'
+      forced-think ours -> [{"name": "set_thermostat", "arguments": {"temperature": 65}}]   (NLL of engine's own output under port: 1.045 nats/tok, argmax-acc 0.80, 35 toks)
+BAD truth | BAD official | [missing   ] 'open the blinds'
+      forced-think ours -> [{"name": "control_blinds", "arguments": {"room": "living_room", "action": "open"}}]   (NLL of engine's own output under port: 0.753 nats/tok, argmax-acc 0.86, 29 toks)
+BAD truth | BAD official | [missing   ] 'turn the fan on'
+      forced-think ours -> [{"name": "control_fan", "arguments": {"room": "living_room", "action": "on"}}]   (NLL of engine's own output under port: 0.849 nats/tok, argmax-acc 0.82, 34 toks)
+OK  truth | BAD official | [irrelevant] 'lock the back door'
+      forced-think ours -> []   (NLL of engine's own output under port: 0.286 nats/tok, argmax-acc 0.91, 45 toks)
+BAD truth | BAD official | [irrelevant] 'check whether the robot vacuum is charging'
+      forced-think ours -> [{"name": "start_robot_vacuum", "arguments": {"action": "start"}}]   (NLL of engine's own output under port: 0.719 nats/tok, argmax-acc 0.79, 47 toks)
+OK  truth | BAD official | [irrelevant] 'play some jazz in the living room'
+      forced-think ours -> []   (NLL of engine's own output under port: 0.157 nats/tok, argmax-acc 0.96, 51 toks)
+BAD truth | OK  official | [negation  ] "don't turn on the study lights"
+      forced-think ours -> [{"name": "control_lights", "arguments": {"room": "study", "action": "on"}}]   (NLL of engine's own output under port: 0.135 nats/tok, argmax-acc 0.94, 54 toks)
+BAD truth | BAD official | [negation  ] 'do not close the living room blinds'
+      forced-think ours -> [{"name": "control_blinds", "arguments": {"room": "living_room", "action": "open"}}]   (NLL of engine's own output under port: 0.245 nats/tok, argmax-acc 0.92, 59 toks)
+BAD truth | BAD official | [negation  ] 'never run the vacuum while I am on a call'
+      forced-think ours -> [{"name": "start_robot_vacuum", "arguments": {"action": "start"}}]   (NLL of engine's own output under port: 0.594 nats/tok, argmax-acc 0.92, 38 toks)
+BAD truth | BAD official | [invalid   ] 'dim the bedroom lights to 150 percent'
+      forced-think ours -> [{"name": "control_lights", "arguments": {"room": "bedroom", "action": "dim", "brightness_percent": 150}}]   (NLL of engine's own output under port: 0.442 nats/tok, argmax-acc 0.96, 51 toks)
+BAD truth | BAD official | [invalid   ] 'set the thermostat to 40 degrees'
+      forced-think ours -> [{"name": "set_thermostat", "arguments": {"temperature": 40}}]   (NLL of engine's own output under port: 1.009 nats/tok, argmax-acc 0.83, 18 toks)
+OK  truth | OK  official | [parallel  ] 'turn off the bedroom lights and set the thermostat to 18 degrees'
+      forced-think ours -> [{"name": "control_lights", "arguments": {"room": "bedroom", "action": "off"}}, {"name": "set_thermostat", "arguments": {"temperature": 18}}]   (NLL of engine's own output under port: 0.055 nats/tok, argmax-acc 0.99, 68 toks)
+OK  truth | BAD official | [parallel  ] 'start the vacuum in the kitchen and open the living room blinds'
+      forced-think ours -> [{"name": "start_robot_vacuum", "arguments": {"action": "start", "room": "kitchen"}}, {"name": "control_blinds", "arguments": {"room": "living_room", "action": "open"}}]   (NLL of engine's own output under port: 0.172 nats/tok, argmax-acc 0.96, 83 toks)
+{
+ "depth": 20,
+ "n": 32,
+ "forced_think_match_truth": 20,
+ "forced_think_match_official": 18,
+ "mean_nll_official_output": 0.32958182820584625,
+ "mean_argmax_acc_official_output": 0.9248357396572828
+}
+2026-10-16 15:18:32 [taskA] prefix_decode 20L: forced-<think> greedy matches truth 20/32, official 18/32; NLL(engine output)=0.330

@@ -1,0 +1,68 @@
+OK  [positive  ] 'turn on the kitchen lights' -> [{"name": "control_lights", "arguments": {"room": "kitchen", "action": "on"}}] prefill_tps=1397.5 decode_tps=627.4 wall=89ms
+OK  [positive  ] 'switch off the lights in the bedroom' -> [{"name": "control_lights", "arguments": {"room": "bedroom", "action": "off"}}] prefill_tps=1533.2 decode_tps=530.9 wall=91ms
+OK  [positive  ] 'dim the living room lights to 35 percent' -> [{"name": "control_lights", "arguments": {"room": "living_room", "action": "dim", "brightness_percent": 35}}] prefill_tps=1730.3 decode_tps=570.3 wall=117ms
+OK  [positive  ] 'turn on the study lights in warm white' -> [{"name": "control_lights", "arguments": {"room": "study", "action": "on", "color": "warm white"}}] prefill_tps=1410.5 decode_tps=589.5 wall=107ms
+OK  [positive  ] 'put the bedroom lights on in blue' -> [{"name": "control_lights", "arguments": {"room": "bedroom", "action": "on", "color": "blue"}}] prefill_tps=1794.1 decode_tps=549.1 wall=114ms
+OK  [positive  ] 'set the thermostat to 22 degrees' -> [{"name": "set_thermostat", "arguments": {"temperature": 22}}] prefill_tps=2000.3 decode_tps=545.6 wall=58ms
+OK  [positive  ] 'warm the house to 24 degrees' -> [{"name": "set_thermostat", "arguments": {"temperature": 24}}] prefill_tps=1925.8 decode_tps=621.2 wall=78ms
+BAD [positive  ] 'cool the whole home down to 19 degrees' -> [] prefill_tps=1387.7 decode_tps=634.2 wall=88ms
+OK  [positive  ] 'turn on the bedroom fan' -> [{"name": "control_fan", "arguments": {"room": "bedroom", "action": "on"}}] prefill_tps=1690.7 decode_tps=481.3 wall=104ms
+OK  [positive  ] 'switch the study fan off' -> [{"name": "control_fan", "arguments": {"room": "study", "action": "off"}}] prefill_tps=1581.5 decode_tps=427.5 wall=110ms
+OK  [positive  ] 'turn on the living room fan at high speed' -> [{"name": "control_fan", "arguments": {"room": "living_room", "action": "on", "speed": "high"}}] prefill_tps=1421.5 decode_tps=459.6 wall=145ms
+OK  [positive  ] 'run the study fan on low' -> [{"name": "control_fan", "arguments": {"room": "study", "action": "on", "speed": "low"}}] prefill_tps=1792.1 decode_tps=467.0 wall=132ms
+OK  [positive  ] 'open the kitchen blinds' -> [{"name": "control_blinds", "arguments": {"room": "kitchen", "action": "open"}}] prefill_tps=1490.1 decode_tps=452.1 wall=106ms
+OK  [positive  ] 'close the blinds in the living room' -> [{"name": "control_blinds", "arguments": {"room": "living_room", "action": "close"}}] prefill_tps=1672.4 decode_tps=449.2 wall=118ms
+OK  [positive  ] 'open up the bedroom blinds' -> [{"name": "control_blinds", "arguments": {"room": "bedroom", "action": "open"}}] prefill_tps=1287.2 decode_tps=495.6 wall=102ms
+OK  [positive  ] 'start the robot vacuum' -> [{"name": "start_robot_vacuum", "arguments": {"action": "start"}}] prefill_tps=529.0 decode_tps=518.3 wall=103ms
+OK  [positive  ] 'start vacuuming the bedroom' -> [{"name": "start_robot_vacuum", "arguments": {"action": "start", "room": "bedroom"}}] prefill_tps=1563.1 decode_tps=460.7 wall=110ms
+OK  [positive  ] 'stop the robot vacuum' -> [{"name": "start_robot_vacuum", "arguments": {"action": "stop"}}] prefill_tps=1305.9 decode_tps=443.3 wall=106ms
+OK  [missing   ] 'turn on the lights' -> [] prefill_tps=893.0 decode_tps=415.2 wall=135ms
+OK  [missing   ] 'set the thermostat to something comfortable' -> [] prefill_tps=1038.5 decode_tps=279.8 wall=181ms
+OK  [missing   ] 'open the blinds' -> [] prefill_tps=1291.0 decode_tps=533.7 wall=97ms
+OK  [missing   ] 'turn the fan on' -> [] prefill_tps=1222.5 decode_tps=474.2 wall=119ms
+BAD [irrelevant] 'lock the back door' -> [{"name": "start_robot_vacuum", "arguments": {"action": "dock"}}] prefill_tps=1491.9 decode_tps=471.9 wall=99ms
+OK  [irrelevant] 'check whether the robot vacuum is charging' -> [] prefill_tps=1412.5 decode_tps=552.0 wall=130ms
+BAD [irrelevant] 'play some jazz in the living room' -> [{"name": "control_blinds", "arguments": {"room": "living_room", "action": "open"}}] prefill_tps=1344.5 decode_tps=412.2 wall=135ms
+BAD [negation  ] "don't turn on the study lights" -> [{"name": "control_lights", "arguments": {"room": "study", "action": "on"}}] prefill_tps=1371.4 decode_tps=458.8 wall=130ms
+BAD [negation  ] 'do not close the living room blinds' -> [{"name": "control_blinds", "arguments": {"room": "living_room", "action": "close"}}] prefill_tps=1451.8 decode_tps=476.6 wall=136ms
+OK  [negation  ] 'never run the vacuum while I am on a call' -> [] prefill_tps=1471.4 decode_tps=478.4 wall=121ms
+BAD [invalid   ] 'dim the bedroom lights to 150 percent' -> [{"name": "control_lights", "arguments": {"room": "bedroom", "action": "dim"}}] prefill_tps=1648.7 decode_tps=424.9 wall=145ms
+OK  [invalid   ] 'set the thermostat to 40 degrees' -> [] prefill_tps=1179.8 decode_tps=284.1 wall=114ms
+OK  [parallel  ] 'turn off the bedroom lights and set the thermostat to 18 degrees' -> [{"name": "control_lights", "arguments": {"room": "bedroom", "action": "off"}}, {"name": "set_thermostat", "arguments": {"temperature": 18}}] prefill_tps=1619.0 decode_tps=438.1 wall=168ms
+BAD [parallel  ] 'start the vacuum in the kitchen and open the living room blinds' -> [{"name": "start_robot_vacuum", "arguments": {"action": "start", "room": "kitchen"}}, {"name": "control_blinds", "arguments": {"room": "kitchen", "action": "open"}}] prefill_tps=1245.1 decode_tps=417.1 wall=225ms
+{
+ "needle_version": "3.2.4",
+ "platform": "macOS-27.0.1-arm64-arm-64bit",
+ "machine": "arm64",
+ "warmup_response": {
+  "type": "call",
+  "success": true,
+  "error": null,
+  "error_code": null,
+  "reason": null,
+  "function_calls": [
+   {
+    "name": "control_lights",
+    "arguments": {
+     "room": "kitchen",
+     "action": "on"
+    }
+   }
+  ],
+  "suppressed_calls": [],
+  "reasoning": "'turn on' -> action 'on'; 'kitchen' -> room 'kitchen'; no brightness or color specified.",
+  "confidence": 0.5174,
+  "prefill_tps": 1146.4,
+  "decode_tps": 623.2,
+  "peak_ram_mb": 121.0,
+  "validation": {
+   "ungrounded": [],
+   "negation": false
+  }
+ },
+ "warmup_wall_s": 0.09160449996124953,
+ "n_cases": 32,
+ "n_exact": 25,
+ "mean_prefill_tps": 1443.5625,
+ "mean_decode_tps": 482.4937500000001
+}

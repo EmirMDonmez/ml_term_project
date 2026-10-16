@@ -1,0 +1,301 @@
+{
+ "summary": {
+  "kind": "eval",
+  "tag": "smoke_ar_pre8",
+  "mode": "ar",
+  "S": null,
+  "L": 56,
+  "depth": 8,
+  "ckpt": null,
+  "split": "gold",
+  "remask": null,
+  "wall_s": 46.228758096694946,
+  "forward_passes": 56,
+  "n": 16,
+  "exact": 0.25,
+  "names": 0.375,
+  "parse_fail": 0.5625,
+  "by_category": {
+   "positive": [
+    0.25,
+    16
+   ]
+  },
+  "token_acc": {
+   "key": [
+    0.0,
+    40
+   ],
+   "marker": [
+    0.0,
+    64
+   ],
+   "name": [
+    0.017543859649122806,
+    57
+   ],
+   "structure": [
+    0.03669724770642202,
+    109
+   ],
+   "value": [
+    0.0,
+    153
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "env_suite_0004",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<think>\namount 23 from '23'; category 'transport' from 'transport'; merchant 'transport' from 'transport'.\n</think>\n<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":23,\"category\":\"transport\",\"merchant\":\"transport\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 23,
+      "category": "transport"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0008",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<think>\namount 18.75 from '18.75'; category 'entertainment' from 'entertainment'; no merchant or description given.\n</think>\n<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":18.75,\"category\":\"entertainment\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 18.75,
+      "category": "entertainment"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0013",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<think>\namount 750 from '750 ml'; category 'water' from 'water'; no other params\n</think>\n<tool_call>[{\"name\":\"log_water_intake\",\"arguments\":{\"amount_ml\":750}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_water_intake",
+     "arguments": {
+      "amount_ml": 750
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0000",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<think>\nname 'Maya Chen' from query; no phone or email given.\n</think>\n<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Maya Chen\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Maya Chen"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0006",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<think>\namount 142.75 from '142.75'; category 'utilities' from 'utilities'; merchant 'utilities' from 'utilities'.\n</think>\n<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":142.75,\"",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 142.75,
+      "category": "utilities"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0014",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<think>\namount 500 from '500 ml'; category 'food' from 'water intake'; no other optional params\n</think>\n<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"500 ml\",\"meal_type\":\"food\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_water_intake",
+     "arguments": {
+      "amount_ml": 500
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0011",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<think>\ndescription 'oatmeal with berries' from query; meal_type 'breakfast' from 'breakfast'; no other optional params\n</think>\n<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"oatmeal with berries\",\"meal_type\":\"breakfast",
+   "gold": [
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "oatmeal with berries",
+      "meal_type": "breakfast"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0010",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<think>\n'lunch' -> meal_type 'lunch'; 'lunch' -> description 'lunch'; 'leftover pad thai' -> description 'leftover pad thai'\n</think>\n<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description",
+   "gold": [
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "leftover pad thai",
+      "meal_type": "lunch"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0003",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<think>\nname 'Tomás Rivera' from query; no phone or email given.\n</think>\n<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Tomás Rivera\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Tomás Rivera"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0009",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<think>\ndescription 'grilled salmon with rice' from query; meal_type 'dinner' from 'grilled salmon'; description 'grilled salmon with rice' from query\n</think>\n<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"",
+   "gold": [
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "grilled salmon with rice"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0015",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<think>\namount 1200 from '1200 ml'; amount 1200 from '1200 ml'; no category stated so omitted\n</think>\n<tool_call>[{\"name\":\"log_water_intake\",\"arguments\":{\"amount\":1200}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_water_intake",
+     "arguments": {
+      "amount_ml": 1200
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0001",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<think>\nname 'Leo Park' from query; phone '555-0134' verbatim; email 'leo Park' verbatim.\n</think>\n<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Leo Park\",\"phone\":\"555-0134\",\"email\":\"le",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Leo Park",
+      "phone": "555-0134"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0007",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<think>\n'260' -> amount 260; 'shopping' -> category 'shopping'; 'from Uniqlo' -> merchant 'Uniqlo'\n</think>\n<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":260,\"category\":\"",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 260,
+      "category": "shopping",
+      "merchant": "Uniqlo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0005",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<think>\namount 85.99 from '85.99'; category 'groceries' from 'groceries'; merchant 'FreshMart' from 'FreshMart'; log_expense chosen.\n</think>\n<tool_call>[{\"name\":\"log_expense\",\"arguments",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 85.99,
+      "category": "groceries",
+      "merchant": "FreshMart"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0012",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<think>\n'rice cakes with peanut butter' -> amount_ml 500; 'rice cakes with peanut butter' -> amount_ml 500\n</think>\n<tool_call>[{\"name\":\"log_water_intake\",\"arguments\":{\"amount_ml",
+   "gold": [
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "rice cakes with peanut butter"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0002",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<think>\nname 'Nadia Osei' from query; phone '917-555-0188' verbatim; email 'nadia@osei.dev' verbatim\n</think>\n<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Nad",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Nadia Osei",
+      "phone": "917-555-0188",
+      "email": "nadia@osei.dev"
+     }
+    }
+   ]
+  }
+ ]
+}

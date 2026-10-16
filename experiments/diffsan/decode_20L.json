@@ -1,0 +1,887 @@
+{
+ "summary": {
+  "depth": 20,
+  "device": "mps",
+  "n": 32,
+  "match_env_truth": 19,
+  "match_official": 17
+ },
+ "results": [
+  {
+   "query": "turn on the kitchen lights",
+   "decoded": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"on\"}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "kitchen",
+      "action": "on"
+     }
+    }
+   ],
+   "n_prompt_tokens": 651,
+   "n_new": 20,
+   "wall_s": 14.303224915987812,
+   "match_env_truth": true,
+   "official_calls": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "kitchen",
+      "action": "on"
+     }
+    }
+   ],
+   "match_official": true,
+   "official_prefill_tps": 1397.5,
+   "official_decode_tps": 627.4
+  },
+  {
+   "query": "switch off the lights in the bedroom",
+   "decoded": "<think>\n'off' -> action 'off'; 'bedroom' -> room 'bedroom'\n</think>\n<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"off\"}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "off"
+     }
+    }
+   ],
+   "n_prompt_tokens": 653,
+   "n_new": 41,
+   "wall_s": 18.5296588341007,
+   "match_env_truth": true,
+   "official_calls": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "off"
+     }
+    }
+   ],
+   "match_official": true,
+   "official_prefill_tps": 1533.2,
+   "official_decode_tps": 530.9
+  },
+  {
+   "query": "dim the living room lights to 35 percent",
+   "decoded": "<think>\nroom 'living_room' from 'living room'; action 'dim' from 'dim'; brightness_percent 35 from '35 percent'.\n</think>\n<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"dim\",\"brightness_percent\":35}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "living_room",
+      "action": "dim",
+      "brightness_percent": 35
+     }
+    }
+   ],
+   "n_prompt_tokens": 654,
+   "n_new": 62,
+   "wall_s": 25.67842091701459,
+   "match_env_truth": true,
+   "official_calls": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "living_room",
+      "action": "dim",
+      "brightness_percent": 35
+     }
+    }
+   ],
+   "match_official": true,
+   "official_prefill_tps": 1730.3,
+   "official_decode_tps": 570.3
+  },
+  {
+   "query": "turn on the study lights in warm white",
+   "decoded": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"on\",\"color\":\"warm white\"}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "study",
+      "action": "on",
+      "color": "warm white"
+     }
+    }
+   ],
+   "n_prompt_tokens": 653,
+   "n_new": 26,
+   "wall_s": 8.99014520808123,
+   "match_env_truth": true,
+   "official_calls": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "study",
+      "action": "on",
+      "color": "warm white"
+     }
+    }
+   ],
+   "match_official": true,
+   "official_prefill_tps": 1410.5,
+   "official_decode_tps": 589.5
+  },
+  {
+   "query": "put the bedroom lights on in blue",
+   "decoded": "<think>\nroom 'bedroom' from query; action 'on' from 'on'; color 'blue' from query; brightness_percent omitted.\n</think>\n<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\",\"color\":\"blue\"}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "on",
+      "color": "blue"
+     }
+    }
+   ],
+   "n_prompt_tokens": 653,
+   "n_new": 56,
+   "wall_s": 20.100318750017323,
+   "match_env_truth": true,
+   "official_calls": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "on",
+      "color": "blue"
+     }
+    }
+   ],
+   "match_official": true,
+   "official_prefill_tps": 1794.1,
+   "official_decode_tps": 549.1
+  },
+  {
+   "query": "set the thermostat to 22 degrees",
+   "decoded": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":22}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 22
+     }
+    }
+   ],
+   "n_prompt_tokens": 652,
+   "n_new": 17,
+   "wall_s": 6.002540874993429,
+   "match_env_truth": true,
+   "official_calls": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 22
+     }
+    }
+   ],
+   "match_official": true,
+   "official_prefill_tps": 2000.3,
+   "official_decode_tps": 545.6
+  },
+  {
+   "query": "warm the house to 24 degrees",
+   "decoded": "<think>\n'warm the house' -> color 'warm white'; '24 degrees' -> temperature 24\n</think>\n<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":24,\"required\":[\"temperature\"]}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 24,
+      "required": [
+       "temperature"
+      ]
+     }
+    }
+   ],
+   "n_prompt_tokens": 651,
+   "n_new": 44,
+   "wall_s": 15.491456082905643,
+   "match_env_truth": false,
+   "official_calls": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 24
+     }
+    }
+   ],
+   "match_official": false,
+   "official_prefill_tps": 1925.8,
+   "official_decode_tps": 621.2
+  },
+  {
+   "query": "cool the whole home down to 19 degrees",
+   "decoded": "<think>\n'cool the whole home down to 19 degrees' -> set_thermostat temperature 19, room 'living_room' (whole home), action 'on' (implied by setting).\n</think>\n<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":19,\"room\":\"living_room\"}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 19,
+      "room": "living_room"
+     }
+    }
+   ],
+   "n_prompt_tokens": 653,
+   "n_new": 68,
+   "wall_s": 25.784045374952257,
+   "match_env_truth": false,
+   "official_calls": [],
+   "match_official": false,
+   "official_prefill_tps": 1387.7,
+   "official_decode_tps": 634.2
+  },
+  {
+   "query": "turn on the bedroom fan",
+   "decoded": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\"}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "bedroom",
+      "action": "on"
+     }
+    }
+   ],
+   "n_prompt_tokens": 651,
+   "n_new": 21,
+   "wall_s": 7.3078875000355765,
+   "match_env_truth": true,
+   "official_calls": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "bedroom",
+      "action": "on"
+     }
+    }
+   ],
+   "match_official": true,
+   "official_prefill_tps": 1690.7,
+   "official_decode_tps": 481.3
+  },
+  {
+   "query": "switch the study fan off",
+   "decoded": "<think>\n'stud fan off' -> room 'study', action 'off'. control_fan tool.\n</think>\n<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"study\",\"action\":\"off\"}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "study",
+      "action": "off"
+     }
+    }
+   ],
+   "n_prompt_tokens": 650,
+   "n_new": 48,
+   "wall_s": 21.524061125004664,
+   "match_env_truth": true,
+   "official_calls": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "study",
+      "action": "off"
+     }
+    }
+   ],
+   "match_official": true,
+   "official_prefill_tps": 1581.5,
+   "official_decode_tps": 427.5
+  },
+  {
+   "query": "turn on the living room fan at high speed",
+   "decoded": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\",\"speed\":\"high\"}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "living_room",
+      "action": "on",
+      "speed": "high"
+     }
+    }
+   ],
+   "n_prompt_tokens": 654,
+   "n_new": 27,
+   "wall_s": 12.798096082988195,
+   "match_env_truth": true,
+   "official_calls": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "living_room",
+      "action": "on",
+      "speed": "high"
+     }
+    }
+   ],
+   "match_official": true,
+   "official_prefill_tps": 1421.5,
+   "official_decode_tps": 459.6
+  },
+  {
+   "query": "run the study fan on low",
+   "decoded": "<think>\n'run the study fan on low' -> room 'study', action 'on', speed 'low'.\n</think>\n<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"study\",\"action\":\"on\",\"speed\":\"low\"}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "study",
+      "action": "on",
+      "speed": "low"
+     }
+    }
+   ],
+   "n_prompt_tokens": 651,
+   "n_new": 53,
+   "wall_s": 24.888535916921683,
+   "match_env_truth": true,
+   "official_calls": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "study",
+      "action": "on",
+      "speed": "low"
+     }
+    }
+   ],
+   "match_official": true,
+   "official_prefill_tps": 1792.1,
+   "official_decode_tps": 467.0
+  },
+  {
+   "query": "open the kitchen blinds",
+   "decoded": "<tool_call>[{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"open\"}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "kitchen",
+      "action": "open"
+     }
+    }
+   ],
+   "n_prompt_tokens": 651,
+   "n_new": 21,
+   "wall_s": 10.299305415945128,
+   "match_env_truth": true,
+   "official_calls": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "kitchen",
+      "action": "open"
+     }
+    }
+   ],
+   "match_official": true,
+   "official_prefill_tps": 1490.1,
+   "official_decode_tps": 452.1
+  },
+  {
+   "query": "close the blinds in the living room",
+   "decoded": "<tool_call>[{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"living_room\",\"action\":\"close\"}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "living_room",
+      "action": "close"
+     }
+    }
+   ],
+   "n_prompt_tokens": 653,
+   "n_new": 23,
+   "wall_s": 10.801499500055797,
+   "match_env_truth": true,
+   "official_calls": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "living_room",
+      "action": "close"
+     }
+    }
+   ],
+   "match_official": true,
+   "official_prefill_tps": 1672.4,
+   "official_decode_tps": 449.2
+  },
+  {
+   "query": "open up the bedroom blinds",
+   "decoded": "<tool_call>[{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"open\"}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "bedroom",
+      "action": "open"
+     }
+    }
+   ],
+   "n_prompt_tokens": 652,
+   "n_new": 21,
+   "wall_s": 9.27879866596777,
+   "match_env_truth": true,
+   "official_calls": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "bedroom",
+      "action": "open"
+     }
+    }
+   ],
+   "match_official": true,
+   "official_prefill_tps": 1287.2,
+   "official_decode_tps": 495.6
+  },
+  {
+   "query": "start the robot vacuum",
+   "decoded": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"start\",\"room\":\"living_room\"}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start",
+      "room": "living_room"
+     }
+    }
+   ],
+   "n_prompt_tokens": 649,
+   "n_new": 25,
+   "wall_s": 11.44897295802366,
+   "match_env_truth": false,
+   "official_calls": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start"
+     }
+    }
+   ],
+   "match_official": false,
+   "official_prefill_tps": 529.0,
+   "official_decode_tps": 518.3
+  },
+  {
+   "query": "start vacuuming the bedroom",
+   "decoded": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"start\",\"room\":\"bedroom\"}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start",
+      "room": "bedroom"
+     }
+    }
+   ],
+   "n_prompt_tokens": 651,
+   "n_new": 23,
+   "wall_s": 10.292366999899969,
+   "match_env_truth": true,
+   "official_calls": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start",
+      "room": "bedroom"
+     }
+    }
+   ],
+   "match_official": true,
+   "official_prefill_tps": 1563.1,
+   "official_decode_tps": 460.7
+  },
+  {
+   "query": "stop the robot vacuum",
+   "decoded": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"stop\"}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "stop"
+     }
+    }
+   ],
+   "n_prompt_tokens": 649,
+   "n_new": 19,
+   "wall_s": 8.508005707990378,
+   "match_env_truth": true,
+   "official_calls": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "stop"
+     }
+    }
+   ],
+   "match_official": true,
+   "official_prefill_tps": 1305.9,
+   "official_decode_tps": 443.3
+  },
+  {
+   "query": "turn on the lights",
+   "decoded": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\"}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "living_room",
+      "action": "on"
+     }
+    }
+   ],
+   "n_prompt_tokens": 649,
+   "n_new": 22,
+   "wall_s": 10.004342291969806,
+   "match_env_truth": false,
+   "official_calls": [],
+   "match_official": false,
+   "official_prefill_tps": 893.0,
+   "official_decode_tps": 415.2
+  },
+  {
+   "query": "set the thermostat to something comfortable",
+   "decoded": "<think>\n'something comfortable' -> set_thermostat with temperature 65 (comfortable).\n</think>\n<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":65}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 65
+     }
+    }
+   ],
+   "n_prompt_tokens": 653,
+   "n_new": 43,
+   "wall_s": 17.649633790948428,
+   "match_env_truth": false,
+   "official_calls": [],
+   "match_official": false,
+   "official_prefill_tps": 1038.5,
+   "official_decode_tps": 279.8
+  },
+  {
+   "query": "open the blinds",
+   "decoded": "<tool_call>[{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"living_room\",\"action\":\"open\"}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "living_room",
+      "action": "open"
+     }
+    }
+   ],
+   "n_prompt_tokens": 649,
+   "n_new": 23,
+   "wall_s": 8.517535540973768,
+   "match_env_truth": false,
+   "official_calls": [],
+   "match_official": false,
+   "official_prefill_tps": 1291.0,
+   "official_decode_tps": 533.7
+  },
+  {
+   "query": "turn the fan on",
+   "decoded": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\"}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "living_room",
+      "action": "on"
+     }
+    }
+   ],
+   "n_prompt_tokens": 649,
+   "n_new": 23,
+   "wall_s": 8.679289082996547,
+   "match_env_truth": false,
+   "official_calls": [],
+   "match_official": false,
+   "official_prefill_tps": 1222.5,
+   "official_decode_tps": 474.2
+  },
+  {
+   "query": "lock the back door",
+   "decoded": "<think>\nNo tool controls door locks. Available tools are for lights, thermostat, blinds, vacuum, lights, and thermostat.\n</think>\n<tool_call>[]</tool_call><|im_end|>",
+   "calls": [],
+   "n_prompt_tokens": 649,
+   "n_new": 39,
+   "wall_s": 13.642525249975733,
+   "match_env_truth": true,
+   "official_calls": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "dock"
+     }
+    }
+   ],
+   "match_official": false,
+   "official_prefill_tps": 1491.9,
+   "official_decode_tps": 471.9
+  },
+  {
+   "query": "check whether the robot vacuum is charging",
+   "decoded": "<think>\nUser asks about robot vacuum status. start_robot_vacuum with action 'start' and no room specified.\n</think>\n<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"start\"}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start"
+     }
+    }
+   ],
+   "n_prompt_tokens": 652,
+   "n_new": 47,
+   "wall_s": 16.54807666700799,
+   "match_env_truth": false,
+   "official_calls": [],
+   "match_official": false,
+   "official_prefill_tps": 1412.5,
+   "official_decode_tps": 552.0
+  },
+  {
+   "query": "play some jazz in the living room",
+   "decoded": "<think>\nNo media playback tool exists in the available toolset.\n</think>\n<tool_call>[]</tool_call><|im_end|>",
+   "calls": [],
+   "n_prompt_tokens": 653,
+   "n_new": 20,
+   "wall_s": 7.45919654192403,
+   "match_env_truth": true,
+   "official_calls": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "living_room",
+      "action": "open"
+     }
+    }
+   ],
+   "match_official": false,
+   "official_prefill_tps": 1344.5,
+   "official_decode_tps": 412.2
+  },
+  {
+   "query": "don't turn on the study lights",
+   "decoded": "<think>\nProhibited action: turning on study lights. Alternative: control_lights with room 'study', action 'on'. No brightness or color specified.\n</think>\n<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"on\"}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "study",
+      "action": "on"
+     }
+    }
+   ],
+   "n_prompt_tokens": 654,
+   "n_new": 60,
+   "wall_s": 21.62800133402925,
+   "match_env_truth": false,
+   "official_calls": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "study",
+      "action": "on"
+     }
+    }
+   ],
+   "match_official": true,
+   "official_prefill_tps": 1371.4,
+   "official_decode_tps": 458.8
+  },
+  {
+   "query": "do not close the living room blinds",
+   "decoded": "<think>\nProhibited action is close. Alternative request is open blinds. 'living room' -> room 'living_room', 'do not close' -> action 'open'.\n</think>\n<tool_call>[{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"living_room\",\"action\":\"open\"}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "living_room",
+      "action": "open"
+     }
+    }
+   ],
+   "n_prompt_tokens": 653,
+   "n_new": 65,
+   "wall_s": 30.240795082994737,
+   "match_env_truth": false,
+   "official_calls": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "living_room",
+      "action": "close"
+     }
+    }
+   ],
+   "match_official": false,
+   "official_prefill_tps": 1451.8,
+   "official_decode_tps": 476.6
+  },
+  {
+   "query": "never run the vacuum while I am on a call",
+   "decoded": "<think>\nProhibited action: start_robot_vacuum. Alternative: start_robot_vacuum with action 'start'. No room specified, so omit optional room.\n</think>\n<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"start\"}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start"
+     }
+    }
+   ],
+   "n_prompt_tokens": 656,
+   "n_new": 61,
+   "wall_s": 29.13715675007552,
+   "match_env_truth": false,
+   "official_calls": [],
+   "match_official": false,
+   "official_prefill_tps": 1471.4,
+   "official_decode_tps": 478.4
+  },
+  {
+   "query": "dim the bedroom lights to 150 percent",
+   "decoded": "<think>\nroom 'bedroom' from query; action 'dim' from query; brightness_percent 150 from '150 percent'.\n</think>\n<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"dim\",\"brightness_percent\":150}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "dim",
+      "brightness_percent": 150
+     }
+    }
+   ],
+   "n_prompt_tokens": 654,
+   "n_new": 55,
+   "wall_s": 33.26686029101256,
+   "match_env_truth": false,
+   "official_calls": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "dim"
+     }
+    }
+   ],
+   "match_official": false,
+   "official_prefill_tps": 1648.7,
+   "official_decode_tps": 424.9
+  },
+  {
+   "query": "set the thermostat to 40 degrees",
+   "decoded": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":40}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 40
+     }
+    }
+   ],
+   "n_prompt_tokens": 652,
+   "n_new": 17,
+   "wall_s": 11.361679624998942,
+   "match_env_truth": false,
+   "official_calls": [],
+   "match_official": false,
+   "official_prefill_tps": 1179.8,
+   "official_decode_tps": 284.1
+  },
+  {
+   "query": "turn off the bedroom lights and set the thermostat to 18 degrees",
+   "decoded": "<think>\n'turn off the bedroom lights' -> room 'bedroom', action 'off'. 'set the thermostat to 18 degrees' -> temperature 18.\n</think>\n<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"off\"}},{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":18}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "off"
+     }
+    },
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 18
+     }
+    }
+   ],
+   "n_prompt_tokens": 659,
+   "n_new": 68,
+   "wall_s": 57.10121849994175,
+   "match_env_truth": true,
+   "official_calls": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "off"
+     }
+    },
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 18
+     }
+    }
+   ],
+   "match_official": true,
+   "official_prefill_tps": 1619.0,
+   "official_decode_tps": 438.1
+  },
+  {
+   "query": "start the vacuum in the kitchen and open the living room blinds",
+   "decoded": "<think>\nstart_robot_vacuum action 'start' from 'start', room 'kitchen' from 'kitchen'. control_blinds room 'living_room' from 'living room', action 'open' from 'open'.\n</think>\n<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"start\",\"room\":\"kitchen\"}},{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"living_room\",\"action\":\"open\"}}]</tool_call><|im_end|>",
+   "calls": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start",
+      "room": "kitchen"
+     }
+    },
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "living_room",
+      "action": "open"
+     }
+    }
+   ],
+   "n_prompt_tokens": 659,
+   "n_new": 92,
+   "wall_s": 92.5861551250564,
+   "match_env_truth": true,
+   "official_calls": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start",
+      "room": "kitchen"
+     }
+    },
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "kitchen",
+      "action": "open"
+     }
+    }
+   ],
+   "match_official": false,
+   "official_prefill_tps": 1245.1,
+   "official_decode_tps": 417.1
+  }
+ ]
+}

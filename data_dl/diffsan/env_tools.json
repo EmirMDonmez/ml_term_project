@@ -1,0 +1,707 @@
+{
+ "data_capture": {
+  "system": "Copy names, merchants, and descriptions verbatim from the user. Record only values the user stated; never estimate. Map each explicit supported record to exactly one declared call. Unsupported, incomplete, ambiguous, and negated requests return no call.",
+  "tools": [
+   {
+    "name": "create_contact",
+    "description": "Save a new contact. Copy the name word for word and the number digit for digit; never invent or complete them.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string",
+       "description": "Full name of the contact, copied word for word.",
+       "minLength": 1,
+       "maxLength": 60
+      },
+      "phone": {
+       "type": "string",
+       "description": "The phone number exactly as given; include only when stated.",
+       "pattern": "^\\+?[0-9][0-9 -]{5,17}$"
+      },
+      "email": {
+       "type": "string",
+       "description": "The email address; include only when stated.",
+       "format": "email"
+      }
+     },
+     "required": [
+      "name"
+     ]
+    }
+   },
+   {
+    "name": "log_expense",
+    "description": "Record money spent. Log only amounts the user stated; never estimate.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "amount": {
+       "type": "number",
+       "description": "The amount as stated, digits only.",
+       "minimum": 0,
+       "maximum": 100000
+      },
+      "category": {
+       "type": "string",
+       "enum": [
+        "food",
+        "groceries",
+        "transport",
+        "entertainment",
+        "utilities",
+        "shopping"
+       ],
+       "description": "The spending category the user named."
+      },
+      "merchant": {
+       "type": "string",
+       "description": "The store or vendor copied word for word; include only when named.",
+       "minLength": 1,
+       "maxLength": 60
+      }
+     },
+     "required": [
+      "amount",
+      "category"
+     ]
+    }
+   },
+   {
+    "name": "log_meal",
+    "description": "Log a meal or food item. Use log_expense for money spent on food.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "description": {
+       "type": "string",
+       "description": "What was eaten, copied word for word.",
+       "minLength": 1,
+       "maxLength": 120
+      },
+      "meal_type": {
+       "type": "string",
+       "enum": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "snack"
+       ],
+       "description": "Which meal; include only when stated."
+      }
+     },
+     "required": [
+      "description"
+     ]
+    }
+   },
+   {
+    "name": "log_water_intake",
+    "description": "Log water consumption in your water log.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "amount_ml": {
+       "type": "integer",
+       "description": "Amount of water in milliliters.",
+       "minimum": 1,
+       "maximum": 5000
+      }
+     },
+     "required": [
+      "amount_ml"
+     ]
+    }
+   },
+   {
+    "name": "log_weight",
+    "description": "Record a body-weight measurement in kilograms.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "weight_kg": {
+       "type": "number",
+       "description": "The weight in kilograms as stated.",
+       "minimum": 20,
+       "maximum": 300
+      }
+     },
+     "required": [
+      "weight_kg"
+     ]
+    }
+   }
+  ]
+ },
+ "kitchen_appliance": {
+  "system": "Map each explicit supported appliance action to exactly one declared call; never duplicate an action. Do not guess missing values. Unsupported, invalid, ambiguous, and negated requests return no call.",
+  "tools": [
+   {
+    "name": "set_oven",
+    "description": "Preheat or set the oven to a temperature in degrees Celsius. Use get_appliance_status to check on it.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "temperature": {
+       "type": "integer",
+       "description": "Target temperature in degrees Celsius.",
+       "minimum": 50,
+       "maximum": 250
+      }
+     },
+     "required": [
+      "temperature"
+     ]
+    }
+   },
+   {
+    "name": "control_coffee_maker",
+    "description": "Control the coffee maker. Never use this for the oven or the dishwasher.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "action": {
+       "type": "string",
+       "enum": [
+        "brew",
+        "stop",
+        "warm"
+       ],
+       "description": "brew, stop, or warm."
+      }
+     },
+     "required": [
+      "action"
+     ]
+    }
+   },
+   {
+    "name": "start_dishwasher",
+    "description": "Start the dishwasher, optionally on a stated wash cycle.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "cycle": {
+       "type": "string",
+       "enum": [
+        "eco",
+        "heavy",
+        "quick"
+       ],
+       "description": "The wash cycle; include only when stated."
+      }
+     }
+    }
+   },
+   {
+    "name": "set_cooking_timer",
+    "description": "Set a named cooking timer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "label": {
+       "type": "string",
+       "description": "Label for the timer, copied from the user.",
+       "minLength": 1,
+       "maxLength": 40
+      },
+      "minutes": {
+       "type": "integer",
+       "description": "Timer duration in minutes.",
+       "minimum": 1,
+       "maximum": 360
+      }
+     },
+     "required": [
+      "label",
+      "minutes"
+     ]
+    }
+   },
+   {
+    "name": "get_appliance_status",
+    "description": "Read an appliance's current status. This changes nothing; any request to change settings uses the other tools.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "appliance": {
+       "type": "string",
+       "enum": [
+        "oven",
+        "coffee_maker",
+        "dishwasher"
+       ],
+       "description": "Which appliance to check."
+      }
+     },
+     "required": [
+      "appliance"
+     ]
+    }
+   }
+  ]
+ },
+ "media_player": {
+  "system": "Map each explicit supported media action to exactly one declared call; never duplicate an action. Do not guess missing values. Unsupported, invalid, ambiguous, and negated requests return no call.",
+  "tools": [
+   {
+    "name": "play_music",
+    "description": "Play music by song name, artist, album, or genre. Copy the request word for word. Use the playback tools for pausing, resuming, or skipping.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "query": {
+       "type": "string",
+       "description": "The song, artist, album, or genre, copied word for word.",
+       "minLength": 1,
+       "maxLength": 80
+      }
+     },
+     "required": [
+      "query"
+     ]
+    }
+   },
+   {
+    "name": "pause_media",
+    "description": "Pause the currently playing media. Takes no arguments.",
+    "parameters": {
+     "type": "object",
+     "properties": {}
+    }
+   },
+   {
+    "name": "resume_media",
+    "description": "Resume the paused media playback. Starting something new is play_music. Takes no arguments.",
+    "parameters": {
+     "type": "object",
+     "properties": {}
+    }
+   },
+   {
+    "name": "skip_track",
+    "description": "Skip to the next track. Takes no arguments.",
+    "parameters": {
+     "type": "object",
+     "properties": {}
+    }
+   },
+   {
+    "name": "set_volume",
+    "description": "Set the speaker volume. This never pauses or skips anything.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "level": {
+       "type": "integer",
+       "description": "Volume level from 0 to 100.",
+       "minimum": 0,
+       "maximum": 100
+      }
+     },
+     "required": [
+      "level"
+     ]
+    }
+   }
+  ]
+ },
+ "productivity": {
+  "system": "Copy titles, messages, and date or time phrases verbatim from the user; never rephrase or resolve them. Map each explicit supported request to exactly one declared call. Do not guess missing values. Unsupported, invalid, ambiguous, and negated requests return no call.",
+  "tools": [
+   {
+    "name": "set_timer",
+    "description": "Set a timer for the specified duration or end time.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "time_human": {
+       "type": "string",
+       "description": "The duration or target end time in human readable format e.g. '45 minutes', 'at 13:30'.",
+       "minLength": 1,
+       "maxLength": 60
+      }
+     },
+     "required": [
+      "time_human"
+     ]
+    }
+   },
+   {
+    "name": "create_reminder",
+    "description": "Create a reminder that fires at a stated time. A reminder needs both a message and a time phrase; use add_task for undated to-dos.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "message": {
+       "type": "string",
+       "description": "What to be reminded about, copied word for word.",
+       "minLength": 1,
+       "maxLength": 120
+      },
+      "date_time_human": {
+       "type": "string",
+       "description": "The user's date or time phrase copied word for word.",
+       "minLength": 1,
+       "maxLength": 60
+      }
+     },
+     "required": [
+      "message",
+      "date_time_human"
+     ]
+    }
+   },
+   {
+    "name": "create_calendar_event",
+    "description": "Create a calendar event with a title and start time. Copy both word for word; never rephrase or resolve them.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string",
+       "description": "The event title copied word for word.",
+       "minLength": 1,
+       "maxLength": 120
+      },
+      "start_time_human": {
+       "type": "string",
+       "description": "The start date or time phrase copied word for word.",
+       "minLength": 1,
+       "maxLength": 60
+      },
+      "location": {
+       "type": "string",
+       "description": "The event location; include only when stated.",
+       "minLength": 1,
+       "maxLength": 80
+      }
+     },
+     "required": [
+      "title",
+      "start_time_human"
+     ]
+    }
+   },
+   {
+    "name": "add_task",
+    "description": "Add a task to the task manager. Tasks are undated; dated or timed requests belong to create_reminder or create_calendar_event.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string",
+       "description": "The task copied word for word.",
+       "minLength": 1,
+       "maxLength": 120
+      },
+      "priority": {
+       "type": "string",
+       "enum": [
+        "low",
+        "medium",
+        "high"
+       ],
+       "description": "low, medium, or high; include only when the user says a priority word."
+      }
+     },
+     "required": [
+      "title"
+     ]
+    }
+   },
+   {
+    "name": "create_note",
+    "description": "Save a free-form note. Notes store information; they never fire alerts.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string",
+       "description": "The note content copied word for word.",
+       "minLength": 1,
+       "maxLength": 200
+      },
+      "title": {
+       "type": "string",
+       "description": "A short note title; include only when the user names one.",
+       "minLength": 1,
+       "maxLength": 60
+      }
+     },
+     "required": [
+      "text"
+     ]
+    }
+   }
+  ]
+ },
+ "smart_home": {
+  "system": "Map each explicit supported home action to exactly one declared call; never duplicate an action. Do not guess missing targets or values. Unsupported, invalid, ambiguous, and negated requests return no call.",
+  "tools": [
+   {
+    "name": "control_lights",
+    "description": "Turn lights on or off in a room, dim them to a brightness percentage, or set their color. A color request means action on. Never use this for blinds, fans, or any other device.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "room": {
+       "type": "string",
+       "enum": [
+        "kitchen",
+        "living_room",
+        "bedroom",
+        "study"
+       ],
+       "description": "The room to control."
+      },
+      "action": {
+       "type": "string",
+       "enum": [
+        "on",
+        "off",
+        "dim"
+       ],
+       "description": "on, off, or dim."
+      },
+      "brightness_percent": {
+       "type": "integer",
+       "description": "Brightness from 0 to 100. A dim request with a number must carry it in this same call.",
+       "minimum": 0,
+       "maximum": 100
+      },
+      "color": {
+       "type": "string",
+       "enum": [
+        "warm white",
+        "cool white",
+        "red",
+        "green",
+        "blue"
+       ],
+       "description": "The light color; include only when the user names one."
+      }
+     },
+     "required": [
+      "room",
+      "action"
+     ]
+    }
+   },
+   {
+    "name": "set_thermostat",
+    "description": "Set the home thermostat to a target temperature in degrees Celsius. This never controls fans, lights, or any other device.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "temperature": {
+       "type": "integer",
+       "description": "Target temperature in degrees Celsius.",
+       "minimum": 10,
+       "maximum": 30
+      }
+     },
+     "required": [
+      "temperature"
+     ]
+    }
+   },
+   {
+    "name": "control_fan",
+    "description": "Turn a room fan on or off, optionally at a stated speed. This never changes the thermostat.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "room": {
+       "type": "string",
+       "enum": [
+        "living_room",
+        "bedroom",
+        "study"
+       ],
+       "description": "The room whose fan to control."
+      },
+      "action": {
+       "type": "string",
+       "enum": [
+        "on",
+        "off"
+       ],
+       "description": "on or off."
+      },
+      "speed": {
+       "type": "string",
+       "enum": [
+        "low",
+        "medium",
+        "high"
+       ],
+       "description": "Fan speed; include only when stated."
+      }
+     },
+     "required": [
+      "room",
+      "action"
+     ]
+    }
+   },
+   {
+    "name": "control_blinds",
+    "description": "Open or close the window blinds in one stated room. Never pick the room yourself. Never use this for lights or the vacuum.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "room": {
+       "type": "string",
+       "enum": [
+        "kitchen",
+        "living_room",
+        "bedroom",
+        "study"
+       ],
+       "description": "The room whose blinds to move."
+      },
+      "action": {
+       "type": "string",
+       "enum": [
+        "open",
+        "close"
+       ],
+       "description": "open or close."
+      }
+     },
+     "required": [
+      "room",
+      "action"
+     ]
+    }
+   },
+   {
+    "name": "start_robot_vacuum",
+    "description": "Start or stop the robot vacuum, or send it back to its dock to charge.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "action": {
+       "type": "string",
+       "enum": [
+        "start",
+        "stop",
+        "dock"
+       ],
+       "description": "start, stop, or dock."
+      },
+      "room": {
+       "type": "string",
+       "enum": [
+        "kitchen",
+        "living_room",
+        "bedroom"
+       ],
+       "description": "The room to clean; include only when starting a run in a stated room."
+      }
+     },
+     "required": [
+      "action"
+     ]
+    }
+   }
+  ]
+ },
+ "wearable": {
+  "system": "Copy reply text verbatim, preserving capitalization. Map each explicit supported watch action to exactly one declared call. Do not guess missing values. Unsupported, invalid, ambiguous, and negated requests return no call.",
+  "tools": [
+   {
+    "name": "reply_to_notification",
+    "description": "Reply to a message notification from a known sender. Copy the reply text word for word, preserving capitalization. Use dismiss_notification to clear one without replying.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "notification_match": {
+       "type": "string",
+       "enum": [
+        "Maya",
+        "Leo",
+        "Dr. Patel",
+        "Cactus Team"
+       ],
+       "description": "Who the notification is from."
+      },
+      "text": {
+       "type": "string",
+       "description": "The reply message copied word for word.",
+       "minLength": 1,
+       "maxLength": 240
+      }
+     },
+     "required": [
+      "notification_match",
+      "text"
+     ]
+    }
+   },
+   {
+    "name": "dismiss_notification",
+    "description": "Dismiss a sender's notification without replying.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "notification_match": {
+       "type": "string",
+       "enum": [
+        "Maya",
+        "Leo",
+        "Dr. Patel",
+        "Cactus Team"
+       ],
+       "description": "Whose notification to dismiss."
+      }
+     },
+     "required": [
+      "notification_match"
+     ]
+    }
+   },
+   {
+    "name": "start_workout",
+    "description": "Start tracking a workout of an explicitly named type: running, walking, cycling, swimming, strength, or yoga. Use end_workout to finish one already running.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "workout_type": {
+       "type": "string",
+       "enum": [
+        "running",
+        "walking",
+        "cycling",
+        "swimming",
+        "strength",
+        "yoga"
+       ],
+       "description": "The type of workout the user named."
+      }
+     },
+     "required": [
+      "workout_type"
+     ]
+    }
+   },
+   {
+    "name": "end_workout",
+    "description": "End the current workout session. Starting a new one is start_workout. Takes no arguments.",
+    "parameters": {
+     "type": "object",
+     "properties": {}
+    }
+   },
+   {
+    "name": "find_my_phone",
+    "description": "Trigger the phone to ring so you can find it. Takes no arguments.",
+    "parameters": {
+     "type": "object",
+     "properties": {}
+    }
+   }
+  ]
+ }
+}

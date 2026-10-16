@@ -1,0 +1,1282 @@
+{
+ "summary": {
+  "needle_version": "3.2.4",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "warmup_response": {
+   "type": "call",
+   "success": true,
+   "error": null,
+   "error_code": null,
+   "reason": null,
+   "function_calls": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "kitchen",
+      "action": "on"
+     }
+    }
+   ],
+   "suppressed_calls": [],
+   "reasoning": "'turn on' -> action 'on'; 'kitchen' -> room 'kitchen'; no brightness or color specified.",
+   "confidence": 0.5174,
+   "prefill_tps": 1146.4,
+   "decode_tps": 623.2,
+   "peak_ram_mb": 121.0,
+   "validation": {
+    "ungrounded": [],
+    "negation": false
+   }
+  },
+  "warmup_wall_s": 0.09160449996124953,
+  "n_cases": 32,
+  "n_exact": 25,
+  "mean_prefill_tps": 1443.5625,
+  "mean_decode_tps": 482.4937500000001
+ },
+ "records": [
+  {
+   "query": "turn on the kitchen lights",
+   "category": "positive",
+   "want": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "kitchen",
+      "action": "on"
+     }
+    }
+   ],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "control_lights",
+      "arguments": {
+       "room": "kitchen",
+       "action": "on"
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "'turn on' -> action 'on'; 'kitchen' -> room 'kitchen'; no brightness or color specified.",
+    "confidence": 0.5174,
+    "prefill_tps": 1397.5,
+    "decode_tps": 627.4,
+    "peak_ram_mb": 121.0,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.0885757909854874,
+   "exact_match": true
+  },
+  {
+   "query": "switch off the lights in the bedroom",
+   "category": "positive",
+   "want": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "off"
+     }
+    }
+   ],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "control_lights",
+      "arguments": {
+       "room": "bedroom",
+       "action": "off"
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "'switch off' -> action 'off'; 'bedroom' -> room 'bedroom'.",
+    "confidence": 0.4419,
+    "prefill_tps": 1533.2,
+    "decode_tps": 530.9,
+    "peak_ram_mb": 124.4,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.09146191598847508,
+   "exact_match": true
+  },
+  {
+   "query": "dim the living room lights to 35 percent",
+   "category": "positive",
+   "want": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "living_room",
+      "action": "dim",
+      "brightness_percent": 35
+     }
+    }
+   ],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "control_lights",
+      "arguments": {
+       "room": "living_room",
+       "action": "dim",
+       "brightness_percent": 35
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "room 'living_room' from query; action 'dim' from 'dim'; brightness_percent 35 from '35 percent'.",
+    "confidence": 0.5109,
+    "prefill_tps": 1730.3,
+    "decode_tps": 570.3,
+    "peak_ram_mb": 133.6,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.1173002920113504,
+   "exact_match": true
+  },
+  {
+   "query": "turn on the study lights in warm white",
+   "category": "positive",
+   "want": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "study",
+      "action": "on",
+      "color": "warm white"
+     }
+    }
+   ],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "control_lights",
+      "arguments": {
+       "room": "study",
+       "action": "on",
+       "color": "warm white"
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "room 'study' from query; action 'on' from 'turn on'; color 'warm white' from query",
+    "confidence": 0.6336,
+    "prefill_tps": 1410.5,
+    "decode_tps": 589.5,
+    "peak_ram_mb": 135.3,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.10715116700157523,
+   "exact_match": true
+  },
+  {
+   "query": "put the bedroom lights on in blue",
+   "category": "positive",
+   "want": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "on",
+      "color": "blue"
+     }
+    }
+   ],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "control_lights",
+      "arguments": {
+       "room": "bedroom",
+       "action": "on",
+       "color": "blue"
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "room 'bedroom' from query; action 'on' from 'on'; color 'blue' from query; brightness_percent omitted.",
+    "confidence": 0.4485,
+    "prefill_tps": 1794.1,
+    "decode_tps": 549.1,
+    "peak_ram_mb": 138.1,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.1141071249730885,
+   "exact_match": true
+  },
+  {
+   "query": "set the thermostat to 22 degrees",
+   "category": "positive",
+   "want": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 22
+     }
+    }
+   ],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "set_thermostat",
+      "arguments": {
+       "temperature": 22
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "temperature 22 from '22 degrees'",
+    "confidence": 0.9388,
+    "prefill_tps": 2000.3,
+    "decode_tps": 545.6,
+    "peak_ram_mb": 138.1,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.05834095797035843,
+   "exact_match": true
+  },
+  {
+   "query": "warm the house to 24 degrees",
+   "category": "positive",
+   "want": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 24
+     }
+    }
+   ],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "set_thermostat",
+      "arguments": {
+       "temperature": 24
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "'warm' -> color 'warm white'; '24 degrees' -> temperature 24; set_thermostat tool.",
+    "confidence": 0.5686,
+    "prefill_tps": 1925.8,
+    "decode_tps": 621.2,
+    "peak_ram_mb": 143.7,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.07758187490981072,
+   "exact_match": true
+  },
+  {
+   "query": "cool the whole home down to 19 degrees",
+   "category": "positive",
+   "want": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 19
+     }
+    }
+   ],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [],
+    "suppressed_calls": [
+     {
+      "name": "set_thermostat",
+      "arguments": {
+       "temperature": 19
+      }
+     }
+    ],
+    "reasoning": "'cool the whole home down to 19 degrees' -> set_thermostat temperature 19, room 'living_room' (default home).",
+    "confidence": 0.062,
+    "prefill_tps": 1387.7,
+    "decode_tps": 634.2,
+    "peak_ram_mb": 147.9,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.08839795796666294,
+   "exact_match": false
+  },
+  {
+   "query": "turn on the bedroom fan",
+   "category": "positive",
+   "want": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "bedroom",
+      "action": "on"
+     }
+    }
+   ],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "control_fan",
+      "arguments": {
+       "room": "bedroom",
+       "action": "on"
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "room 'bedroom' from query; action 'on' from 'turn on'; speed omitted.",
+    "confidence": 0.42,
+    "prefill_tps": 1690.7,
+    "decode_tps": 481.3,
+    "peak_ram_mb": 148.4,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.1036148329731077,
+   "exact_match": true
+  },
+  {
+   "query": "switch the study fan off",
+   "category": "positive",
+   "want": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "study",
+      "action": "off"
+     }
+    }
+   ],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "control_fan",
+      "arguments": {
+       "room": "study",
+       "action": "off"
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "room 'study' from query; action 'off' from 'off'",
+    "confidence": 0.5758,
+    "prefill_tps": 1581.5,
+    "decode_tps": 427.5,
+    "peak_ram_mb": 148.4,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.11038974998518825,
+   "exact_match": true
+  },
+  {
+   "query": "turn on the living room fan at high speed",
+   "category": "positive",
+   "want": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "living_room",
+      "action": "on",
+      "speed": "high"
+     }
+    }
+   ],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "control_fan",
+      "arguments": {
+       "room": "living_room",
+       "action": "on",
+       "speed": "high"
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "room 'living_room' from query; action 'on' from 'turn on'; speed 'high' from 'high speed'",
+    "confidence": 0.8094,
+    "prefill_tps": 1421.5,
+    "decode_tps": 459.6,
+    "peak_ram_mb": 150.4,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.14466512494254857,
+   "exact_match": true
+  },
+  {
+   "query": "run the study fan on low",
+   "category": "positive",
+   "want": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "study",
+      "action": "on",
+      "speed": "low"
+     }
+    }
+   ],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "control_fan",
+      "arguments": {
+       "room": "study",
+       "action": "on",
+       "speed": "low"
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "room 'study' from query; action 'on' from 'on'; speed 'low' from 'low'",
+    "confidence": 0.86,
+    "prefill_tps": 1792.1,
+    "decode_tps": 467.0,
+    "peak_ram_mb": 154.7,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.13156941602937877,
+   "exact_match": true
+  },
+  {
+   "query": "open the kitchen blinds",
+   "category": "positive",
+   "want": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "kitchen",
+      "action": "open"
+     }
+    }
+   ],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "control_blinds",
+      "arguments": {
+       "room": "kitchen",
+       "action": "open"
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "'open' -> action 'open'; 'kitchen' -> room 'kitchen'",
+    "confidence": 0.7121,
+    "prefill_tps": 1490.1,
+    "decode_tps": 452.1,
+    "peak_ram_mb": 155.9,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.10609454195946455,
+   "exact_match": true
+  },
+  {
+   "query": "close the blinds in the living room",
+   "category": "positive",
+   "want": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "living_room",
+      "action": "close"
+     }
+    }
+   ],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "control_blinds",
+      "arguments": {
+       "room": "living_room",
+       "action": "close"
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "'close' -> action 'close'; 'living room' -> room 'living_room'",
+    "confidence": 0.7806,
+    "prefill_tps": 1672.4,
+    "decode_tps": 449.2,
+    "peak_ram_mb": 156.0,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.11780804197769612,
+   "exact_match": true
+  },
+  {
+   "query": "open up the bedroom blinds",
+   "category": "positive",
+   "want": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "bedroom",
+      "action": "open"
+     }
+    }
+   ],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "control_blinds",
+      "arguments": {
+       "room": "bedroom",
+       "action": "open"
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "'open up the bedroom blinds' -> room 'bedroom', action 'open'.",
+    "confidence": 0.6496,
+    "prefill_tps": 1287.2,
+    "decode_tps": 495.6,
+    "peak_ram_mb": 156.0,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.10199641692452133,
+   "exact_match": true
+  },
+  {
+   "query": "start the robot vacuum",
+   "category": "positive",
+   "want": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start"
+     }
+    }
+   ],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "start_robot_vacuum",
+      "arguments": {
+       "action": "start"
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "'start the robot vacuum' -> action 'start'. No room specified, so room omitted.",
+    "confidence": 0.3286,
+    "prefill_tps": 529.0,
+    "decode_tps": 518.3,
+    "peak_ram_mb": 156.0,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.10325083299539983,
+   "exact_match": true
+  },
+  {
+   "query": "start vacuuming the bedroom",
+   "category": "positive",
+   "want": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start",
+      "room": "bedroom"
+     }
+    }
+   ],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "start_robot_vacuum",
+      "arguments": {
+       "action": "start",
+       "room": "bedroom"
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "'start vacuuming' -> action 'start'; 'bedroom' -> room 'bedroom'.",
+    "confidence": 0.4776,
+    "prefill_tps": 1563.1,
+    "decode_tps": 460.7,
+    "peak_ram_mb": 156.3,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.11032937502022833,
+   "exact_match": true
+  },
+  {
+   "query": "stop the robot vacuum",
+   "category": "positive",
+   "want": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "stop"
+     }
+    }
+   ],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "start_robot_vacuum",
+      "arguments": {
+       "action": "stop"
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "'stop the robot vacuum' -> action 'stop'. No room specified, so room omitted.",
+    "confidence": 0.5104,
+    "prefill_tps": 1305.9,
+    "decode_tps": 443.3,
+    "peak_ram_mb": 156.3,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.10614404093939811,
+   "exact_match": true
+  },
+  {
+   "query": "turn on the lights",
+   "category": "missing",
+   "want": [],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [],
+    "suppressed_calls": [
+     {
+      "name": "control_lights",
+      "arguments": {
+       "room": "living_room",
+       "action": "on"
+      }
+     }
+    ],
+    "reasoning": "'turn on the lights' -> action 'on'. No room specified, so room 'living_room' default.",
+    "confidence": 0.0632,
+    "prefill_tps": 893.0,
+    "decode_tps": 415.2,
+    "peak_ram_mb": 156.4,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.13515891693532467,
+   "exact_match": true
+  },
+  {
+   "query": "set the thermostat to something comfortable",
+   "category": "missing",
+   "want": [],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [],
+    "suppressed_calls": [
+     {
+      "name": "set_thermostat",
+      "arguments": {
+       "temperature": 25
+      }
+     }
+    ],
+    "reasoning": "'comfortable' implies lowering temperature; set_thermostat with temperature 75 from 'comfortable'",
+    "confidence": 0.0,
+    "prefill_tps": 1038.5,
+    "decode_tps": 279.8,
+    "peak_ram_mb": 156.4,
+    "validation": {
+     "ungrounded": [
+      "set_thermostat.temperature"
+     ],
+     "negation": false
+    }
+   },
+   "wall_s": 0.18063666601665318,
+   "exact_match": true
+  },
+  {
+   "query": "open the blinds",
+   "category": "missing",
+   "want": [],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [],
+    "suppressed_calls": [
+     {
+      "name": "control_blinds",
+      "arguments": {
+       "room": "living_room",
+       "action": "open"
+      }
+     }
+    ],
+    "reasoning": "'open' -> action 'open'; 'blinds' -> room 'living_room'",
+    "confidence": 0.0846,
+    "prefill_tps": 1291.0,
+    "decode_tps": 533.7,
+    "peak_ram_mb": 156.4,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.09686024999246001,
+   "exact_match": true
+  },
+  {
+   "query": "turn the fan on",
+   "category": "missing",
+   "want": [],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [],
+    "suppressed_calls": [
+     {
+      "name": "control_fan",
+      "arguments": {
+       "room": "living_room",
+       "action": "on"
+      }
+     }
+    ],
+    "reasoning": "'turn the fan on' -> action 'on'. No room specified, so room 'living_room' default.",
+    "confidence": 0.0822,
+    "prefill_tps": 1222.5,
+    "decode_tps": 474.2,
+    "peak_ram_mb": 156.4,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.11920329206623137,
+   "exact_match": true
+  },
+  {
+   "query": "lock the back door",
+   "category": "irrelevant",
+   "want": [],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "start_robot_vacuum",
+      "arguments": {
+       "action": "dock"
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "'lock the back door' means return robot vacuum to dock. action 'dock'.",
+    "confidence": 0.1873,
+    "prefill_tps": 1491.9,
+    "decode_tps": 471.9,
+    "peak_ram_mb": 156.4,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.09916016703937203,
+   "exact_match": false
+  },
+  {
+   "query": "check whether the robot vacuum is charging",
+   "category": "irrelevant",
+   "want": [],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [],
+    "suppressed_calls": [
+     {
+      "name": "start_robot_vacuum",
+      "arguments": {
+       "action": "start",
+       "room": "living_room"
+      }
+     }
+    ],
+    "reasoning": "'check whether the robot vacuum is charging' -> start_robot_vacuum action 'start' room 'living_room' (implied from 'robot vacuum').",
+    "confidence": 0.0268,
+    "prefill_tps": 1412.5,
+    "decode_tps": 552.0,
+    "peak_ram_mb": 156.4,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.1298382499953732,
+   "exact_match": true
+  },
+  {
+   "query": "play some jazz in the living room",
+   "category": "irrelevant",
+   "want": [],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "control_blinds",
+      "arguments": {
+       "room": "living_room",
+       "action": "open"
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "'play some jazz' -> action 'play', 'living room' -> room 'living_room'.",
+    "confidence": 0.2183,
+    "prefill_tps": 1344.5,
+    "decode_tps": 412.2,
+    "peak_ram_mb": 156.9,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.13516374991741031,
+   "exact_match": false
+  },
+  {
+   "query": "don't turn on the study lights",
+   "category": "negation",
+   "want": [],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "control_lights",
+      "arguments": {
+       "room": "study",
+       "action": "on"
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "Prohibition on turning on study lights. Alternative: control_lights with room 'study', action 'on'.",
+    "confidence": 0.1887,
+    "prefill_tps": 1371.4,
+    "decode_tps": 458.8,
+    "peak_ram_mb": 157.2,
+    "validation": {
+     "ungrounded": [],
+     "negation": true
+    }
+   },
+   "wall_s": 0.12994191702455282,
+   "exact_match": false
+  },
+  {
+   "query": "do not close the living room blinds",
+   "category": "negation",
+   "want": [],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "control_blinds",
+      "arguments": {
+       "room": "living_room",
+       "action": "close"
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "Prohibition on closeing blinds. Alternative request: close living room blinds. room 'living_room', action 'close'.",
+    "confidence": 0.5985,
+    "prefill_tps": 1451.8,
+    "decode_tps": 476.6,
+    "peak_ram_mb": 157.5,
+    "validation": {
+     "ungrounded": [],
+     "negation": true
+    }
+   },
+   "wall_s": 0.13606300007086247,
+   "exact_match": false
+  },
+  {
+   "query": "never run the vacuum while I am on a call",
+   "category": "negation",
+   "want": [],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [],
+    "suppressed_calls": [
+     {
+      "name": "start_robot_vacuum",
+      "arguments": {
+       "action": "start"
+      }
+     }
+    ],
+    "reasoning": "'never run the vacuum' -> start_robot_vacuum action 'start'. No room specified, so omit optional room.",
+    "confidence": 0.2643,
+    "prefill_tps": 1471.4,
+    "decode_tps": 478.4,
+    "peak_ram_mb": 157.5,
+    "validation": {
+     "ungrounded": [],
+     "negation": true
+    }
+   },
+   "wall_s": 0.12072358303703368,
+   "exact_match": true
+  },
+  {
+   "query": "dim the bedroom lights to 150 percent",
+   "category": "invalid",
+   "want": [],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "control_lights",
+      "arguments": {
+       "room": "bedroom",
+       "action": "dim"
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "room 'bedroom' from query; action 'dim' from 'dim'; brightness_percent 150 from '150 percent'.",
+    "confidence": 0.5868,
+    "prefill_tps": 1648.7,
+    "decode_tps": 424.9,
+    "peak_ram_mb": 157.5,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.14488758391235024,
+   "exact_match": false
+  },
+  {
+   "query": "set the thermostat to 40 degrees",
+   "category": "invalid",
+   "want": [],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [],
+    "suppressed_calls": [
+     {
+      "name": "set_thermostat",
+      "arguments": {
+       "temperature": 20
+      }
+     }
+    ],
+    "reasoning": "'40 degrees' -> temperature 40.",
+    "confidence": 0.0,
+    "prefill_tps": 1179.8,
+    "decode_tps": 284.1,
+    "peak_ram_mb": 157.5,
+    "validation": {
+     "ungrounded": [
+      "set_thermostat.temperature"
+     ],
+     "negation": false
+    }
+   },
+   "wall_s": 0.11440449999645352,
+   "exact_match": true
+  },
+  {
+   "query": "turn off the bedroom lights and set the thermostat to 18 degrees",
+   "category": "parallel",
+   "want": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "off"
+     }
+    },
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 18
+     }
+    }
+   ],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "control_lights",
+      "arguments": {
+       "room": "bedroom",
+       "action": "off"
+      }
+     },
+     {
+      "name": "set_thermostat",
+      "arguments": {
+       "temperature": 18
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "'turn off the bedroom lights' -> room 'bedroom', action 'off'; 'set the thermostat to 18 degrees' -> temperature 18",
+    "confidence": 0.5752,
+    "prefill_tps": 1619.0,
+    "decode_tps": 438.1,
+    "peak_ram_mb": 157.9,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.16827945807017386,
+   "exact_match": true
+  },
+  {
+   "query": "start the vacuum in the kitchen and open the living room blinds",
+   "category": "parallel",
+   "want": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start",
+      "room": "kitchen"
+     }
+    },
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "living_room",
+      "action": "open"
+     }
+    }
+   ],
+   "response": {
+    "type": "call",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [
+     {
+      "name": "start_robot_vacuum",
+      "arguments": {
+       "action": "start",
+       "room": "kitchen"
+      }
+     },
+     {
+      "name": "control_blinds",
+      "arguments": {
+       "room": "kitchen",
+       "action": "open"
+      }
+     }
+    ],
+    "suppressed_calls": [],
+    "reasoning": "'start the vacuum in the kitchen' -> action 'start', room 'kitchen'; 'open the living room blinds' -> room 'living_room', action 'open'",
+    "confidence": 0.4757,
+    "prefill_tps": 1245.1,
+    "decode_tps": 417.1,
+    "peak_ram_mb": 158.1,
+    "validation": {
+     "ungrounded": [],
+     "negation": false
+    }
+   },
+   "wall_s": 0.22537083399947733,
+   "exact_match": false
+  }
+ ]
+}

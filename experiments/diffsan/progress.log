@@ -1,0 +1,91 @@
+2026-10-16 14:37:58 [taskA] starting HF download of needle3 checkpoint/tokenizer/config
+2026-10-16 14:39:27 [taskA] download done (242MB safetensors, F16); creating .venv-needle (pip cactus-needle) and .venv-torch (system-site torch 2.12.1)
+2026-10-16 14:39:39 [taskB] start: exploring needle repo; template found in needle/model/finetune.py:render_example
+2026-10-16 14:40:17 [taskB] engine wheel + needle3.cact downloaded to data_dl/needle3_engine, symlinked into ~/.cache/cactus-needle/v3/3.3.1
+2026-10-16 14:41:19 [taskB] downloaded mllmTeam/DroidCall (apache-2.0) and google/mobile-actions (cc-by-4.0) to data_dl/
+2026-10-16 14:41:40 [taskA] launching official engine run (cactus-needle 3.2.4, .venv-needle)
+2026-10-16 14:42:24 [taskC] start: writing experiments/diffsan/diffusion.py (DiffSAN subclass of san_torch.SAN; mask_id=22 <imagen>; ladder via bisection order ported from architecture.py)
+2026-10-16 14:44:47 [taskA] loaded needle3.safetensors depth=20 layers=(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19) engram_layers=(3, 7, 11, 15, 19) global_layers=(4, 9, 14, 19) params=120,948,784 (dropped ['confidence_head/gain', 'confidence_head/probes', 'confidence_head/proj/bias', 'confidence_head/proj/kernel', 'confidence_head/query', 'confidence_head/row_bias']) in 3.5s on mps
+2026-10-16 14:45:04 [taskA] sanity 20L: mean call NLL pos=0.593 refusal=2.787 argmax-acc=0.833 -> /Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/sanity_loss_20L.json
+2026-10-16 14:45:27 [taskA] loaded needle3.safetensors depth=8 layers=(0, 4, 6, 9, 11, 14, 16, 19) engram_layers=(4, 7) global_layers=(1, 3, 5, 7) params=52,154,848 (dropped ['confidence_head/gain', 'confidence_head/probes', 'confidence_head/proj/bias', 'confidence_head/proj/kernel', 'confidence_head/query', 'confidence_head/row_bias']) in 2.2s on mps
+2026-10-16 14:45:30 [taskA] loaded needle3.safetensors depth=20 layers=(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19) engram_layers=(3, 7, 11, 15, 19) global_layers=(4, 9, 14, 19) params=120,948,784 (dropped ['confidence_head/gain', 'confidence_head/probes', 'confidence_head/proj/bias', 'confidence_head/proj/kernel', 'confidence_head/query', 'confidence_head/row_bias']) in 4.8s on mps
+2026-10-16 14:45:37 [taskA] sanity 8L: mean call NLL pos=0.405 refusal=3.444 argmax-acc=0.794 -> /Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/sanity_loss_8L.json
+2026-10-16 14:45:40 [taskA] loaded needle3.safetensors depth=4 layers=(0, 9, 14, 19) engram_layers=(3,) global_layers=(1, 2, 3) params=29,223,536 (dropped ['confidence_head/gain', 'confidence_head/probes', 'confidence_head/proj/bias', 'confidence_head/proj/kernel', 'confidence_head/query', 'confidence_head/row_bias']) in 1.5s on mps
+2026-10-16 14:45:47 [taskA] sanity 4L: mean call NLL pos=0.454 refusal=4.206 argmax-acc=0.710 -> /Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/sanity_loss_4L.json
+2026-10-16 14:45:53 [taskA] timing cpu done -> /Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/timing_cpu_t2.json
+2026-10-16 14:48:52 [taskB:teacher] gold_env_suite: 192 rows, 0 already labeled, 192 to do
+2026-10-16 14:49:16 [taskB:teacher] gold_env_suite: 100/192 done, 0.239 s/row, exact=81/100
+2026-10-16 14:49:38 [taskB:teacher] gold_env_suite: 192/192 done, 0.240 s/row, exact=161/192
+2026-10-16 14:49:38 [taskB:teacher] gold_env_suite: FINAL exact=161/192=0.8385 names=0.8438 exact_pregate=0.6510
+2026-10-16 14:49:38 [taskB:teacher] gold_droidcall: 200 rows, 0 already labeled, 200 to do
+2026-10-16 14:50:14 [taskB:teacher] gold_droidcall: 100/200 done, 0.352 s/row, exact=37/100
+2026-10-16 14:50:41 [taskB:teacher] gold_droidcall: 200/200 done, 0.315 s/row, exact=93/200
+2026-10-16 14:50:41 [taskB:teacher] gold_droidcall: FINAL exact=93/200=0.4650 names=0.6350 exact_pregate=0.5000
+2026-10-16 14:50:42 [taskB:teacher] gold_mobile_actions: 961 rows, 0 already labeled, 961 to do
+2026-10-16 14:52:29 [taskB:teacher] gold_mobile_actions: 100/961 done, 1.069 s/row, exact=90/100
+2026-10-16 14:52:45 [taskB:teacher] synth_env: 9000 rows, 0 already labeled, 9000 to do
+2026-10-16 14:54:17 [taskB:teacher] synth_env: 100/9000 done, 0.927 s/row,
+2026-10-16 14:55:50 [taskA] decode 20L greedy: truth 19/32, official 17 -> /Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/decode_20L.json
+2026-10-16 14:57:02 [taskA] timing mps done -> /Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/timing_mps.json
+2026-10-16 14:57:08 [taskA] loaded needle3.safetensors depth=8 layers=(0, 4, 6, 9, 11, 14, 16, 19) engram_layers=(4, 7) global_layers=(1, 3, 5, 7) params=52,154,848 (dropped ['confidence_head/gain', 'confidence_head/probes', 'confidence_head/proj/bias', 'confidence_head/proj/kernel', 'confidence_head/query', 'confidence_head/row_bias']) in 3.4s on mps
+2026-10-16 15:04:50 [taskA] decode 8L greedy: truth 15/32, official 16 -> /Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/decode_8L.json
+2026-10-16 15:16:39 [taskC] diffusion.py + test_diffusion.py written; fast tests 7/7; toy copy 100% exact at S=L,3,2,1 (600 steps); toy rotation S=6 0.39 vs S=1 0.0 (700 steps); needle3 ckpt loads strictly into DiffSAN, 20L AR greedy gives correct set_alarm call on CPU
+2026-10-16 15:18:32 [taskA] prefix_decode 20L: forced-<think> greedy matches truth 20/32, official 18/32; NLL(engine output)=0.330
+2026-10-16 15:19:10 [taskA] timing mps done -> /Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/timing_mps.json
+2026-10-16 15:19:31 [taskA] DONE. Files: load_needle.py, run_official_engine.py, prefix_decode.py, summarize.py, smart_home_env.json, official_engine.json, sanity_loss_{20,8,4}L.json, first_token_20L.json, decode_{20,8}L.json, prefix_decode_20L.json, timing_cpu_t2.json, timing_mps.json, timing_mps_recheck.json
+2026-10-16 15:23:40 [taskC] done. Extra calibration: rotation toy S=L 0.52 after 1400 diffusion steps vs AR-trained reference 1.00 after 700 steps (same tiny model) -> diffusion objective is the sample-efficiency bottleneck on multimodal outputs, not capacity. Full suite: 9/9 (copy 100% all S; rotation S=6 0.39 vs S=1 0.0).
+2026-10-16 15:29:53 [taskD] [probe_fp32] objective=diffusion engram=hash_mask depth=8 L=56 batch=8 lr=0.0002 steps=8 weight=none autocast=False trainable=52,154,848 train_rows=8984 truncated_targets=162
+2026-10-16 15:30:15 [taskD] [probe_fp32] PROBE 1626 ms/step batch=8 T=713 loss=8.578 acc=0.041 gradnorm=235.32
+2026-10-16 15:30:35 [taskD] [probe_bf16] objective=diffusion engram=hash_mask depth=8 L=56 batch=8 lr=0.0002 steps=8 weight=none autocast=True trainable=52,154,848 train_rows=8984 truncated_targets=162
+2026-10-16 15:31:02 [taskD] [probe_bf16] PROBE 2475 ms/step batch=8 T=713 loss=8.137 acc=0.041 gradnorm=462.53
+2026-10-16 15:31:29 [taskD] [probe_ar] objective=ar engram=hash_mask depth=8 L=56 batch=8 lr=0.0002 steps=8 weight=none autocast=False trainable=52,154,848 train_rows=8984 truncated_targets=162
+2026-10-16 15:31:48 [taskD] [probe_ar] PROBE 2126 ms/step batch=8 T=713 loss=0.504 acc=0.909 gradnorm=5.26
+2026-10-16 15:32:38 [taskD] [pilot_hash] objective=diffusion engram=hash_mask depth=8 L=56 batch=8 lr=0.0002 steps=150 weight=none autocast=False trainable=52,154,848 train_rows=8984 truncated_targets=162
+2026-10-16 15:32:38 [taskD] [pilot_zero] objective=diffusion engram=zero_masked depth=8 L=56 batch=8 lr=0.0002 steps=150 weight=none autocast=False trainable=52,154,848 train_rows=8984 truncated_targets=162
+2026-10-16 15:41:11 [taskD] [diag] objective=diffusion engram=hash_mask depth=8 L=56 batch=8 lr=0.0002 steps=12 weight=none autocast=False trainable=52,154,848 train_rows=8984 truncated_targets=162
+2026-10-16 15:42:00 [taskD] [diag] step 1/12 loss 8.8510 tok-acc 0.071 lr 4.00e-05 gn 344.58 46.78s/step elapsed 0.8min
+2026-10-16 15:50:10 [taskD] [diag] step 2/12 loss 8.7074 tok-acc 0.073 lr 8.00e-05 gn 117.91 268.20s/step elapsed 8.9min
+2026-10-16 15:50:18 [taskD] [diag] step 3/12 loss 7.5876 tok-acc 0.097 lr 1.20e-04 gn 357.90 181.57s/step elapsed 9.1min
+2026-10-16 15:50:26 [taskD] [diag] step 4/12 loss 8.3873 tok-acc 0.096 lr 1.60e-04 gn 286.98 138.23s/step elapsed 9.2min
+2026-10-16 15:50:27 [taskD] [diag] step 5/12 loss 8.4028 tok-acc 0.093 lr 2.00e-04 gn 490.74 110.79s/step elapsed 9.2min
+2026-10-16 15:50:28 [taskD] [diag] step 6/12 loss 7.1106 tok-acc 0.026 lr 2.00e-04 gn 243.13 92.49s/step elapsed 9.2min
+2026-10-16 15:50:31 [taskD] [diag] step 7/12 loss 9.1889 tok-acc 0.048 lr 1.91e-04 gn 688.95 79.68s/step elapsed 9.3min
+2026-10-16 15:50:33 [taskD] [diag] step 8/12 loss 7.4975 tok-acc 0.041 lr 1.66e-04 gn 160.78 69.92s/step elapsed 9.3min
+2026-10-16 15:50:39 [taskD] [diag] step 9/12 loss 7.1861 tok-acc 0.068 lr 1.30e-04 gn 42.03 62.84s/step elapsed 9.4min
+2026-10-16 15:50:54 [taskD] [diag] step 10/12 loss 8.2891 tok-acc 0.124 lr 9.00e-05 gn 244.04 58.13s/step elapsed 9.7min
+2026-10-16 15:51:06 [taskD] [diag] step 11/12 loss 7.6670 tok-acc 0.048 lr 5.39e-05 gn 396.70 53.91s/step elapsed 9.9min
+2026-10-16 15:51:08 [taskD] [diag] step 12/12 loss 9.5878 tok-acc 0.024 lr 2.89e-05 gn 566.99 49.61s/step elapsed 9.9min
+2026-10-16 15:51:55 [taskD] [pilot_hash] objective=diffusion engram=hash_mask depth=8 L=56 batch=8 lr=0.0002 steps=150 weight=none autocast=False trainable=52,154,848 train_rows=8984 truncated_targets=162
+2026-10-16 15:51:57 [taskD] [smoke_ar_pre8] eval mode=ar ckpt=None depth=8 split=gold rows=16 L=56 steps=1,2,4,8,16,32 remask=None
+2026-10-16 15:52:43 [taskD] [smoke_ar_pre8] ar S=None: exact 0.250 names 0.375 parse_fail 0.562 wall 46s passes 56 tok_acc {key:0.00, marker:0.00, name:0.02, structure:0.04, value:0.00} cats {positive:0.25}
+2026-10-16 15:57:13 [taskD] [probe_accum] objective=diffusion engram=hash_mask depth=8 L=56 batch=8 lr=0.0002 steps=8 weight=none autocast=False trainable=52,154,848 train_rows=8984 truncated_targets=162
+2026-10-16 15:57:54 [taskD] [probe_accum] PROBE 3999 ms/step batch=8/2 T=713 loss=8.752 mps_mem=1.4GB acc=0.064 gradnorm=772.94
+2026-10-16 15:58:37 [taskD] [pilot_hash] objective=diffusion engram=hash_mask depth=8 L=56 batch=8 lr=0.0002 steps=100 weight=none autocast=False trainable=52,154,848 train_rows=8984 truncated_targets=162
+2026-10-16 15:59:36 [taskD] [pilot_hash] step 20/100 loss 7.9299 tok-acc 0.080 lr 2.00e-04 gn 491.31 2.85s/step elapsed 1.0min mps_mem 1.4GB
+2026-10-16 16:00:29 [taskD] [pilot_hash] step 40/100 loss 6.0154 tok-acc 0.098 lr 1.76e-04 gn 37.30 2.77s/step elapsed 1.8min mps_mem 1.4GB
+2026-10-16 16:01:25 [taskD] [pilot_hash] step 60/100 loss 5.4316 tok-acc 0.094 lr 1.14e-04 gn 382.07 2.78s/step elapsed 2.8min mps_mem 1.4GB
+2026-10-16 16:02:17 [taskD] [pilot_hash] step 80/100 loss 5.4919 tok-acc 0.219 lr 4.89e-05 gn 607.66 2.73s/step elapsed 3.6min mps_mem 1.4GB
+2026-10-16 16:03:06 [taskD] [pilot_hash] step 100/100 loss 5.2332 tok-acc 0.300 lr 2.01e-05 gn 56.83 2.67s/step elapsed 4.5min mps_mem 1.4GB
+2026-10-16 16:03:06 [taskD] [pilot_hash] saved 308 tensors -> ckpt/pilot_hash.pt
+2026-10-16 16:03:22 [taskD] [pilot_zero] objective=diffusion engram=zero_masked depth=8 L=56 batch=8 lr=0.0002 steps=100 weight=none autocast=False trainable=52,154,848 train_rows=8984 truncated_targets=162
+2026-10-16 16:04:15 [taskD] [pilot_zero] step 20/100 loss 7.9757 tok-acc 0.078 lr 2.00e-04 gn 518.79 2.60s/step elapsed 0.9min mps_mem 1.4GB
+2026-10-16 16:05:02 [taskD] [pilot_zero] step 40/100 loss 6.0186 tok-acc 0.096 lr 1.76e-04 gn 51.02 2.48s/step elapsed 1.7min mps_mem 1.4GB
+2026-10-16 16:05:50 [taskD] [pilot_zero] step 60/100 loss 5.4058 tok-acc 0.094 lr 1.14e-04 gn 45.40 2.45s/step elapsed 2.5min mps_mem 1.4GB
+2026-10-16 16:06:41 [taskD] [pilot_zero] step 80/100 loss 5.3112 tok-acc 0.315 lr 4.89e-05 gn 21.60 2.47s/step elapsed 3.3min mps_mem 1.4GB
+2026-10-16 16:07:24 [taskD] [pilot_zero] step 100/100 loss 5.0807 tok-acc 0.468 lr 2.01e-05 gn 30.34 2.41s/step elapsed 4.0min mps_mem 1.4GB
+2026-10-16 16:07:25 [taskD] [pilot_zero] saved 308 tensors -> ckpt/pilot_zero.pt
+2026-10-16 16:07:27 [taskD] pilots done -> engram mode for main runs: zero_masked
+2026-10-16 16:07:39 [taskD] [diff8_zero_masked] objective=diffusion engram=zero_masked depth=8 L=56 batch=8 lr=0.0002 steps=500 weight=none autocast=False trainable=52,154,848 train_rows=8984 truncated_targets=162
+2026-10-16 16:09:23 [taskD] [diff8_zero_masked] step 50/500 loss 7.2025 tok-acc 0.083 lr 2.00e-04 gn 447.97 2.05s/step elapsed 1.7min mps_mem 1.4GB
+2026-10-16 16:10:40 [taskD] [diff8_zero_masked] step 100/500 loss 5.2228 tok-acc 0.330 lr 1.95e-04 gn 31.26 1.80s/step elapsed 3.0min mps_mem 1.4GB
+2026-10-16 16:11:58 [taskD] [diff8_zero_masked] step 150/500 loss 4.1688 tok-acc 0.663 lr 1.79e-04 gn 23.95 1.72s/step elapsed 4.3min mps_mem 1.4GB
+2026-10-16 16:13:23 [taskD] [diff8_zero_masked] step 200/500 loss 3.5042 tok-acc 0.696 lr 1.56e-04 gn 195.86 1.71s/step elapsed 5.7min mps_mem 1.4GB
+2026-10-16 16:14:48 [taskD] [diff8_zero_masked] step 250/500 loss 2.6868 tok-acc 0.697 lr 1.26e-04 gn 28.54 1.71s/step elapsed 7.1min mps_mem 1.4GB
+2026-10-16 16:16:03 [taskD] [diff8_zero_masked] step 300/500 loss 1.8159 tok-acc 0.748 lr 9.50e-05 gn 180.61 1.68s/step elapsed 8.4min mps_mem 1.4GB
+2026-10-16 16:17:11 [taskD] [diff8_zero_masked] step 350/500 loss 1.8199 tok-acc 0.728 lr 6.55e-05 gn 28.85 1.63s/step elapsed 9.5min mps_mem 1.4GB
+2026-10-16 16:18:21 [taskD] [diff8_zero_masked] step 400/500 loss 1.6487 tok-acc 0.744 lr 4.15e-05 gn 22.33 1.60s/step elapsed 10.7min mps_mem 1.4GB
+2026-10-16 16:19:35 [taskD] [diff8_zero_masked] step 450/500 loss 1.6837 tok-acc 0.735 lr 2.56e-05 gn 20.15 1.59s/step elapsed 11.9min mps_mem 1.4GB
+2026-10-16 16:20:41 [taskD] [diff8_zero_masked] step 500/500 loss 1.5753 tok-acc 0.741 lr 2.00e-05 gn 8.91 1.56s/step elapsed 13.0min mps_mem 1.4GB
+2026-10-16 16:20:42 [taskD] [diff8_zero_masked] saved 308 tensors -> ckpt/diff8_zero_masked.pt
+2026-10-16 16:20:53 [taskD] [ar8] objective=ar engram=zero_masked depth=8 L=56 batch=8 lr=0.0002 steps=500 weight=none autocast=False trainable=52,154,848 train_rows=8984 truncated_targets=162
+2026-10-16 16:22:18 [taskD] [ar8] step 50/500 loss 0.3774 tok-acc 0.915 lr 2.00e-04 gn 6.32 1.67s/step elapsed 1.4min mps_mem 1.4GB
