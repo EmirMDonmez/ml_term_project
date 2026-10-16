@@ -26,7 +26,7 @@ import json
 import os
 import re
 
-ROOT = "/Users/baydogan/Desktop/les/University/Machine Learning/TermProject"
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TOKENIZER_PATH = os.path.join(ROOT, "data_dl/needle3/tokenizer/tokenizer.model")
 
 PAD_ID, EOS_ID, BOS_ID, UNK_ID = 0, 1, 2, 3

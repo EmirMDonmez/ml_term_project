@@ -1,0 +1,49 @@
+diff --git a/baselines/backprop.py b/baselines/backprop.py
+index e5a7db4..d4b3f69 100644
+--- a/baselines/backprop.py
++++ b/baselines/backprop.py
+@@ -56,14 +56,17 @@ def main():
+     args.lr = defaults['lr'] if args.lr is None else args.lr
+     args.momentum = defaults['momentum'] if args.momentum is None else args.momentum
+ 
+-    if not torch.cuda.is_available():
+-        parser.error('Training requires a CUDA GPU.')
+     if int(os.environ.get('WORLD_SIZE', 1)) != 1:
+         parser.error('This baseline uses one GPU; launch it with python, not torchrun.')
+     if args.lr <= 0 or not 0 <= args.momentum < 1:
+         parser.error('Use a positive learning rate and momentum in [0, 1).')
+-    device = torch.device('cuda', 0)
+-    torch.cuda.set_device(device)
++    if torch.cuda.is_available():
++        device = torch.device('cuda', 0)
++        torch.cuda.set_device(device)
++    elif torch.backends.mps.is_available():
++        device = torch.device('mps')
++    else:
++        parser.error('Training requires a CUDA or MPS GPU.')
+     torch.set_float32_matmul_precision('high')
+ 
+     config = GPTConfig()
+diff --git a/dust.py b/dust.py
+index c7d08ee..a7fa4bb 100644
+--- a/dust.py
++++ b/dust.py
+@@ -491,11 +491,14 @@ def main():
+     )
+     args = parser.parse_args()
+ 
+-    if not torch.cuda.is_available():
+-        parser.error('Training requires a CUDA GPU.')
+     rank, world = int(os.environ.get('RANK', 0)), int(os.environ.get('WORLD_SIZE', 1))
+-    device = torch.device('cuda', int(os.environ.get('LOCAL_RANK', 0)))
+-    torch.cuda.set_device(device)
++    if torch.cuda.is_available():
++        device = torch.device('cuda', int(os.environ.get('LOCAL_RANK', 0)))
++        torch.cuda.set_device(device)
++    elif torch.backends.mps.is_available():
++        device = torch.device('mps')  # fp32, single process
++    else:
++        parser.error('Training requires a CUDA or MPS GPU.')
+     torch.set_float32_matmul_precision('high')
+     if world > 1:
+         torch.distributed.init_process_group('nccl', device_id=device)
