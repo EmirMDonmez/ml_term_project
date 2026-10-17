@@ -1,10 +1,46 @@
 ## Findings
 
-**Status.** copy K=32 (96 runs), sort, recall and compress (108 runs) and the compute-matched REINFORCE / corrected oracle
-controls (CPU) are complete. The copy K=V=16 phase (45 MPS runs + 9 CPU runs) was still running when this file was
-written, so its two tables are partial (1-2 seeds per row); `sweep.py` keeps appending to results.jsonl and
-`python3 report.py` regenerates this file from whatever has landed (`python3 merge.py` folds results_extra.jsonl
-into results.jsonl once the sweep has exited).
+**Status.** All phases are complete: copy K=32 (96 runs + 6 Gumbel tau=2 + 3 reinforce_loo lr 1e-2), sort, recall and
+compress (108 runs), copy K=V=16 with and without diversity (45 MPS + 9 CPU runs, 9 of them re-run after the scale fix
+below), plus the CPU reinforce_loo / corrected oracle controls. `merge.py` and `fix.py --apply` have been run, so
+results.jsonl holds everything (invalidated rows are kept in results_invalidated.jsonl); `python3 report.py`
+regenerates results.md.
+
+0. **Adversarial review pass (estimator correctness, leakage, compute).**
+   - *Leakage:* none found. The decoder's only inputs are the K code embeddings (+ the query token in recall), its own
+     position table and its own blocks; the encoder and decoder share no parameters (separate token, position and code
+     tables); no batch-coupled layers (LayerNorm is per token, attention is within a sequence, dust's n draws are
+     stacked along the batch axis). Held-out set uses a disjoint generator seed. Evaluation is the hard argmax for
+     every arm (oracle: its fixed oracle codes).
+   - *dust sign / centering / scale* (`probes/gradcheck.py`, through the real `train_step` code path). 1-position toy
+     with K=6 codes and a fixed loss table, where F(l) = sum_k c_k P(argmax(l + sigma a) = k) is computed by
+     quadrature and differentiated by central finite differences: cos(dust, FD) = 0.999-1.000 at sigma 0.5 and 2;
+     norm ratio = 0.50 / 0.98 / 1.00 at chunk n = 2 / 64 / 4096, exactly the (1 - 1/n) shrink expected from Dust's
+     self-inclusive chunk-mean centering (harmless under Adam; ~6% at P=16). So the estimator is the unbiased
+     perturbed-argmax gradient (Berthet et al. 2020) up to that factor. Real model, one copy batch: vs. a P=16k
+     ground-truth estimate of the smoothed gradient, single-step dust has cos 0.24-0.39 (P=16), 0.45-0.65 (P=64),
+     0.70-0.86 (P=256) - i.e. it is mostly variance-limited; the per-position (identity) credit introduces only a small
+     bias (cos 0.94-0.98 between identity-credit and all-credit ground truths). The exact soft-model gradient (tau = sigma)
+     has cos 0.92 with the smoothed gradient at init but only 0.32-0.76 on a mid-training decoder; the STE surrogate
+     has cos 0.68-0.87 at init and ~0 (-0.17..-0.06) mid-training - STE does NOT follow the smoothed objective, which is
+     consistent with its different behaviour on collisions (finding 3).
+   - **Bug fixed: dust / reinforce_loo error on the wrong scale.** Their encoder error estimated the gradient of the
+     *summed* loss (B*T_out = 512x the mean-loss gradient every backprop arm uses; measured 670-3170x). Adam is scale
+     invariant, so every diversity = 0 row is unaffected, but with diversity 0.3 the diversity term was effectively
+     0.3/512 (old div 0 and div 0.3 dust/reinforce_loo rows were near-identical, some bit-identical). Fixed
+     (`err /= P * B * T_out`), the 9 affected K=V=16 runs re-run on CPU (`fix.py`): dust now benefits from diversity
+     (0.75-0.77 -> 0.85-0.87 token acc) but still solves 0/6.
+   - **Bug fixed: merge/report dropped valid recall oracle rows.** The broken-oracle filter (`tok acc < 0.5`) also
+     matched the (legitimately low, post-fix) recall oracle rows; restricted to the pre-fix copy K=32 rows.
+   - *Baselines tuned further:* Gumbel-ST at tau = 2.0 (outside the original grid) solves copy K=32 on **6/6** runs
+     (lr 3e-3: 75/50/100 steps; lr 1e-3: 75/125/225), i.e. Gumbel-ST was under-tuned and is as good as STE here.
+     reinforce_loo at lr 1e-2: 0/3 (0.76-0.88), so its lr grid was not the limiting factor. The single-sample REINFORCE
+     arms are textbook (per-position credit, EMA baseline, Gumbel-max sampling); reinforce_loo (RLOO, P=64) is the
+     strong, compute-matched form.
+   - *Compute accounting:* "dec fwd/step" counts forwards only, which flatters the one-sample arms (they also do a
+     decoder backward). report.py now also prints "dec fwd-equiv" (backward = 2 forwards): STE/Gumbel 3/step, dust
+     P=64+pd8 91/step, so dust's real overhead is ~30x per step, not 73x. Seeds differ in init, data, held-out set and
+     noise streams (all derived from the seed); arms with the same seed share init and data (paired comparison).
 
 1. **Bug fixed in this pass: the oracle control was scored with the wrong codes.** `run.py::evaluate()` used
    `model.predict()` (encoder argmax) for every arm, including `oracle`, whose decoder is trained on the *true*
@@ -64,22 +100,23 @@ into results.jsonl once the sweep has exited).
    variants. Compress needs the two codes of a pair to agree on a joint (high digit, low digit) encoding; a
    per-position jitter reward cannot see which of the two codes should change, so dust gets no usable signal.
 
-7. **copy, K=V=16 (no slack) - partial, 1-2 seeds so far.** With no spare codes every arm collapses into a code
-   collision without a diversity term: STE 0.88 (= 2 collisions), soft 0.81, Gumbel 0.75, REINFORCE 0.57,
-   reinforce_loo 0.61-0.78 (0/8 runs solve; oracle 2/2 in 25 steps). With wav2vec-style diversity loss 0.3 the one
-   finished Gumbel-ST seed solves it (550 steps) while STE still sits at 0.88 and reinforce_loo at 0.70. Consistent
-   with finding 3 (collisions are the failure mode) and with probe 02 (K=16 + diversity 1.0: Gumbel 75 steps). The
-   dust +pd8 rows for this regime had not finished at the time of writing.
+7. **copy, K=V=16 (no slack), 3 seeds, complete.** With no spare codes every arm collapses into a code collision
+   without a diversity term (0/3 for every estimator; oracle 3/3 in 25 steps): soft 0.83, Gumbel 0.81, dust 0.75-0.77,
+   STE 0.73, reinforce_loo 0.69, REINFORCE 0.60. With wav2vec-style diversity 0.3 (scale bug fixed): Gumbel-ST 1/3
+   (0.96 mean), STE 1/3 (0.93), dust +pd8 0/3 (0.87), dust sigma=4 0/3 (0.85), reinforce_loo 0/3 (0.83), REINFORCE
+   0/3 (0.83). Diversity helps every arm, but only the straight-through arms ever unlock a seed.
 
 8. **Bottom line for the project.** On a hard discrete bottleneck, dust-style per-position activation jitter is a
    valid but expensive estimator: it works where the credit structure is per-position (copy) and only when the
-   decoder is also trained on perturbed codes, costs 50-700x the decoder forwards of STE to reach the same
+   decoder is also trained on perturbed codes, costs 40-650x the decoder compute of STE (forward-equivalents, backward = 2 forwards) to reach the same
    accuracy, beats a compute-matched score-function REINFORCE, and fails (sometimes below a frozen encoder) when
-   codes must coordinate (sort, compress). The straight-through estimator - which dust cannot use by construction,
-   since it needs the derivative below the argmax - is the clear winner on every informative task.
+   codes must coordinate (sort, compress). The straight-through estimators (STE, and Gumbel-ST once tau is tuned to 2) - which dust
+   cannot use by construction, since they need the derivative below the argmax - are the clear winners on every
+   informative task.
 
 **Caveats.** 3 seeds and outcomes that are bimodal, so medians over seeds are coarse (the "seeds (solved)" column
 is the more reliable number); lr grid {1e-3, 3e-3}, tau {0.5, 1}, dust sigma {2 (+pd8), 4} and P {16, 64, 256} only;
 2000 (copy) / 3000 (other tasks) step cap; reinforce_loo and the oracle re-runs were on CPU (ms/step not comparable
 to the MPS rows; "dec fwd to 99%" is the device-independent cost). The task-phase settings were each method's best
-copy setting, not re-tuned per task.
+copy setting, not re-tuned per task; Gumbel-ST's task rows use tau=1 (tau=2 was found after the task phase), so they
+under-state Gumbel. The copy K=V=16 dust/reinforce_loo diversity rows and all fix.py rows ran on CPU.

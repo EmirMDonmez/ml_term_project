@@ -1,18 +1,22 @@
 """Tests for dust_san.py (CPU, tiny config; float64 where the algebra is checked).
 
-    python3 experiments/san/test_dust_san.py            # tests 0-3 on CPU
+    python3 experiments/san/test_dust_san.py            # tests 0-3 and 5 on CPU
     python3 experiments/san/test_dust_san.py --mps      # also the SAN-dev MPS training smoke (test 4)
 
 0  PARITY/RESUME: the functional forward equals model(x, y, 'none'); zero-jitter resume from R0/R1 at
-   every layer reproduces the clean per-token loss.
+   every layer reproduces the clean per-token loss; with the same random jitter on each D group's sites,
+   the resumed forward equals the full forward.
 1  R-EXACTNESS: autograd's dL/d(site) at every site is fed to `reassemble` as if it were the estimate;
    the reassembled weight gradient must equal autograd's (rel err < 1e-5, float64). Embedding untied
    for this test so both credit sources are checked separately. Run without and with MLP padding.
-2  LOCAL-ORACLE: each L kind gets the TRUE downstream error as target; cosine of the local estimate to
-   autograd's site gradient at 64/256/1024 draws.
+2  LOCAL-ORACLE: each L kind gets the TRUE downstream error as target; cosine and scale β of the local
+   estimate to autograd's site gradient at 64/256/1024 draws.
 3  COSINE LADDER: full estimator at P in {64,256,1024} after 30 Adam warm-up steps; cosine to backprop
    per parameter group.
-4  MPS SMOKE: 20 Dust steps at SAN-dev (config.json), P=256, batch 8, seq 512.
+4  MPS SMOKE: 20 Dust steps at SAN-dev (config.json), P=256, batch 8, seq 512; backprop arm with the same
+   frozen groups, lr and data; measured cost per step.
+5  D-SITE ORACLE: each D group's estimate vs autograd's same-token error (its actual target) and the full
+   error, with the scale coefficient β; float64, CPU.
 Results go to dust_san_results.md next to this file.
 """
 import argparse
@@ -101,6 +105,22 @@ def test_parity_resume(model, cfg, x, y):
                 worst = max(worst, (est.losses(x, y, (kind, l)) - est.clean_loss).abs().max().item())
         log(f'- zero-jitter resume from R0/R1 at every layer: max |Δ| = {worst:.2e}')
         assert worst < 1e-6
+        # Zero jitter cannot show that the resumed path APPLIES the jitter (a resume that dropped it would
+        # pass above). Same random jitter on each D group's sites: full forward vs resumed forward.
+        worst, moved = 0.0, float('inf')
+        for l in range(cfg.num_layers):
+            writers = ['rattn', 'rmlp'] + (['inject'] if l in model.sites else [])
+            for names, kind in ((writers, 'R0'), (['hub'], 'R1'), (['rpre', 'rpost', 'rres'], 'R0')):
+                est.jitter = {f'{s}@{l}': 0.3 * torch.randn_like(est.cache[f'{s}@{l}']) for s in names}
+                try:
+                    full, resumed = est.losses(x, y), est.losses(x, y, (kind, l))
+                finally:
+                    est.jitter = {}
+                worst = max(worst, (full - resumed).abs().max().item())
+                moved = min(moved, (full - est.clean_loss).abs().max().item())
+        log(f'- jittered resume (same jitter, full vs resumed forward, every D group): max |Δ| = {worst:.2e} '
+            f'(the jitter moves the loss by >= {moved:.2e})')
+        assert worst < 1e-5 and moved > 1e-3
     log()
 
 
@@ -156,7 +176,8 @@ def test_r_exactness(model, cfg, x, y, label):
 
 # ---------------------------------------------------------------------------- test 2
 def test_local_oracle(model, cfg, x, y, draws=(64, 256, 1024)):
-    log('## 2. Local oracle (true downstream error as target), float64, cosine to autograd site gradient')
+    log('## 2. Local oracle (true downstream error as target), float64: cosine / β to autograd site gradient')
+    log('β = <ĝ, g>/|g|² (-> 1 iff unbiased in scale; cosine alone cannot see a wrong σ divisor or factor)')
     model = model.double()
     est = DUSTSAN(model, small_recipe(cfg, 64, nrep=8, slab=128, train_gains=True), seed=2)
     E, _ = autograd_reference(est, x, y)
@@ -189,10 +210,16 @@ def test_local_oracle(model, cfg, x, y, draws=(64, 256, 1024)):
                 errs = fn(K)
                 a = torch.cat([errs[s].flatten().double() for s in sorted(errs)])
                 b = torch.cat([E[s].flatten().double() for s in sorted(errs)])
-                cells.append(f'{cosine(a, b):.3f}')
+                cells.append(f'{cosine(a, b):.3f} / {scale(a, b):.2f}')
             log(f'| {label} | ' + ' | '.join(cells) + ' |')
     model.float()
     log()
+
+
+def scale(a, b):
+    """Regression coefficient of the estimate on the reference: E[β] = 1 for an unbiased estimate."""
+    a, b = a.flatten().double(), b.flatten().double()
+    return (a @ b / (b @ b)).item() if b.norm() > 0 else float('nan')
 
 
 def with_gamma(est, gamma, fn):
@@ -212,7 +239,7 @@ def test_cosine_ladder(model, cfg, x, y, pops=(64, 256, 1024)):
     groups = {}
     for n in P:
         groups.setdefault(group_of(n), []).append(n)
-    table, ratios = {g: [] for g in groups}, {g: [] for g in groups}
+    table, ratios, betas = {g: [] for g in groups}, {g: [] for g in groups}, {g: [] for g in groups}
     for P_ in pops:
         est = DUSTSAN(model, small_recipe(cfg, P_, slab=128, train_gains=True), seed=3)
         t0 = time.time()
@@ -222,15 +249,18 @@ def test_cosine_ladder(model, cfg, x, y, pops=(64, 256, 1024)):
             a = torch.cat([G[n].flatten().float() for n in names])
             b = torch.cat([P[n].flatten().float() for n in names])
             table[g].append(cosine(a, b))
+            betas[g].append(scale(a, b))
             ratios[g].append((a.norm() / b.norm()).item() if b.norm() > 0 else float('nan'))
         log(f'- P={P_}: recipe writers={est.settings.writers} hubs={est.settings.hubs} '
             f'routers={est.settings.routers} emb={est.settings.embedding} head={est.settings.head} '
             f'local={est.settings.local} nrep={est.settings.nrep}; {dt:.1f}s on CPU')
     log()
-    log('| group | ' + ' | '.join(f'cos P={p}' for p in pops) + ' | ' + ' | '.join(f'‖ĝ‖/‖∇‖ P={p}' for p in pops) + ' |')
+    log('β = <ĝ, ∇>/|∇|² (scale bias; noisy at small P), ‖ĝ‖/‖∇‖ (inflated by variance).')
+    log('| group | ' + ' | '.join(f'cos (β) P={p}' for p in pops) + ' | ' + ' | '.join(f'‖ĝ‖/‖∇‖ P={p}' for p in pops) + ' |')
     log('|---|' + '---|' * (2 * len(pops)))
     for g in sorted(table):
-        log(f'| {g} | ' + ' | '.join(f'{c:.3f}' for c in table[g]) + ' | ' + ' | '.join(f'{r:.2f}' for r in ratios[g]) + ' |')
+        log(f'| {g} | ' + ' | '.join(f'{c:.3f} ({b:.2f})' for c, b in zip(table[g], betas[g])) + ' | '
+            + ' | '.join(f'{r:.2f}' for r in ratios[g]) + ' |')
     log()
     return table
 
@@ -266,7 +296,11 @@ def test_mps_smoke(steps=20, population=256, batch=8, seq=512, lr=0.1, momentum=
     # backprop reference with the same optimizer and data (loss for context, time for the cost ratio)
     torch.manual_seed(0)
     ref = SAN(cfg).to(dev)
-    opt = torch.optim.SGD(ref.parameters(), lr=lr, momentum=momentum)
+    if not recipe.train_gains:   # DESIGN §3.3 freezing rule: frozen in BOTH arms
+        for name, p in ref.named_parameters():
+            if group_of(name) in GAIN_PARAMS:
+                p.requires_grad_(False)
+    opt = torch.optim.SGD([p for p in ref.parameters() if p.requires_grad], lr=lr, momentum=momentum)
     ref_losses, ref_times = [], []
     for step in range(steps):
         rows = data[step * batch:(step + 1) * batch, :seq + 1].long().to(dev)
@@ -288,13 +322,76 @@ def test_mps_smoke(steps=20, population=256, batch=8, seq=512, lr=0.1, momentum=
             ref(rows[:, :-1].contiguous(), rows[:, 1:].contiguous())
             torch.mps.synchronize()
             fwd_times.append(time.time() - t0)
-    log('- backprop SGD, same lr/data (context): ' + ', '.join(f'{v:.3f}' for v in ref_losses))
+    log('- backprop SGD, same lr/data/frozen gains (context): ' + ', '.join(f'{v:.3f}' for v in ref_losses))
     bp, fw, du = sum(ref_times[1:]) / (len(ref_times) - 1), sum(fwd_times[1:]) / (len(fwd_times) - 1), sum(times[1:]) / (len(times) - 1)
     draws = est.settings
     n_fwd = (sum(draws.writers) + sum(draws.hubs) + sum(draws.routers) + draws.embedding) // draws.nrep
     log(f'- cost per step (mean over steps 2..{steps}): Dust {du:.1f} s, backprop fwd+bwd+SGD {bp:.2f} s, '
         f'plain forward {fw:.2f} s -> Dust / backprop = {du / bp:.0f}x, Dust / forward = {du / fw:.0f}x '
         f'({n_fwd} draw forwards of batch {batch}x{draws.nrep} plus {draws.head} head slabs and the local kinds)')
+    log()
+
+
+# ---------------------------------------------------------------------------- test 5
+def test_direct_oracle(model, cfg, x, y, K=1024, nrep=8):
+    """Every D site (and the head) alone against autograd: its actual target is the SAME-TOKEN error
+    ∂L_t/∂y_t (Dust's γ=0 reward), computed with one backward per position. β -> 1 iff unbiased."""
+    log(f'## 5. D-site oracle (float64, K={K} draws per group, nrep={nrep}, default σ): estimate vs autograd')
+    model = model.double()
+    est = DUSTSAN(model, small_recipe(cfg, 64, nrep=nrep, slab=128), seed=5)
+    B, T, L, n = x.shape[0], x.shape[1], cfg.num_layers, cfg.mhc_lanes
+    sites = ['x0'] + [f'{k}@{l}' for l in range(L) for k in ('rattn', 'rmlp', 'hub', 'rpre', 'rpost', 'rres')]
+    sites += [f'inject@{l}' for l in model.sites] + ['logits']
+    model.requires_grad_(True)
+    with torch.enable_grad():
+        est.capture(x, y)
+        outs = [est.cache[s] for s in sites]
+        full = dict(zip(sites, torch.autograd.grad(est.clean_loss.sum(), outs, retain_graph=True)))
+        diag = {s: torch.zeros_like(o) for s, o in zip(sites, outs)}
+        for t in range(T):
+            for s, g in zip(sites, torch.autograd.grad(est.clean_loss[:, t].sum(), outs, retain_graph=True)):
+                diag[s][:, t] = g[:, t]
+    model.requires_grad_(False)
+
+    def proj(g):   # the rres estimate targets the projection of the error the noise is restricted to
+        g = g.view(B, T, n, n)
+        g = g - g.mean(-1, keepdim=True)
+        if est.settings.res_projection == 'double':
+            g = g - g.mean(-2, keepdim=True)
+        return g.reshape(B, T, n * n)
+    with torch.no_grad():
+        est.capture(x, y)
+        E = {}
+        for l in range(L):
+            writers = [f'rattn@{l}', f'rmlp@{l}'] + ([f'inject@{l}'] if l in model.sites else [])
+            E.update(est.direct_errors(writers, K, resume=('R0', l)))
+            E.update(est.direct_errors([f'hub@{l}'], K, resume=('R1', l)))
+            routers = [f'rpre@{l}', f'rpost@{l}'] + ([f'rres@{l}'] if l < L - 1 else [])   # as `estimate`
+            E.update(est.direct_errors(routers, K, resume=('R0', l)))
+        E.update(est.direct_errors(['x0'], K))
+        unit = nrep * (cfg.vocab_size // est.settings.slab)
+        E['logits'] = est.head_error(max(unit, 4 * K // unit * unit))
+        alone = {s: est.direct_errors([s], K, resume=('R0', 0))[s] for s in ('rpre@0', 'rres@0')}
+    log('| site | cos (same-token) | β (same-token) | cos (full) | β (full) | ‖same-token‖/‖full‖ |')
+    log('|---|---|---|---|---|---|')
+    for s in sites:
+        if s not in E:
+            continue
+        g, gd, gf = E[s].double(), diag[s].double(), full[s].double()
+        if s.startswith('rres'):
+            gd, gf = proj(gd), proj(gf)
+        log(f'| {s} | {cosine(g, gd):.3f} | {scale(g, gd):.2f} | {cosine(g, gf):.3f} | {scale(g, gf):.2f} | '
+            f'{(gd.norm() / gf.norm()).item():.3g} |')
+    last = full[f'rres@{L - 1}'].norm().item()
+    log(f'- rres@{L - 1} (last layer): |autograd error| = {last:.1e} (exactly 0 up to round-off: the final Sinkhorn '
+        f'step makes columns sum to 1 and the head reads the lane mean), so `estimate` no longer draws it.')
+    for s, a in alone.items():
+        ref = diag[s].double() if s == 'rpre@0' else proj(diag[s].double())
+        log(f'- {s} jittered alone (no co-jitter): cos {cosine(a, ref):.3f}, β {scale(a.double(), ref):.2f}; '
+            f'|∇ {s}| / |∇ rpost@0| = {(full[s].norm() / full["rpost@0"].norm()).item():.1e}.')
+    log('  At layer 0 the lanes are identical copies of x0, so the pre/res logits barely matter; in the joint '
+        'router group they are swamped by rpost interference (variance, not bias).')
+    model.float()
     log()
 
 
@@ -334,6 +431,8 @@ def main():
         test_local_oracle(model, cfg, x, y)
     if run('3'):
         test_cosine_ladder(model, cfg, x, y)
+    if run('5'):
+        test_direct_oracle(model, cfg, x, y)
     if args.mps and run('4'):
         test_mps_smoke(steps=args.steps, lr=args.lr)
     path = args.out

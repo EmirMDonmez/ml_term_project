@@ -1,0 +1,2548 @@
+{
+ "summary": {
+  "kind": "eval",
+  "tag": "diff8",
+  "mode": "diffusion",
+  "S": 16,
+  "L": 56,
+  "depth": 8,
+  "ckpt": "ckpt/diff8_zero_masked.pt",
+  "split": "gold",
+  "remask": null,
+  "wall_s": 85.3786849975586,
+  "forward_passes": 192,
+  "n": 192,
+  "exact": 0.0,
+  "names": 0.0,
+  "parse_fail": 1.0,
+  "by_category": {
+   "invalid": [
+    0.0,
+    12
+   ],
+   "irrelevant": [
+    0.0,
+    18
+   ],
+   "missing": [
+    0.0,
+    24
+   ],
+   "negation": [
+    0.0,
+    18
+   ],
+   "parallel": [
+    0.0,
+    12
+   ],
+   "positive": [
+    0.0,
+    108
+   ]
+  },
+  "token_acc": {
+   "key": [
+    0.09929078014184398,
+    282
+   ],
+   "marker": [
+    0.2513020833333333,
+    768
+   ],
+   "name": [
+    0.7017543859649122,
+    513
+   ],
+   "structure": [
+    0.5246981339187706,
+    911
+   ],
+   "value": [
+    0.036991368680641186,
+    811
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "env_suite_0075",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"pause_media\",\"arguments\":{}}]\":{\"}}]\"}}]",
+   "gold": [
+    {
+     "name": "pause_media",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0078",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"resume_media\",\"arguments\":{}}]\":{\"}}]\"}}]",
+   "gold": [
+    {
+     "name": "resume_media",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0080",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"skip_track\",\"\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "skip_track",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0083",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"\"}}]\"}}]\"}}]",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0070",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"\",\"arguments\":{\"\":brightness\":",
+   "gold": [
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 40
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0072",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"\",\"arguments\":{\"level\":\":\":",
+   "gold": [
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 15
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0073",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"\",\"arguments\":{\"level\":\":60\",\"",
+   "gold": [
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0076",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"pause_mediapausepause_media\",\"\"}}]</tool_call>\"}}]\"}}]",
+   "gold": [
+    {
+     "name": "pause_media",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0079",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"resume_media\",\"arguments\":{}}]\":{}}]\":{",
+   "gold": [
+    {
+     "name": "resume_media",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0081",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"skip_track\",\"\"}}]</tool_call>\":{\"\":{",
+   "gold": [
+    {
+     "name": "skip_track",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0082",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"\",\"arguments\":{\"namename\",\"",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0084",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"\",\"arguments\":{\"\"}}]\"}}]\"}}]",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0092",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"\",\"arguments\":{\"level\":\":\":",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0093",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"\",\"arguments\":{\"level\":\"\":{\"arguments",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0065",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"s\"}}]\"}}]",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "smooth jazz"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0067",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_play_music\",\"arguments\":{\"query\":\"lolo",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "lofi beats"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0071",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"\",\"arguments\":{\"namename\":85",
+   "gold": [
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 85
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0077",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"pause_media\",\"arguments\":{}}]\":{}}]\"}}]",
+   "gold": [
+    {
+     "name": "pause_media",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0085",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"\"}}]\"}}]\"}}]",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0086",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\",\"arguments\":{\"\":{\"",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0088",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\"}}]</tool_call>\"}}]</tool_call>",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0090",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"\",\"\",\"\",\"arguments\":{\"namename\":{\"",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0074",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"\",\"\",\"\",\"arguments\":{\"</tool_call>name\":{\"",
+   "gold": [
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 95
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0064",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_play_music\",\"arguments\":{\"query\":\"pprinper",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Purple Rain by Prince"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0087",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"\",\"\",\"arguments\":\"play</tool_call>play\",\"\",\"parameters",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0095",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"pause_pausepause_\",\"arguments}},{\"name}},{\"\",\"arguments\":\"\",\"arguments\":{\"\":\"</tool_call>\"}}]",
+   "gold": [
+    {
+     "name": "pause_media",
+     "arguments": {}
+    },
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 20
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0068",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"\",\"\",\"arguments\":{\"query\":\"H[{\"</tool_call>\"}}]",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Hotel California by the Eagles"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0091",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_play_music\",\"\",\"parameters\":\"query\"}}]\"}}]\"}}]",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0069",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":\"play_music\",\"\",\"\"}}]",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Bohemian Rhapsody by Queen"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0089",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"pause_mediapausepause_media\",\"arguments\":{}}]\":{\"}}]\"}}]",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0066",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_play_music\",\"arguments\":{\"query\":\"\",\"\",\"parameters\":\"",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Blinding Lights by The Weeknd"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0094",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":\"55\",\"\",\"_5\"}},{\" '55\"}},{\"name5\",\"arguments",
+   "gold": [
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 55
+     }
+    },
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Clair de Lune by Debussy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0047",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_modeargumentsarguments\":{\"",
+   "gold": [
+    {
+     "name": "get_appliance_status",
+     "arguments": {
+      "appliance": "oven"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0034",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":\"\":\"\",\" (200",
+   "gold": [
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 200
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0038",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_coffee_maker\",\"\",\"arguments\":{\"action",
+   "gold": [
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "stop"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0039",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_coffee_\",\"\",\"arguments\":{\"\":{\"kitchen",
+   "gold": [
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "warm"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0048",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_dishwasherwasherwasherwasher",
+   "gold": [
+    {
+     "name": "get_appliance_status",
+     "arguments": {
+      "appliance": "dishwasher"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0041",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_d\",\"arguments\":{\"cycle\":\"\",\"\",\"",
+   "gold": [
+    {
+     "name": "start_dishwasher",
+     "arguments": {
+      "cycle": "heavy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0052",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_cooking__\",\"arguments\":\"label (2",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0053",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control__setset_cooking\",\"\",\"\",\"",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0033",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"\",\"arguments\":\"\":\"\",\" (2",
+   "gold": [
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 220
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0036",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_coffee_\",\"\",\"arguments\":{\"actionarguments",
+   "gold": [
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "brew"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0049",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control__coffee_\",\"arguments\":{\"\":{\"\",\"",
+   "gold": [
+    {
+     "name": "get_appliance_status",
+     "arguments": {
+      "appliance": "coffee_maker"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0060",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"argumentsarguments\":{\"3",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0032",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"\",\"arguments\":\"\":\"temperaturetemperature",
+   "gold": [
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 180
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0037",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_brew\",\"arguments\":{\"\":\"\",\"arguments\":{\"brew</tool_call>\":\"",
+   "gold": [
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "brew"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0042",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_d\",\"arguments\":{\"cycle\":\"\",\"\",\"",
+   "gold": [
+    {
+     "name": "start_dishwasher",
+     "arguments": {
+      "cycle": "quick"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0043",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"\",\"argumentslabellabellabel",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "pasta",
+      "minutes": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0046",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"\",\"arguments\":{\"labellabel\":12",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "cookies",
+      "minutes": 12
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0051",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"\",\"arguments\":\"label",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0055",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_cooking__\",\"arguments\":{\"</tool_call>temperature\",\"",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0056",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"\",\"temperature\":\"\":\"\",\"\",\"arguments\":{\"\":\"fridge",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0061",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_cooking__\",\"arguments\":\"\":\"\",\"",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0035",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":\"\":{\"temperature\":{\"\":\"\":\"",
+   "gold": [
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 160
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0040",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_d\",\"cycle\":\"\":\"eco\",\"cyclo\"}}]",
+   "gold": [
+    {
+     "name": "start_dishwasher",
+     "arguments": {
+      "cycle": "eco"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0058",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_dishwashercyclecyclewasher",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0059",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_coffee_\",\"arguments\":{\"action\",\"arguments\":{\"action\":\"\":\"\":",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0044",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\",\"\",\"",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "brisket",
+      "minutes": 90
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0050",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"\",\"\",\"arguments\":{\"argumentsarguments",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0063",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_coffee_m\",\"\",\"\",\"arguments\":{\"action\":\"brew\"}},{\"bre\",\"\",\"action\":\"bre",
+   "gold": [
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "brew"
+     }
+    },
+    {
+     "name": "start_dishwasher",
+     "arguments": {
+      "cycle": "quick"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0045",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"\",\"argumentslabellabellabel",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "eggs",
+      "minutes": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0054",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_cooking__\",\"arguments\":{\"label\":\"\",\"parameters\":\"",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0057",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":2\":\"\",\" (2 (220",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0062",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":\"set\",\"arguments\":{\"temperature\":\":\":\"18\",\"\",\"arguments\":\"\":\"</tool_call>\":15}},{\"15}}]",
+   "gold": [
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 180
+     }
+    },
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "pizza",
+      "minutes": 15
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0173",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"end_workout\",\"arguments\":{\":{",
+   "gold": [
+    {
+     "name": "end_workout",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0176",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"find_my_phone\",\"\",\"\"}}]",
+   "gold": [
+    {
+     "name": "find_my_phone",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0180",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_workoutworkout\",\"argumentsworkout\",\"argumentsworkout_workoutworkout",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0168",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_workoutworkout\",\"argumentsworkoutworkout\",\"argumentsworkout__workout",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "running"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0179",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"dismissnotification\",\"reply_notification\",\"\",\"notificationreply",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0170",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"dismiss_notificationarguments\":{\"notification_\",\"arguments\":{\"name\":\"str[{\"\",\"\",\"",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "strength"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0171",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_workoutworkoutworkout\",\"argumentsworkout_typeworkout_typeworkout\"}}]\"}}]\"}}]",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "cycling"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0174",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"end_workout\",\"argumentsarguments\":{}}]\":{\"}}]",
+   "gold": [
+    {
+     "name": "end_workout",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0178",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"reply_reply_to\",\"arguments\":{\"notificationmatch\":\"replyReplyReply\",\"text\":\"\":\"",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0183",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"reply_matchreplyreply_match\":\"\",\"match",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0184",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"dismiss_notificationreply_notification",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0189",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_workoutworkout\",\"argumentsworkoutworkout\",\"argumentsworkout__workout",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0164",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"dismissnotification\",\"notificationnotification_matchmatch\":\"matchmatch\",\"",
+   "gold": [
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Leo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0166",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"dismissnotification\",\"notificationnotification_matchnotification\",\"match\",\"\",\"",
+   "gold": [
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Dr. Patel"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0175",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"end_argumentsreply_to\",\"argumentsarguments",
+   "gold": [
+    {
+     "name": "end_workout",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0182",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"get_match\":\"heartmatch\",\"arguments\":\"\":\"",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0186",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_workoutworkout\",\"argumentsworkoutworkout\",\"arguments_\":{\":{",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0172",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_workoutworkout\",\"argumentsworkoutworkoutworkout\",\"argumentsworkout__workout",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "walking"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0188",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"reply_reply_to_\",\"\",\"arguments\":{\"notificationreplyreplyreply_to\",\"reply_",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0181",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"reply_reply_to\",\"arguments\":{\"notificationreplyreply_to_replyreply_to\",\"\",\"",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0160",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"reply_reply_to_\",\"\",\"arguments\":{\"notificationreply_toreplyreply\",\"text\":\"\":\"reply",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Maya",
+      "text": "be there in 10 minutes"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0165",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"dismiss_notificationnotification\",\"\",\"notification_matchmatchreply",
+   "gold": [
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Maya"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0177",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"find_myarguments\":{}}]arguments\":{}}]</tool_call>\"}}]",
+   "gold": [
+    {
+     "name": "find_my_phone",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0187",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"dismissnotification\",\"notification_matchnotificationnotificationnotification\",\"argumentsnotification_\":\"notification",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0163",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"reply_replyreply_to\",\"arguments\":{\"notificationreply_to\",\"\",\"text\":\"\":\"replyreply_\"}}]",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Leo",
+      "text": "lunch works for me"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0167",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"dismissnotification\",\"replyreply_notification\",\"\",\"notification_matchreply_toreply_reply",
+   "gold": [
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Cactus Team"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0169",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_workoutworkout\",\"workout\",\"argumentsworkout_typeworkout_type\"}}]workoutworkout\"}}]",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "swimming"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0185",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"reply_replyreply_to\",\"arguments\":{\"replyreplyreply_to\",\"reply_\",\"",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0191",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"find__my\",\"arguments\":\"find\",\"arguments\":{\"name\":\"phonematchus\"}},{\"\"}},{\"",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Maya",
+      "text": "almost home"
+     }
+    },
+    {
+     "name": "find_my_phone",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0161",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"reply_to_\",\"\",\"arguments\":{\"notification_\":\"\",\"Reply texttext\":\"S[{\"\":\"\",\"text",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Dr. Patel",
+      "text": "See you Thursday"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0190",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"disnotificationreply_notification\",\"\",\"arguments\",\"arguments\":{\"\":{\"notification\":\"\":\"Le\",\"\",\"\",\"",
+   "gold": [
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Leo"
+     }
+    },
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "strength"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0162",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"reply_to_\",\"arguments\":{\"text\":\"\",\"arguments\":{\"notificationtext\":\"\":\"\":\"",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Cactus Team",
+      "text": "the build is green"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0021",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_weight\",\"\",\"arguments\":{\"amount",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0004",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_expenseexpense\",\"\",\"arguments\":{\"amount\": 23 23ober",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 23,
+      "category": "transport"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0008",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"\",\"arguments\":\"logname\",\"\",\"",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 18.75,
+      "category": "entertainment"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0013",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"loglog_water_intakeamount_7amount",
+   "gold": [
+    {
+     "name": "log_water_intake",
+     "arguments": {
+      "amount_ml": 750
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0028",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_weight\",\"\",\"arguments\":{\"amountamount\",\"",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0000",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"namename\":\"\":\"name\",\"",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Maya Chen"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0006",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"\",\"arguments\":\"expense\",\"</tool_call>",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 142.75,
+      "category": "utilities"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0014",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"loglog_water_intake\",\"argumentsamountamount",
+   "gold": [
+    {
+     "name": "log_water_intake",
+     "arguments": {
+      "amount_ml": 500
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0017",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_weight\",\"\",\"arguments\":{\"namename\":\"",
+   "gold": [
+    {
+     "name": "log_weight",
+     "arguments": {
+      "weight_kg": 74
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0020",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"logloglog_water_intake\",\"argumentsamountamount",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0016",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_weight\",\"\",\"arguments\":{\"weight\":\"\":\"\":\"",
+   "gold": [
+    {
+     "name": "log_weight",
+     "arguments": {
+      "weight_kg": 82.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0019",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_expenseexpense\",\"argumentsexpense\",\"amountexpenseexpenseexpenseexpenseexpenseexpenseexpense\",\"expenseexpenseexpense",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0029",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"loglog_water_intake\",\"arguments\":{\"amount",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0011",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"\",\"arguments\":{\"description\":\"\":\"\":\"",
+   "gold": [
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "oatmeal with berries",
+      "meal_type": "breakfast"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0018",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_expenseexpense\",\"arguments\":{\"amount45,\"45 from4545\",\"45",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0022",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"\",\"arguments\":{\"namename\":\"\":\"",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0024",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"\",\"arguments\":\"\":\"log_lunch entry\",\"meal\":\"y\"}}]\"}}]\"}}]",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0010",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"\",\"arguments\":{\"descriptionlunch\",\"lunch\",\"meal_\":\"lunch\"}},{\"\",\"lunch\",\"meal\":\"lunch",
+   "gold": [
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "leftover pad thai",
+      "meal_type": "lunch"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0023",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_mealexpense\",\"arguments\":{\"amount\":\"amountamount",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0027",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_weight\",\"\",\"arguments\":{\"namename</tool_call>",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0003",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"namename\":\"T</tool_call></tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Tomás Rivera"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0009",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"\",\"arguments\":{\"description\":\"grilmeal\":\"\",\"\",\"meal",
+   "gold": [
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "grilled salmon with rice"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0015",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_water_int_water\",\"arguments\":1200,\"amount\":1200\":1200}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_water_intake",
+     "arguments": {
+      "amount_ml": 1200
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0001",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"\":\"Le\",\"Contact\",\"\",\"",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Leo Park",
+      "phone": "555-0134"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0007",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"expense\",\"arguments\":{\"amount\":260 (2",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 260,
+      "category": "shopping",
+      "merchant": "Uniqlo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0025",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"logloglog_expense\",\"\",\"arguments\":{\"amount\":\":lunch",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0005",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_mealexpense\",\"arguments\":{\"expense\",\"arguments\":{\"\":85\":99\":expense\",\"expense",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 85.99,
+      "category": "groceries",
+      "merchant": "FreshMart"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0031",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_weight\",\"arguments\":\"\":\"\":\"weight_\",\"weight\",\"weight\":\"\":\"\":\"weight_\",\"\",\"\",\"",
+   "gold": [
+    {
+     "name": "log_weight",
+     "arguments": {
+      "weight_kg": 78.4
+     }
+    },
+    {
+     "name": "log_water_intake",
+     "arguments": {
+      "amount_ml": 350
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0012",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"rice\",\"</tool_call>",
+   "gold": [
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "rice cakes with peanut butter"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0026",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"namename\":\"\":\"Ravi</tool_call>\",\"\",\"phone\",\"phone\":\"\":\"",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0030",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"loglunchlunchlunchlunchlunchlunchlunchlunchlunchlunchlunchlunchlunchlunchlunchlunchlunchlunch",
+   "gold": [
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "turkey sandwich on rye",
+      "meal_type": "lunch"
+     }
+    },
+    {
+     "name": "log_water_intake",
+     "arguments": {
+      "amount_ml": 600
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0002",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"createname\":\"create_contact\",\"\",\"\",\"arguments\":{\"name\":\"Nad\",\"phone\":\"\":\" America\",\"email\":\"n",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Nadia Osei",
+      "phone": "917-555-0188",
+      "email": "nadia@osei.dev"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0096",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_\":\" (2 (2",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "25 minutes"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0097",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time\":\"90\",\"\",\"\"}}]",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "90 seconds"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0115",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_\":\"\":\"",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0120",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"\",\"arguments\":{\"messagemessage\"}}]",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0124",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_ '5 '5 minutesminutes",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0114",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"\",\"arguments\":{\"message\":\"taketake\":\"",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0116",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_calendar_event\",\"title\":\"dinner dinner with\",\"\",\" dinner",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0119",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_calendar_event\",\"\",\"argumentstitlecreate_title",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0099",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"\",\"arguments\":{\"message\":\"\":\"\":\"\",\"",
+   "gold": [
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "water the plants",
+      "date_time_human": "6pm"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0118",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_calendar_title\":\"create_listlist\"}}]</tool_call>",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0123",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"\",\"arguments\":{\"message\":\"\":\"message",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0098",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_\":\"21\",\"\",\"",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "9:15pm"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0104",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_calendar_eventcreate\",\"\",\"\",\"arguments\":{\"title\":\"\":{\"\":{\"",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "team standup",
+      "start_time_human": "Monday at 9am"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0109",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"add_task\",\"argumentsaskaskaskaskaskaskaskaskaskaskaskaskaskaskaskaskaskask",
+   "gold": [
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "file the insurance claim",
+      "priority": "high"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0121",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_\":\"\":\"",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0143",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_robot__start\",\"start",
+   "gold": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0145",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_robot__startstart",
+   "gold": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "stop"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0146",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":\"action\":\"\",\"\",\"\",\"",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0148",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_bl\",\"arguments\":{\"actionaction\",\"",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0149",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_f\",\"arguments\":{\"action\":\"\":\"action",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0150",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"lock_dooractionaction\",\"actionaction",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0101",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"\",\"arguments\":{\"message\":\"\":\"ren[{\"\",\"\",\"",
+   "gold": [
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "renew the car insurance",
+      "date_time_human": "tomorrow at noon"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0103",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_calendar_event\",\"title\":\"title_calendartitle\":\"den\",\"titletitle",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "dentist appointment",
+      "start_time_human": "tomorrow at 3pm"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0107",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_list\",\"title\":\"pass[{\"\"}}]\"}}]\"}}]\"}}]</tool_call>\"}}]\"}}]</tool_call>\"}}]",
+   "gold": [
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "renew my passport"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0108",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"add_t\",\"arguments\":{\"title\":\"\":\"title",
+   "gold": [
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "descale the kettle"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0110",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"add_task\",\"\",\"arguments\":{\"title\":\"\":\"\":\"",
+   "gold": [
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "organize the garage",
+      "priority": "low"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0117",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"\",\"arguments\":{\"messagemessage\":\"\":\"\":\"\":\"",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0137",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_f\",\"argumentsroom\":\"\",\"arguments\":{\"action\":\"\":\"action",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "study",
+      "action": "off"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0100",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"\",\"arguments\":{\"message\":\"\":\"\":\"\":\"",
+   "gold": [
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "call Grandma",
+      "date_time_human": "Sunday morning"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0111",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"sun[{\"42\"}}]",
+   "gold": [
+    {
+     "name": "create_note",
+     "arguments": {
+      "text": "sunflower42 is the wifi password"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0128",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"argumentsroom\":\"\",\"arguments\":{\"\":\"action\":\"\",\"",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "kitchen",
+      "action": "on"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0134",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_ther\",\"mostat\",\"arguments\":\"mostatmostat (2 (24 degrees",
+   "gold": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 24
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0136",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_f\",\"argumentsroom\":\"\",\"arguments\":{\"action\":\"\":\"action",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "bedroom",
+      "action": "on"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0139",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_f\",\"roomroom\":\"\",\"arguments\":{\"room\":\"\":\"actionaction\":\"",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "study",
+      "action": "on",
+      "speed": "low"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0140",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_bl\",\"arguments\":\"control\",\"action\",\"",
+   "gold": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "kitchen",
+      "action": "open"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0144",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_robot__start\",\"\",\"",
+   "gold": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start",
+      "room": "bedroom"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0125",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"titlecreate_reminder\",\"arguments\":{\"message\":\"\":\"sub y\",\"\",\"",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0133",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"\":{\"mostat\",\" 22}}]",
+   "gold": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 22
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0142",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_bl\",\"argumentsroomroom\":\"bedroom\",\"\",\"action\",\"",
+   "gold": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "bedroom",
+      "action": "open"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0151",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_robot_vacuumaction",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0157",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_thermostat\",\"argumentsmostat\":mostat 40 40",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0102",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_message\",\"messagecreate_reminder\",\"arguments\":{\"message\":\"\":\"message\":\"",
+   "gold": [
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "take my vitamins",
+      "date_time_human": "8:15am"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0129",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"argumentsroom\",\"\",\"arguments\":\"control\",\"actionaction",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "off"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0131",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"roomroom\":\"\",\"arguments\":{\"room\":\"\",\"arguments\":{\"roomaction\":\"on\",\"\",\"",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "study",
+      "action": "on",
+      "color": "warm white"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0132",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_lightsroomroom\":\"bedroom\",\"action\":\"\",\"\",\"arguments\":{\"action\":\"",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "on",
+      "color": "blue"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0135",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_thermostat\",\"argumentsmostat\",\"mostat 19�\"}}]mostatmostat",
+   "gold": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 19
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0141",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_bl\",\"arguments\":{\"room\":\"living\",\"action\":\"\":\"\":\"\",\"",
+   "gold": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "living_room",
+      "action": "close"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0147",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_thermostatmostat\",\"argumentsmostat\",\"mostatmostat",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0152",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_room\":\"room\":\"living_room\",\"\",\"arguments\":{\"roomroom",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0154",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_blinds\",\"roomroom\":\"living\",\"\",\"\",\"",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0106",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_calendar_eventcreate_calendar\",\"arguments\":{\"title\",\"arguments\":{\"title\":\"\":\"lunch with\",\"\",\"\",\"start\":\"",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "lunch with Sam",
+      "start_time_human": "Friday at 1pm",
+      "location": "Cafe Roma"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0122",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_calendar_event\",\"\",\"arguments\":{\"titletitle\":\"\":\"\",\"start\":\" Sat Sat Sat Sat Sat Saturday Sat",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0130",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_room\":\"roomdim\",\"arguments\":{\"room\":\"\":\"\",\"action\":\"\",\"\",\"action\":\"",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "living_room",
+      "action": "dim",
+      "brightness_percent": 35
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0138",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_room\":\"room\":\"\",\"arguments\":{\"room\":\"\":\"\":\"\":\"\",\"\",\"action\":\"\":\"on\"}}]",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "living_room",
+      "action": "on",
+      "speed": "high"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0153",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"argumentsroomroom\":\"stud\",\"\",\"action\",\"",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0156",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_lightsdim\",\"dim\",\"arguments\":{\"\",\"action\":\"\":\"dim\",\"brightness_\":\"1",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0126",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"\",\"arguments\":\"\":\"time\",\"\",\"\":\"time\",\"arguments\":{\"time_human\":\"10\"}},{\" '5",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "10 minutes"
+     }
+    },
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "hydrate",
+      "date_time_human": "5pm"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0105",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_calendar_eventcalendartitle\":\"\",\"arguments\":{\"title\":\"Book\",\"\",\"start\",\"start\":\"19\",\"ober",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "book club",
+      "start_time_human": "Wednesday at 7pm",
+      "location": "Riverside Library"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0112",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"title\":\"Packing\",\"title\":\"Ptitle\":\"P\",\"\",\"\",\"",
+   "gold": [
+    {
+     "name": "create_note",
+     "arguments": {
+      "text": "bring the hiking boots",
+      "title": "Packing List"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0127",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"createcreate_reminder\",\"arguments\":\"create_reminder\",\"\",\"\",\"\",\"message\":\"\":\"buy c\",\"\",\"date\":\"bu",
+   "gold": [
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "buy candles"
+     }
+    },
+    {
+     "name": "create_note",
+     "arguments": {
+      "text": "rent is due Friday"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0155",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_robot_vacuumaction",
+   "gold": []
+  },
+  {
+   "id": "env_suite_0113",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_title\":\"title\":\"title\":\"Garden\",\"\"}}]titletitle\":\"Gartitle\":\"Gar\"}}]\"}}]",
+   "gold": [
+    {
+     "name": "create_note",
+     "arguments": {
+      "text": "plant the tulip bulbs in October",
+      "title": "Garden"
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0158",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_lights_off\",\"arguments\":{\"room\":\"\",\"\",\"arguments\":\"control_lights\",\"\",\"\",\"action",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "off"
+     }
+    },
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 18
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_suite_0159",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_robotroom\":\"kitchen\"}},{\"\",\"\",\"arguments\":{\"action\":\"start\",\"\",\"\",\"room\":\"kitchen\"}}]",
+   "gold": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start",
+      "room": "kitchen"
+     }
+    },
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "living_room",
+      "action": "open"
+     }
+    }
+   ]
+  }
+ ]
+}

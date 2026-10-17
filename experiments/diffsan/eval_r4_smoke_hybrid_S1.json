@@ -1,0 +1,370 @@
+{
+ "summary": {
+  "kind": "r4_eval",
+  "tag": "smoke_hybrid",
+  "ckpt": "ckpt/r3_diff8_s12000.pt",
+  "split": "heldout_clean",
+  "split_source": "data_dl/diffsan/heldout_clean.jsonl (task A, via common.build_examples)",
+  "decoder": "r4",
+  "layout": "hybrid",
+  "opts": {
+   "layout": "contig",
+   "copy": true,
+   "copy_formats": false,
+   "trim_punct": true,
+   "num_mode": "range",
+   "num_words": false,
+   "str_cap": "16",
+   "m_num": 6,
+   "max_calls": 2
+  },
+  "fill": "slot",
+  "score": "sum",
+  "S": 1,
+  "len_mode": "head",
+  "len_q": 0.9,
+  "L_fixed": 56,
+  "max_calls": 2,
+  "device": "cpu",
+  "timing": false,
+  "threads": 4,
+  "even": 0,
+  "limit": 8,
+  "wall_s": 5.885050296783447,
+  "forwards_row_mean": 0.75,
+  "positions_row_mean": 19.375,
+  "zero_forward_rows": 2,
+  "L_b_mean": 20.625,
+  "L_fill_mean": 20.625,
+  "gold_len_mean": 24.625,
+  "len_coverage": 0.75,
+  "plan_decisions": {
+   "refusal": 0.75,
+   "names": 0.75,
+   "ncalls": 0.75,
+   "struct": 0.75
+  },
+  "grammar_ms_row_mean": 4.799624999999752,
+  "build_ms_row_mean": 2.7308749999996884,
+  "violation_rows": 0,
+  "violation_kinds": {},
+  "in_language_rows": 8,
+  "exact_on_in_language": 0.625,
+  "by_env": {
+   "smart_home": [
+    0.625,
+    8
+   ]
+  },
+  "value_errors": {
+   "rows": 1,
+   "wrong_values": 1,
+   "pred_repetition": 0,
+   "len_longer": 0,
+   "len_shorter": 0,
+   "len_equal": 1
+  },
+  "n": 8,
+  "exact": 0.625,
+  "names": 0.75,
+  "parse_fail": 0.0,
+  "by_category": {
+   "positive": [
+    0.625,
+    8
+   ]
+  },
+  "token_acc": {
+   "key": [
+    0.8461538461538461,
+    26
+   ],
+   "marker": [
+    0.71875,
+    32
+   ],
+   "name": [
+    0.75,
+    24
+   ],
+   "structure": [
+    0.7547169811320755,
+    53
+   ],
+   "value": [
+    0.7540983606557377,
+    61
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "heldout_clean_0005",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"dim\",\"brightness_percent\":45}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "study",
+      "action": "dim",
+      "brightness_percent": 45
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 28,
+   "L_b": 28,
+   "L_fill": 28,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"dim\",\"brightness_percent\":45}}]</tool_call>",
+   "gram_ms": 8.060999999997875,
+   "build_ms": 4.291000000000267,
+   "gold_len": 28,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "smart_home"
+  },
+  {
+   "id": "heldout_clean_0007",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"on\",\"color\":\"cool white\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "kitchen",
+      "action": "on",
+      "color": "cool white"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 26,
+   "L_b": 26,
+   "L_fill": 26,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"on\",\"color\":\"cool white\"}}]</tool_call>",
+   "gram_ms": 6.515999999997746,
+   "build_ms": 3.7509999999993937,
+   "gold_len": 26,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "smart_home"
+  },
+  {
+   "id": "heldout_clean_0004",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"dim\",\"brightness_percent\":15}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "dim",
+      "brightness_percent": 15
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 27,
+   "L_b": 27,
+   "L_fill": 27,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"dim\",\"brightness_percent\":15}}]</tool_call>",
+   "gram_ms": 6.7659999999989395,
+   "build_ms": 3.3389999999986486,
+   "gold_len": 27,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "smart_home"
+  },
+  {
+   "id": "heldout_clean_0006",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"dim\",\"brightness_percent\":100}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "living_room",
+      "action": "dim",
+      "brightness_percent": 10
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 31,
+   "L_b": 31,
+   "L_fill": 31,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"dim\",\"brightness_percent\":100}}]</tool_call>",
+   "gram_ms": 6.546000000000163,
+   "build_ms": 3.5420000000012664,
+   "gold_len": 29,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "smart_home"
+  },
+  {
+   "id": "heldout_clean_0001",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "kitchen",
+      "action": "on"
+     }
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 5,
+   "L_fill": 5,
+   "plan_text": "<tool_call>[]</tool_call>",
+   "gram_ms": 1.0609999999999786,
+   "build_ms": 1.5289999999996695,
+   "gold_len": 21,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   },
+   "violations": [],
+   "env": "smart_home"
+  },
+  {
+   "id": "heldout_clean_0002",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"off\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "off"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 21,
+   "L_b": 21,
+   "L_fill": 21,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"off\"}}]</tool_call>",
+   "gram_ms": 4.1740000000025645,
+   "build_ms": 1.9089999999994944,
+   "gold_len": 21,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "smart_home"
+  },
+  {
+   "id": "heldout_clean_0000",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"on\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "study",
+      "action": "on"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 22,
+   "L_b": 22,
+   "L_fill": 22,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"on\"}}]</tool_call>",
+   "gram_ms": 4.419999999999646,
+   "build_ms": 2.2319999999993456,
+   "gold_len": 22,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "smart_home"
+  },
+  {
+   "id": "heldout_clean_0003",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "living_room",
+      "action": "off"
+     }
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 5,
+   "L_fill": 5,
+   "plan_text": "<tool_call>[]</tool_call>",
+   "gram_ms": 0.8530000000011029,
+   "build_ms": 1.2539999999994222,
+   "gold_len": 23,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   },
+   "violations": [],
+   "env": "smart_home"
+  }
+ ]
+}

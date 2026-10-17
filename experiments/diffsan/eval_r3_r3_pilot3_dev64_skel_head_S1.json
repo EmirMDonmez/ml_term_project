@@ -1,0 +1,1886 @@
+{
+ "summary": {
+  "kind": "r3_eval",
+  "tag": "r3_pilot3_dev64_skel_head",
+  "ckpt": "ckpt/r3_pilot3_s300.pt",
+  "split": "dev",
+  "split_source": "cache/train.pt dev (/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/cache/r3_dev_ids.json)",
+  "decoder": "skel",
+  "S": 1,
+  "len_mode": "head",
+  "len_q": 0.9,
+  "len_margin": 0,
+  "L_fixed": 56,
+  "max_calls": 2,
+  "device": "mps",
+  "timing": false,
+  "threads": 12,
+  "every": 1,
+  "limit": 64,
+  "wall_s": 5.444640874862671,
+  "forwards_row_mean": 1.0,
+  "positions_row_mean": 35.640625,
+  "zero_forward_rows": 0,
+  "L_b_mean": 35.640625,
+  "true_len_mean": 25.9375,
+  "len_coverage": 0.953125,
+  "plan_decisions": {
+   "refusal": 0.953125,
+   "names": 0.5,
+   "ncalls": 0.78125,
+   "struct": 0.421875
+  },
+  "grammar_ms_row_mean": 8.849578124999926,
+  "n": 64,
+  "exact": 0.09375,
+  "names": 0.5,
+  "parse_fail": 0.0,
+  "by_category": {
+   "irrelevant": [
+    0.0,
+    2
+   ],
+   "missing": [
+    0.0,
+    1
+   ],
+   "negation": [
+    1.0,
+    2
+   ],
+   "parallel": [
+    0.0,
+    15
+   ],
+   "single": [
+    0.09090909090909091,
+    44
+   ]
+  },
+  "token_acc": {
+   "key": [
+    0.3522727272727273,
+    176
+   ],
+   "marker": [
+    0.34375,
+    256
+   ],
+   "name": [
+    0.5570032573289903,
+    307
+   ],
+   "structure": [
+    0.6674107142857143,
+    448
+   ],
+   "value": [
+    0.14072494669509594,
+    469
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "synth_media_player_01223",
+   "cat": "single",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":88888}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 58
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 35,
+   "L_b": 35,
+   "plan_text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":88888}}]</tool_call>",
+   "gram_ms": 11.184999999999334,
+   "true_len": 18,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_media_player_01068",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"}}]}}]\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "positions": 28,
+   "L_b": 28,
+   "plan_text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"}}]}}]\"}}]</tool_call>",
+   "gram_ms": 6.612000000000506,
+   "true_len": 5,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_media_player_00972",
+   "cat": "single",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"____}}]}}]}}]\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "the Beatles"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 31,
+   "L_b": 31,
+   "plan_text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"____}}]}}]}}]\"}}]</tool_call>",
+   "gram_ms": 6.355000000000999,
+   "true_len": 20,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_media_player_00379",
+   "cat": "single",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"resumeresume\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "resume_media",
+     "arguments": {}
+    }
+   ],
+   "forwards": 1,
+   "positions": 27,
+   "L_b": 27,
+   "plan_text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"resumeresume\"}}]</tool_call>",
+   "gram_ms": 6.273999999999447,
+   "true_len": 13,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_kitchen_appliance_00164",
+   "cat": "single",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":2}}]</tool_call>",
+   "gold": [
+    {
+     "name": "get_appliance_status",
+     "arguments": {
+      "appliance": "oven"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 26,
+   "L_b": 26,
+   "plan_text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":2}}]</tool_call>",
+   "gram_ms": 7.192999999999117,
+   "true_len": 21,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_kitchen_appliance_01048",
+   "cat": "single",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_dishwasher\",\"arguments\":{\"cycle\":\"quick\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_dishwasher",
+     "arguments": {}
+    }
+   ],
+   "forwards": 1,
+   "positions": 28,
+   "L_b": 28,
+   "plan_text": "<tool_call>[{\"name\":\"start_dishwasher\",\"arguments\":{\"cycle\":\"quick\"}}]</tool_call>",
+   "gram_ms": 7.89200000000001,
+   "true_len": 15,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_kitchen_appliance_00312",
+   "cat": "single",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_coffee_maker\",\"arguments\":{\"action\":\"stop\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "brew"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 24,
+   "L_b": 24,
+   "plan_text": "<tool_call>[{\"name\":\"control_coffee_maker\",\"arguments\":{\"action\":\"stop\"}}]</tool_call>",
+   "gram_ms": 6.21300000000069,
+   "true_len": 21,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_kitchen_appliance_01258",
+   "cat": "single",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_dishwasher\",\"arguments\":{\"cycle\":\"eco\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_dishwasher",
+     "arguments": {}
+    }
+   ],
+   "forwards": 1,
+   "positions": 26,
+   "L_b": 26,
+   "plan_text": "<tool_call>[{\"name\":\"start_dishwasher\",\"arguments\":{\"cycle\":\"eco\"}}]</tool_call>",
+   "gram_ms": 5.971000000000615,
+   "true_len": 15,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_kitchen_appliance_00210",
+   "cat": "single",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"____\",\"minutes\":2}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "warm"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 26,
+   "L_b": 26,
+   "plan_text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"____\",\"minutes\":2}}]</tool_call>",
+   "gram_ms": 6.1090000000021405,
+   "true_len": 20,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_kitchen_appliance_00424",
+   "cat": "single",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"____\",\"minutes\":60}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "the pie",
+      "minutes": 60
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 32,
+   "L_b": 32,
+   "plan_text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"____\",\"minutes\":60}}]</tool_call>",
+   "gram_ms": 8.699000000000012,
+   "true_len": 24,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_kitchen_appliance_00780",
+   "cat": "single",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"__\",\"minutes\":2}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 150
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 28,
+   "L_b": 28,
+   "plan_text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"__\",\"minutes\":2}}]</tool_call>",
+   "gram_ms": 7.906999999999442,
+   "true_len": 18,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_kitchen_appliance_01057",
+   "cat": "single",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"___\",\"minutes\":2}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "eggs",
+      "minutes": 20
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 32,
+   "L_b": 32,
+   "plan_text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"___\",\"minutes\":2}}]</tool_call>",
+   "gram_ms": 8.67200000000068,
+   "true_len": 25,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_kitchen_appliance_01221",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"________________\",\"minutes\":456}}]</tool_call>",
+   "gold": [
+    {
+     "name": "get_appliance_status",
+     "arguments": {
+      "appliance": "coffee_maker"
+     }
+    },
+    {
+     "name": "start_dishwasher",
+     "arguments": {}
+    }
+   ],
+   "forwards": 1,
+   "positions": 47,
+   "L_b": 47,
+   "plan_text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"________________\",\"minutes\":456}}]</tool_call>",
+   "gram_ms": 12.333999999999179,
+   "true_len": 34,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_kitchen_appliance_01090",
+   "cat": "single",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"_____\",\"minutes\":66}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_dishwasher",
+     "arguments": {
+      "cycle": "heavy"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 32,
+   "L_b": 32,
+   "plan_text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"_____\",\"minutes\":66}}]</tool_call>",
+   "gram_ms": 8.910000000000196,
+   "true_len": 19,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_kitchen_appliance_00704",
+   "cat": "single",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":2}}]</tool_call>",
+   "gold": [
+    {
+     "name": "get_appliance_status",
+     "arguments": {
+      "appliance": "oven"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 27,
+   "L_b": 27,
+   "plan_text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":2}}]</tool_call>",
+   "gram_ms": 6.884999999998698,
+   "true_len": 21,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_kitchen_appliance_00317",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"________________\",\"minutes\":2}}]</tool_call>",
+   "gold": [
+    {
+     "name": "get_appliance_status",
+     "arguments": {
+      "appliance": "oven"
+     }
+    },
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 220
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 47,
+   "L_b": 47,
+   "plan_text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"________________\",\"minutes\":2}}]</tool_call>",
+   "gram_ms": 12.753999999999266,
+   "true_len": 34,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_kitchen_appliance_01233",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"______________\",\"minutes\":45}}]</tool_call>",
+   "gold": [
+    {
+     "name": "get_appliance_status",
+     "arguments": {
+      "appliance": "dishwasher"
+     }
+    },
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "bread",
+      "minutes": 4
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 47,
+   "L_b": 47,
+   "plan_text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"______________\",\"minutes\":45}}]</tool_call>",
+   "gram_ms": 12.612999999998209,
+   "true_len": 42,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_wearable_00211",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"walking\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "positions": 24,
+   "L_b": 24,
+   "plan_text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"walking\"}}]</tool_call>",
+   "gram_ms": 5.958000000001462,
+   "true_len": 5,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_wearable_01118",
+   "cat": "single",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"strength\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "strength"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 24,
+   "L_b": 24,
+   "plan_text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"strength\"}}]</tool_call>",
+   "gram_ms": 5.245000000000388,
+   "true_len": 20,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_wearable_01267",
+   "cat": "single",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"find_my_phone\",\"arguments\":{}},{\"name\":\"end_workout\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "find_my_phone",
+     "arguments": {}
+    }
+   ],
+   "forwards": 1,
+   "positions": 29,
+   "L_b": 29,
+   "plan_text": "<tool_call>[{\"name\":\"find_my_phone\",\"arguments\":{}},{\"name\":\"end_workout\",\"arguments\":{}}]</tool_call>",
+   "gram_ms": 5.912000000002138,
+   "true_len": 15,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_wearable_01220",
+   "cat": "single",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"__\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Dr. Patel"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 34,
+   "L_b": 34,
+   "plan_text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"__\"}}]</tool_call>",
+   "gram_ms": 6.410000000000693,
+   "true_len": 23,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_wearable_00232",
+   "cat": "single",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Maya\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Maya"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 31,
+   "L_b": 31,
+   "plan_text": "<tool_call>[{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Maya\"}}]</tool_call>",
+   "gram_ms": 6.51900000000083,
+   "true_len": 22,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_wearable_00552",
+   "cat": "single",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"matchmatchmatchmatch\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Cactus Team"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 34,
+   "L_b": 34,
+   "plan_text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"matchmatchmatchmatch\"}}]</tool_call>",
+   "gram_ms": 5.613000000000312,
+   "true_len": 24,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_wearable_00767",
+   "cat": "single",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"___________\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Dr. Patel",
+      "text": "See you at 7"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 41,
+   "L_b": 41,
+   "plan_text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"___________\"}}]</tool_call>",
+   "gram_ms": 7.451999999998904,
+   "true_len": 32,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_wearable_00325",
+   "cat": "single",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"_____\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Cactus Team"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 35,
+   "L_b": 35,
+   "plan_text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"_____\"}}]</tool_call>",
+   "gram_ms": 5.619999999998626,
+   "true_len": 24,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_wearable_00414",
+   "cat": "single",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"____}}]}}]}}]}}]}}]}}]}}]}}]}}]\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Dr. Patel",
+      "text": "Thanks, got it"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 39,
+   "L_b": 39,
+   "plan_text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"____}}]}}]}}]}}]}}]}}]}}]}}]}}]\"}}]</tool_call>",
+   "gram_ms": 6.918000000000646,
+   "true_len": 32,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_wearable_00483",
+   "cat": "single",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"__\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Dr. Patel"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 32,
+   "L_b": 32,
+   "plan_text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"__\"}}]</tool_call>",
+   "gram_ms": 5.28500000000065,
+   "true_len": 23,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_wearable_01116",
+   "cat": "single",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"__}}]}}]\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Dr. Patel",
+      "text": "Please send me the address"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 37,
+   "L_b": 37,
+   "plan_text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"__}}]}}]\"}}]</tool_call>",
+   "gram_ms": 6.707999999999714,
+   "true_len": 33,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_wearable_01405",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"_____________\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "end_workout",
+     "arguments": {}
+    },
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Maya"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 47,
+   "L_b": 47,
+   "plan_text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"_____________\"}}]</tool_call>",
+   "gram_ms": 9.389999999999787,
+   "true_len": 30,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_wearable_01217",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"_______workoutworkoutworkoutworkoutworkoutworkoutworkoutworkoutworkout\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "find_my_phone",
+     "arguments": {}
+    },
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "swimming"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 47,
+   "L_b": 47,
+   "plan_text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"_______workoutworkoutworkoutworkoutworkoutworkoutworkoutworkoutworkout\"}}]</tool_call>",
+   "gram_ms": 8.803999999997814,
+   "true_len": 32,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_wearable_00835",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"________________\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Leo",
+      "text": "Thanks, got it"
+     }
+    },
+    {
+     "name": "end_workout",
+     "arguments": {}
+    }
+   ],
+   "forwards": 1,
+   "positions": 47,
+   "L_b": 47,
+   "plan_text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"________________\"}}]</tool_call>",
+   "gram_ms": 8.926000000000656,
+   "true_len": 38,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_wearable_00419",
+   "cat": "parallel",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"walking\"}},{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"________\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "swimming"
+     }
+    },
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Dr. Patel",
+      "text": "I'm in a meeting, text me"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 47,
+   "L_b": 47,
+   "plan_text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"walking\"}},{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"________\"}}]</tool_call>",
+   "gram_ms": 8.703999999999823,
+   "true_len": 53,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_wearable_00791",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"________________\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Leo",
+      "text": "I'll call you back in an hour"
+     }
+    },
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Leo"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 47,
+   "L_b": 47,
+   "plan_text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"________________\"}}]</tool_call>",
+   "gram_ms": 8.829999999999671,
+   "true_len": 50,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_data_capture_01400",
+   "cat": "single",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"___________\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "pad thai",
+      "meal_type": "breakfast"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 33,
+   "L_b": 33,
+   "plan_text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"___________\"}}]</tool_call>",
+   "gram_ms": 14.135999999998816,
+   "true_len": 26,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_data_capture_01451",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"______________\",\"email\":\"1111111111111199999999999999\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 1959,
+      "category": "food",
+      "merchant": "IKEA"
+     }
+    },
+    {
+     "name": "log_water_intake",
+     "arguments": {
+      "amount_ml": 1199
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 47,
+   "L_b": 47,
+   "plan_text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"______________\",\"email\":\"1111111111111199999999999999\"}}]</tool_call>",
+   "gram_ms": 16.270999999999702,
+   "true_len": 49,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_data_capture_00452",
+   "cat": "single",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"______________\",\"email\":\"______}}]}}]\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Maria Lopez",
+      "phone": "212-555-0147"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 44,
+   "L_b": 44,
+   "plan_text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"______________\",\"email\":\"______}}]}}]\"}}]</tool_call>",
+   "gram_ms": 16.268999999999423,
+   "true_len": 32,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_productivity_01464",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"}}]\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "positions": 26,
+   "L_b": 26,
+   "plan_text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"}}]\"}}]</tool_call>",
+   "gram_ms": 7.4299999999993815,
+   "true_len": 5,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_productivity_00572",
+   "cat": "single",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"_}}]\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "90 seconds"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 27,
+   "L_b": 27,
+   "plan_text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"_}}]\"}}]</tool_call>",
+   "gram_ms": 7.329000000000363,
+   "true_len": 20,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_productivity_00222",
+   "cat": "single",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"minutesminutesminutesminutes}}]}}]}}]}}]}}]\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "25 minutes"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 33,
+   "L_b": 33,
+   "plan_text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"minutesminutesminutesminutes}}]}}]}}]}}]}}]\"}}]</tool_call>",
+   "gram_ms": 8.603000000000804,
+   "true_len": 20,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_productivity_01274",
+   "cat": "single",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"minutesminutesminutesminutes}}]}}]}}]}}]\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "5 minutes"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 27,
+   "L_b": 27,
+   "plan_text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"minutesminutesminutesminutes}}]}}]}}]}}]\"}}]</tool_call>",
+   "gram_ms": 7.0750000000003865,
+   "true_len": 20,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_productivity_00466",
+   "cat": "single",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"listlistlistlistlistlistlistlistlistlistlistlistlist}}]}}]\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "write the blog post"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 39,
+   "L_b": 39,
+   "plan_text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"listlistlistlistlistlistlistlistlistlistlistlistlist}}]}}]\"}}]</tool_call>",
+   "gram_ms": 9.102000000002164,
+   "true_len": 22,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_productivity_00230",
+   "cat": "single",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"________________\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "Book club",
+      "start_time_human": "tomorrow at 9am"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 38,
+   "L_b": 38,
+   "plan_text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"________________\"}}]</tool_call>",
+   "gram_ms": 9.204000000000434,
+   "true_len": 31,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_productivity_00507",
+   "cat": "single",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"________________\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "fix the kitchen tap",
+      "priority": "high"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 42,
+   "L_b": 42,
+   "plan_text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"________________\"}}]</tool_call>",
+   "gram_ms": 9.615999999999403,
+   "true_len": 27,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_productivity_00124",
+   "cat": "single",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"________________\",\"title\":\"___\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "Lunch with Alex",
+      "start_time_human": "tonight at 8"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 42,
+   "L_b": 42,
+   "plan_text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"________________\",\"title\":\"___\"}}]</tool_call>",
+   "gram_ms": 10.210999999998194,
+   "true_len": 34,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_productivity_00066",
+   "cat": "single",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"_______________\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "Project review",
+      "start_time_human": "in 2 hours"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 37,
+   "L_b": 37,
+   "plan_text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"_______________\"}}]</tool_call>",
+   "gram_ms": 7.932000000000272,
+   "true_len": 31,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_productivity_00806",
+   "cat": "single",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"__________}}]}}]\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_note",
+     "arguments": {
+      "text": "the wifi password is sunflower42"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 38,
+   "L_b": 38,
+   "plan_text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"__________}}]}}]\"}}]</tool_call>",
+   "gram_ms": 9.928000000000381,
+   "true_len": 24,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_smart_home_00527",
+   "cat": "single",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"dim\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "kitchen",
+      "action": "on",
+      "color": "blue"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 28,
+   "L_b": 28,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"dim\"}}]</tool_call>",
+   "gram_ms": 8.23700000000116,
+   "true_len": 25,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_productivity_00011",
+   "cat": "single",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"________\",\"title\":\"________________\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "Book club",
+      "start_time_human": "Sunday evening",
+      "location": "Zoom"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 43,
+   "L_b": 43,
+   "plan_text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"________\",\"title\":\"________________\"}}]</tool_call>",
+   "gram_ms": 10.912999999998618,
+   "true_len": 36,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_productivity_01293",
+   "cat": "single",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"_________labellabellabellabellabel\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_note",
+     "arguments": {
+      "text": "locker code 4471"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 39,
+   "L_b": 39,
+   "plan_text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"_________labellabellabellabellabel\"}}]</tool_call>",
+   "gram_ms": 9.978000000000264,
+   "true_len": 23,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_smart_home_00681",
+   "cat": "single",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"start\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 28,
+   "L_b": 28,
+   "plan_text": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"start\"}}]</tool_call>",
+   "gram_ms": 8.414999999999395,
+   "true_len": 20,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_productivity_00751",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "positions": 34,
+   "L_b": 34,
+   "plan_text": "<tool_call>[]</tool_call>",
+   "gram_ms": 8.989999999998943,
+   "true_len": 5,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_smart_home_00145",
+   "cat": "single",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"off\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "living_room",
+      "action": "off"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 28,
+   "L_b": 28,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"off\"}}]</tool_call>",
+   "gram_ms": 8.224999999999483,
+   "true_len": 23,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_productivity_00397",
+   "cat": "single",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"_________\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_note",
+     "arguments": {
+      "text": "the wifi password is sunflower42"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 35,
+   "L_b": 35,
+   "plan_text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"_________\"}}]</tool_call>",
+   "gram_ms": 9.17000000000101,
+   "true_len": 24,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_productivity_00712",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"________________\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "3 hours"
+     }
+    },
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "buy milk",
+      "date_time_human": "first thing tomorrow"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 47,
+   "L_b": 47,
+   "plan_text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"________________\"}}]</tool_call>",
+   "gram_ms": 11.778999999998874,
+   "true_len": 45,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_productivity_01295",
+   "cat": "single",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"____\",\"date_time_human\":\"_\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "take my medication",
+      "date_time_human": "tomorrow morning"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 36,
+   "L_b": 36,
+   "plan_text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"____\",\"date_time_human\":\"_\"}}]</tool_call>",
+   "gram_ms": 10.502999999999929,
+   "true_len": 28,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_smart_home_00756",
+   "cat": "single",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"off\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "kitchen",
+      "action": "off"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 34,
+   "L_b": 34,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"off\"}}]</tool_call>",
+   "gram_ms": 9.11699999999982,
+   "true_len": 21,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_productivity_00476",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"____________\",\"title\":\"________________\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "10 minutes"
+     }
+    },
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "renew the passport",
+      "priority": "medium"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 47,
+   "L_b": 47,
+   "plan_text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"____________\",\"title\":\"________________\"}}]</tool_call>",
+   "gram_ms": 10.933999999998889,
+   "true_len": 41,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_smart_home_00036",
+   "cat": "single",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":2}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 11
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 31,
+   "L_b": 31,
+   "plan_text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":2}}]</tool_call>",
+   "gram_ms": 8.770000000000167,
+   "true_len": 18,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_smart_home_01069",
+   "cat": "single",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "living_room",
+      "action": "on"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 26,
+   "L_b": 26,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\"}}]</tool_call>",
+   "gram_ms": 7.576000000000249,
+   "true_len": 24,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_smart_home_01482",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "positions": 26,
+   "L_b": 26,
+   "plan_text": "<tool_call>[]</tool_call>",
+   "gram_ms": 7.3910000000001475,
+   "true_len": 5,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_smart_home_00545",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"start\",\"room\":\"bedroom\"}},{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"off\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "dock"
+     }
+    },
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "study",
+      "action": "close"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 47,
+   "L_b": 47,
+   "plan_text": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"start\",\"room\":\"bedroom\"}},{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"off\"}}]</tool_call>",
+   "gram_ms": 11.851999999999308,
+   "true_len": 39,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "synth_smart_home_00906",
+   "cat": "parallel",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\"}},{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"living_room\",\"action\":\"close\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "living_room",
+      "action": "on"
+     }
+    },
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "bedroom",
+      "action": "open"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 47,
+   "L_b": 47,
+   "plan_text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\"}},{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"living_room\",\"action\":\"close\"}}]</tool_call>",
+   "gram_ms": 12.203999999998771,
+   "true_len": 41,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_smart_home_00368",
+   "cat": "parallel",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"living_room\",\"action\":\"close\"}},{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "study",
+      "action": "close"
+     }
+    },
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "living_room",
+      "action": "on"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 47,
+   "L_b": 47,
+   "plan_text": "<tool_call>[{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"living_room\",\"action\":\"close\"}},{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\"}}]</tool_call>",
+   "gram_ms": 12.197000000000457,
+   "true_len": 41,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "synth_smart_home_01142",
+   "cat": "parallel",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"living_room\",\"action\":\"off\"}},{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"off\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "bedroom",
+      "action": "off"
+     }
+    },
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "study",
+      "action": "off"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 47,
+   "L_b": 47,
+   "plan_text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"living_room\",\"action\":\"off\"}},{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"off\"}}]</tool_call>",
+   "gram_ms": 12.143999999999266,
+   "true_len": 39,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  }
+ ]
+}

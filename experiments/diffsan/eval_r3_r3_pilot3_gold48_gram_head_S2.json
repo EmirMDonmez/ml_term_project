@@ -1,0 +1,1258 @@
+{
+ "summary": {
+  "kind": "r3_eval",
+  "tag": "r3_pilot3_gold48_gram_head",
+  "ckpt": "ckpt/r3_pilot3_s300.pt",
+  "split": "gold",
+  "split_source": "cache/gold.pt",
+  "decoder": "gram",
+  "S": 2,
+  "len_mode": "head",
+  "len_q": 0.9,
+  "len_margin": 0,
+  "L_fixed": 56,
+  "max_calls": 2,
+  "device": "mps",
+  "timing": false,
+  "threads": 12,
+  "every": 4,
+  "limit": 0,
+  "wall_s": 9.338336944580078,
+  "forwards_row_mean": 1.7083333333333333,
+  "positions_row_mean": 52.395833333333336,
+  "zero_forward_rows": 0,
+  "L_b_mean": 30.770833333333332,
+  "true_len_mean": 15.854166666666666,
+  "len_coverage": 1.0,
+  "plan_decisions": {
+   "refusal": 0.6458333333333334,
+   "names": 0.375,
+   "ncalls": 0.625,
+   "struct": 0.375
+  },
+  "grammar_ms_row_mean": 17.610020833333223,
+  "n": 48,
+  "exact": 0.125,
+  "names": 0.375,
+  "parse_fail": 0.0,
+  "by_category": {
+   "invalid": [
+    0.0,
+    6
+   ],
+   "irrelevant": [
+    0.16666666666666666,
+    6
+   ],
+   "missing": [
+    0.0,
+    6
+   ],
+   "positive": [
+    0.16666666666666666,
+    30
+   ]
+  },
+  "token_acc": {
+   "key": [
+    0.5081967213114754,
+    61
+   ],
+   "marker": [
+    0.375,
+    192
+   ],
+   "name": [
+    0.7280701754385965,
+    114
+   ],
+   "structure": [
+    0.7714285714285715,
+    210
+   ],
+   "value": [
+    0.1956521739130435,
+    184
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "env_suite_0080",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"sksksksk\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "skip_track",
+     "arguments": {}
+    }
+   ],
+   "forwards": 1,
+   "positions": 32,
+   "L_b": 32,
+   "plan_text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"sksksksk\"}}]</tool_call>",
+   "gram_ms": 11.26599999999911,
+   "true_len": 14,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0072",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":1515}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 15
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 60,
+   "L_b": 30,
+   "plan_text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":1515}}]</tool_call>",
+   "gram_ms": 13.136999999998622,
+   "true_len": 17,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "env_suite_0076",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"pausepause on}}]}}]}}]\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "pause_media",
+     "arguments": {}
+    }
+   ],
+   "forwards": 2,
+   "positions": 56,
+   "L_b": 28,
+   "plan_text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"pausepausepause}}]}}]}}]\"}}]</tool_call>",
+   "gram_ms": 17.30199999999904,
+   "true_len": 13,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0084",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"pause_media\",\"arguments\":{}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "positions": 50,
+   "L_b": 25,
+   "plan_text": "<tool_call>[{\"name\":\"pause_media\",\"arguments\":{}}]</tool_call>",
+   "gram_ms": 13.735999999997972,
+   "true_len": 5,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0092",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":140}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "positions": 60,
+   "L_b": 30,
+   "plan_text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":10}}]</tool_call>",
+   "gram_ms": 17.64400000000066,
+   "true_len": 5,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0088",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"playlistplaylistplaylistplaylistplaylistplaylistplaylistplaylist\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "positions": 32,
+   "L_b": 32,
+   "plan_text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"playlistplaylistplaylistplaylistplaylistplaylistplaylistplaylist\"}}]</tool_call>",
+   "gram_ms": 14.734000000000691,
+   "true_len": 5,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0064",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"_ P P P P Prain by P P P P P\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Purple Rain by Prince"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 66,
+   "L_b": 33,
+   "plan_text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"_ P P P P P___}}]}}]}}]}}]}}]\"}}]</tool_call>",
+   "gram_ms": 14.36599999999899,
+   "true_len": 25,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "env_suite_0068",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"_________789__ E E E E\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Hotel California by the Eagles"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 70,
+   "L_b": 35,
+   "plan_text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"________________\"}}]</tool_call>",
+   "gram_ms": 23.16899999999933,
+   "true_len": 25,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "env_suite_0048",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_dishwasher\",\"arguments\":{\"cycle\":\"eco\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "get_appliance_status",
+     "arguments": {
+      "appliance": "dishwasher"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 52,
+   "L_b": 26,
+   "plan_text": "<tool_call>[{\"name\":\"start_dishwasher\",\"arguments\":{\"cycle\":\"eco\"}}]</tool_call>",
+   "gram_ms": 15.066000000000912,
+   "true_len": 23,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0052",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"arguments\",\"minutes\":25}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "positions": 54,
+   "L_b": 27,
+   "plan_text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"arguments\",\"minutes\":2}}]</tool_call>",
+   "gram_ms": 18.53199999999866,
+   "true_len": 5,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0036",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"____coffee\",\"minutes\":50}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "brew"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 54,
+   "L_b": 27,
+   "plan_text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"_____\",\"minutes\":2}}]</tool_call>",
+   "gram_ms": 16.53299999999902,
+   "true_len": 21,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0060",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":333333}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "positions": 56,
+   "L_b": 28,
+   "plan_text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":333333}}]</tool_call>",
+   "gram_ms": 20.90300000000056,
+   "true_len": 5,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0032",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"__\",\"minutes\":18}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 180
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 54,
+   "L_b": 27,
+   "plan_text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"__\",\"minutes\":2}}]</tool_call>",
+   "gram_ms": 15.108999999998929,
+   "true_len": 18,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0056",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":3}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "positions": 56,
+   "L_b": 28,
+   "plan_text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":0}}]</tool_call>",
+   "gram_ms": 17.77799999999985,
+   "true_len": 5,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0040",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"cyclecycleecoecoeco\",\"minutes\":6}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_dishwasher",
+     "arguments": {
+      "cycle": "eco"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 60,
+   "L_b": 30,
+   "plan_text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"cyclecycleecoecoeco\",\"minutes\":66}}]</tool_call>",
+   "gram_ms": 19.50000000000074,
+   "true_len": 19,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0044",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"____\",\"minutes\":90}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "brisket",
+      "minutes": 90
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 64,
+   "L_b": 32,
+   "plan_text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"____\",\"minutes\":2}}]</tool_call>",
+   "gram_ms": 16.465000000000174,
+   "true_len": 26,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "env_suite_0176",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"find_my_phone\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "find_my_phone",
+     "arguments": {}
+    }
+   ],
+   "forwards": 1,
+   "positions": 29,
+   "L_b": 29,
+   "plan_text": "<tool_call>[{\"name\":\"find_my_phone\",\"arguments\":{}}]</tool_call>",
+   "gram_ms": 10.352999999998502,
+   "true_len": 15,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "env_suite_0180",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "positions": 52,
+   "L_b": 26,
+   "plan_text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"cycling\"}}]</tool_call>",
+   "gram_ms": 12.881000000000142,
+   "true_len": 5,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0168",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "running"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 52,
+   "L_b": 26,
+   "plan_text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}}]</tool_call>",
+   "gram_ms": 11.17500000000149,
+   "true_len": 19,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "env_suite_0184",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "positions": 26,
+   "L_b": 26,
+   "plan_text": "<tool_call>[]</tool_call>",
+   "gram_ms": 9.514999999998608,
+   "true_len": 5,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "env_suite_0164",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Leo\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Leo"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 30,
+   "L_b": 30,
+   "plan_text": "<tool_call>[{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Leo\"}}]</tool_call>",
+   "gram_ms": 10.405999999999693,
+   "true_len": 21,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "env_suite_0172",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"walking\"}},{\"name\":\"end_workout\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "walking"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 27,
+   "L_b": 27,
+   "plan_text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"walking\"}},{\"name\":\"end_workout\",\"arguments\":{}}]</tool_call>",
+   "gram_ms": 8.086999999999733,
+   "true_len": 19,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0188",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"__\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "positions": 38,
+   "L_b": 38,
+   "plan_text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"__\"}}]</tool_call>",
+   "gram_ms": 11.639999999999873,
+   "true_len": 5,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0160",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"____789a\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Maya",
+      "text": "be there in 10 minutes"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 76,
+   "L_b": 38,
+   "plan_text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"____matchmatch\"}}]</tool_call>",
+   "gram_ms": 12.400000000001299,
+   "true_len": 31,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "env_suite_0004",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"___23 transport transport transport transportationexpense_ transport transport transport transport transport\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 23,
+      "category": "transport"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 66,
+   "L_b": 33,
+   "plan_text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"____ transport transport transport transportexpenseexpense\"}}]</tool_call>",
+   "gram_ms": 23.705999999998895,
+   "true_len": 21,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0008",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"_______57789\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 18.75,
+      "category": "entertainment"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 68,
+   "L_b": 34,
+   "plan_text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"_________amount\"}}]</tool_call>",
+   "gram_ms": 22.319999999998785,
+   "true_len": 24,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0028",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_weight\",\"arguments\":{\"weight_kg\":500500}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "positions": 66,
+   "L_b": 33,
+   "plan_text": "<tool_call>[{\"name\":\"log_weight\",\"arguments\":{\"weight_kg\":999999}}]</tool_call>",
+   "gram_ms": 26.419999999999888,
+   "true_len": 5,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0000",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"namenamenamenamenamenamename\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Maya Chen"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 33,
+   "L_b": 33,
+   "plan_text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"namenamenamenamenamenamename\"}}]</tool_call>",
+   "gram_ms": 17.964999999998454,
+   "true_len": 21,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "env_suite_0020",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"loglogloglog\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "positions": 32,
+   "L_b": 32,
+   "plan_text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"loglogloglog\"}}]</tool_call>",
+   "gram_ms": 18.789999999999196,
+   "true_len": 5,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0016",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_weight\",\"arguments\":{\"weight_kg\":222222}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_weight",
+     "arguments": {
+      "weight_kg": 82.5
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 35,
+   "L_b": 35,
+   "plan_text": "<tool_call>[{\"name\":\"log_weight\",\"arguments\":{\"weight_kg\":222222}}]</tool_call>",
+   "gram_ms": 20.839000000000496,
+   "true_len": 21,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "env_suite_0024",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"loglogloglogloglogloglogloglogloglogloglogloglog\",\"meal_type\":\"lunch\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "positions": 76,
+   "L_b": 38,
+   "plan_text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"logloglogloglogloglogloglogloglogloglogloglog\"}}]</tool_call>",
+   "gram_ms": 33.09299999999915,
+   "true_len": 5,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0012",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"___argumentsargumentsargumentsargumentsnamexon}}]\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "rice cakes with peanut butter"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 80,
+   "L_b": 40,
+   "plan_text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"___argumentsargumentsargumentsargumentsargumentsarguments}}]}}]\"}}]</tool_call>",
+   "gram_ms": 34.49200000000019,
+   "true_len": 26,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "env_suite_0096",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"minutes_minutes minutes}}]}}]}}]\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "25 minutes"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 54,
+   "L_b": 27,
+   "plan_text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"minutes__}}]}}]}}]}}]\"}}]</tool_call>",
+   "gram_ms": 16.972000000000875,
+   "true_len": 20,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "env_suite_0120",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"calendar\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "positions": 28,
+   "L_b": 28,
+   "plan_text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"calendar\"}}]</tool_call>",
+   "gram_ms": 16.192000000000206,
+   "true_len": 5,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0124",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"minutesminutesminutesminutesminutes\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "positions": 30,
+   "L_b": 30,
+   "plan_text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"minutesminutesminutesminutesminutes\"}}]</tool_call>",
+   "gram_ms": 19.345000000001278,
+   "true_len": 5,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0116",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"calendarcalendarcalendarcalendarcalendarcalendarcalendarcalendarcalendarcalendarcalendarcalendar\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "positions": 34,
+   "L_b": 34,
+   "plan_text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"calendarcalendarcalendarcalendarcalendarcalendarcalendarcalendarcalendarcalendarcalendarcalendar\"}}]</tool_call>",
+   "gram_ms": 15.432999999999808,
+   "true_len": 5,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0104",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"________________\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "team standup",
+      "start_time_human": "Monday at 9am"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 82,
+   "L_b": 41,
+   "plan_text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"________________\"}}]</tool_call>",
+   "gram_ms": 26.311999999999003,
+   "true_len": 33,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0148",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "positions": 48,
+   "L_b": 24,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\"}}]</tool_call>",
+   "gram_ms": 17.597000000000307,
+   "true_len": 5,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0108",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"_______\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "descale the kettle"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 33,
+   "L_b": 33,
+   "plan_text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"_______\"}}]</tool_call>",
+   "gram_ms": 13.82400000000139,
+   "true_len": 24,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0100",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"___________mamama\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "call Grandma",
+      "date_time_human": "Sunday morning"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 72,
+   "L_b": 36,
+   "plan_text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"______________\"}}]</tool_call>",
+   "gram_ms": 24.03000000000155,
+   "true_len": 30,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0128",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"on\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "kitchen",
+      "action": "on"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 52,
+   "L_b": 26,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"on\"}}]</tool_call>",
+   "gram_ms": 17.262999999999806,
+   "true_len": 21,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "env_suite_0136",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "bedroom",
+      "action": "on"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 52,
+   "L_b": 26,
+   "plan_text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\"}}]</tool_call>",
+   "gram_ms": 14.200000000000657,
+   "true_len": 22,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "env_suite_0140",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"on\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "kitchen",
+      "action": "open"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 52,
+   "L_b": 26,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"off\"}}]</tool_call>",
+   "gram_ms": 15.985000000000582,
+   "true_len": 22,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0144",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"start\",\"room\":\"bedroom\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start",
+      "room": "bedroom"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 52,
+   "L_b": 26,
+   "plan_text": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"start\",\"room\":\"bedroom\"}}]</tool_call>",
+   "gram_ms": 18.44800000000113,
+   "true_len": 24,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "env_suite_0132",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\",\"color\":\"blue\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "on",
+      "color": "blue"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 60,
+   "L_b": 30,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\",\"color\":\"blue\"}}]</tool_call>",
+   "gram_ms": 21.29000000000225,
+   "true_len": 25,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  },
+  {
+   "id": "env_suite_0152",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "positions": 52,
+   "L_b": 26,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"dim\"}}]</tool_call>",
+   "gram_ms": 19.29599999999887,
+   "true_len": 5,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0156",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"dim\",\"brightness_percent\":50}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "positions": 66,
+   "L_b": 33,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"dim\",\"brightness_percent\":66}}]</tool_call>",
+   "gram_ms": 17.938000000000898,
+   "true_len": 5,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   }
+  },
+  {
+   "id": "env_suite_0112",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"___\",\"title\":\"__________listist____\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_note",
+     "arguments": {
+      "text": "bring the hiking boots",
+      "title": "Packing List"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 86,
+   "L_b": 43,
+   "plan_text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"___\",\"title\":\"________________\"}}]</tool_call>",
+   "gram_ms": 21.833999999998355,
+   "true_len": 31,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   }
+  }
+ ]
+}

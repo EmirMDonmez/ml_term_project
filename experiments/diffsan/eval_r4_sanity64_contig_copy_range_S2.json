@@ -1,0 +1,2058 @@
+{
+ "summary": {
+  "kind": "r4_eval",
+  "tag": "sanity64_contig_copy_range",
+  "ckpt": "ckpt/r3_diff8_s12000.pt",
+  "split": "heldout_clean",
+  "split_source": "data_dl/diffsan/heldout_clean.jsonl (task A, via common.build_examples)",
+  "decoder": "r4",
+  "layout": "contig",
+  "opts": {
+   "layout": "contig",
+   "copy": true,
+   "copy_formats": false,
+   "trim_punct": true,
+   "num_mode": "range",
+   "num_words": false,
+   "str_cap": "16",
+   "m_num": 6,
+   "max_calls": 2
+  },
+  "fill": "token",
+  "score": "sum",
+  "S": 2,
+  "len_mode": "head",
+  "len_q": 0.9,
+  "L_fixed": 56,
+  "max_calls": 2,
+  "device": "cpu",
+  "timing": false,
+  "threads": 4,
+  "even": 64,
+  "limit": 0,
+  "wall_s": 53.75870490074158,
+  "forwards_row_mean": 1.359375,
+  "positions_row_mean": 37.515625,
+  "zero_forward_rows": 15,
+  "L_b_mean": 21.859375,
+  "L_fill_mean": 21.859375,
+  "gold_len_mean": 17.65625,
+  "len_coverage": 0.90625,
+  "plan_decisions": {
+   "refusal": 0.796875,
+   "names": 0.734375,
+   "ncalls": 0.765625,
+   "struct": 0.65625
+  },
+  "grammar_ms_row_mean": 24.710921874999904,
+  "build_ms_row_mean": 6.0468124999983885,
+  "violation_rows": 0,
+  "violation_kinds": {},
+  "in_language_rows": 64,
+  "exact_on_in_language": 0.484375,
+  "by_env": {
+   "data_capture": [
+    0.4,
+    10
+   ],
+   "kitchen_appliance": [
+    0.36363636363636365,
+    11
+   ],
+   "media_player": [
+    0.5454545454545454,
+    11
+   ],
+   "productivity": [
+    0.4,
+    10
+   ],
+   "smart_home": [
+    0.6363636363636364,
+    11
+   ],
+   "wearable": [
+    0.5454545454545454,
+    11
+   ]
+  },
+  "value_errors": {
+   "rows": 11,
+   "wrong_values": 14,
+   "pred_repetition": 0,
+   "len_longer": 7,
+   "len_shorter": 6,
+   "len_equal": 1
+  },
+  "n": 64,
+  "exact": 0.484375,
+  "names": 0.734375,
+  "parse_fail": 0.0,
+  "by_category": {
+   "invalid": [
+    0.25,
+    4
+   ],
+   "irrelevant": [
+    0.3333333333333333,
+    6
+   ],
+   "missing": [
+    0.625,
+    8
+   ],
+   "negation": [
+    1.0,
+    6
+   ],
+   "parallel": [
+    0.5,
+    4
+   ],
+   "positive": [
+    0.4166666666666667,
+    36
+   ]
+  },
+  "token_acc": {
+   "key": [
+    0.7391304347826086,
+    92
+   ],
+   "marker": [
+    0.61328125,
+    256
+   ],
+   "name": [
+    0.863905325443787,
+    169
+   ],
+   "structure": [
+    0.8471760797342193,
+    301
+   ],
+   "value": [
+    0.6136363636363636,
+    308
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "heldout_clean_0098",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":10}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "positions": 34,
+   "L_b": 17,
+   "L_fill": 17,
+   "plan_text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":10}}]</tool_call>",
+   "gram_ms": 7.874999999998522,
+   "build_ms": 2.2900000000021237,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   },
+   "violations": [],
+   "env": "media_player"
+  },
+  {
+   "id": "heldout_clean_0084",
+   "cat": "missing",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 5,
+   "L_fill": 5,
+   "plan_text": "<tool_call>[]</tool_call>",
+   "gram_ms": 0.6070000000022446,
+   "build_ms": 0.835000000009245,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "media_player"
+  },
+  {
+   "id": "heldout_clean_0089",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"the artist\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "positions": 38,
+   "L_b": 19,
+   "L_fill": 19,
+   "plan_text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"the artist\"}}]</tool_call>",
+   "gram_ms": 6.1160000000057835,
+   "build_ms": 1.6430000000013933,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   },
+   "violations": [],
+   "env": "media_player"
+  },
+  {
+   "id": "heldout_clean_0052",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"Sonata on\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Moonlight Sonata"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 44,
+   "L_b": 22,
+   "L_fill": 22,
+   "plan_text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"Sonata on\"}}]</tool_call>",
+   "gram_ms": 7.472000000021239,
+   "build_ms": 1.691999999991367,
+   "gold_len": 22,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "media_player"
+  },
+  {
+   "id": "heldout_clean_0075",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"skip_track\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "skip_track",
+     "arguments": {}
+    }
+   ],
+   "forwards": 1,
+   "positions": 22,
+   "L_b": 22,
+   "L_fill": 22,
+   "plan_text": "<tool_call>[{\"name\":\"skip_track\",\"arguments\":{}}]</tool_call>",
+   "gram_ms": 5.420999999998344,
+   "build_ms": 1.8019999999978609,
+   "gold_len": 14,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "media_player"
+  },
+  {
+   "id": "heldout_clean_0066",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":5}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 5
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 34,
+   "L_b": 17,
+   "L_fill": 17,
+   "plan_text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":5}}]</tool_call>",
+   "gram_ms": 6.058999999993375,
+   "build_ms": 1.6930000000030532,
+   "gold_len": 17,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "media_player"
+  },
+  {
+   "id": "heldout_clean_0070",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"pause_media\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "pause_media",
+     "arguments": {}
+    }
+   ],
+   "forwards": 1,
+   "positions": 13,
+   "L_b": 13,
+   "L_fill": 13,
+   "plan_text": "<tool_call>[{\"name\":\"pause_media\",\"arguments\":{}}]</tool_call>",
+   "gram_ms": 4.798000000008074,
+   "build_ms": 1.5690000000034843,
+   "gold_len": 13,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "media_player"
+  },
+  {
+   "id": "heldout_clean_0056",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"Vivaldi's Four Seasons\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Vivaldi's Four Seasons"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 68,
+   "L_b": 34,
+   "L_fill": 34,
+   "plan_text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"Vivaldi's Four Seasons\"}}]</tool_call>",
+   "gram_ms": 10.354000000020847,
+   "build_ms": 2.6720000000040045,
+   "gold_len": 26,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "media_player"
+  },
+  {
+   "id": "heldout_clean_0061",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"Ella Fitzgerald on\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Ella Fitzgerald"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 66,
+   "L_b": 33,
+   "L_fill": 33,
+   "plan_text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"Ella Fitzgerald on\"}}]</tool_call>",
+   "gram_ms": 8.884000000008996,
+   "build_ms": 2.0580000000052223,
+   "gold_len": 24,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "media_player"
+  },
+  {
+   "id": "heldout_clean_0094",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 5,
+   "L_fill": 5,
+   "plan_text": "<tool_call>[]</tool_call>",
+   "gram_ms": 0.8330000000000837,
+   "build_ms": 1.0800000000017462,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "media_player"
+  },
+  {
+   "id": "heldout_clean_0080",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"Africa by Toto, with\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Africa by Toto"
+     }
+    },
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 75
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 62,
+   "L_b": 31,
+   "L_fill": 31,
+   "plan_text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"Africa by Toto, with\"}}]</tool_call>",
+   "gram_ms": 11.659000000008746,
+   "build_ms": 2.9860000000070386,
+   "gold_len": 34,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   },
+   "violations": [],
+   "env": "media_player"
+  },
+  {
+   "id": "heldout_clean_0197",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":250}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "positions": 36,
+   "L_b": 18,
+   "L_fill": 18,
+   "plan_text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":220}}]</tool_call>",
+   "gram_ms": 9.284999999991328,
+   "build_ms": 2.0310000000023365,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   },
+   "violations": [],
+   "env": "kitchen_appliance"
+  },
+  {
+   "id": "heldout_clean_0188",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":80}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "positions": 48,
+   "L_b": 24,
+   "L_fill": 24,
+   "plan_text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":66}}]</tool_call>",
+   "gram_ms": 11.696000000000595,
+   "build_ms": 2.0460000000070977,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   },
+   "violations": [],
+   "env": "kitchen_appliance"
+  },
+  {
+   "id": "heldout_clean_0183",
+   "cat": "missing",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "positions": 32,
+   "L_b": 32,
+   "L_fill": 32,
+   "plan_text": "<tool_call>[]</tool_call>",
+   "gram_ms": 9.487000000007129,
+   "build_ms": 2.973999999994703,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "kitchen_appliance"
+  },
+  {
+   "id": "heldout_clean_0155",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_coffee_maker\",\"arguments\":{\"action\":\"brew\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "brew"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 24,
+   "L_b": 24,
+   "L_fill": 24,
+   "plan_text": "<tool_call>[{\"name\":\"control_coffee_maker\",\"arguments\":{\"action\":\"brew\"}}]</tool_call>",
+   "gram_ms": 8.43999999999312,
+   "build_ms": 2.310000000008472,
+   "gold_len": 21,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "kitchen_appliance"
+  },
+  {
+   "id": "heldout_clean_0173",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"get_appliance_status\",\"arguments\":{\"appliance\":\"dishwasher\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "get_appliance_status",
+     "arguments": {
+      "appliance": "dishwasher"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 23,
+   "L_b": 23,
+   "L_fill": 23,
+   "plan_text": "<tool_call>[{\"name\":\"get_appliance_status\",\"arguments\":{\"appliance\":\"dishwasher\"}}]</tool_call>",
+   "gram_ms": 7.515999999995415,
+   "build_ms": 2.082999999998947,
+   "gold_len": 23,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "kitchen_appliance"
+  },
+  {
+   "id": "heldout_clean_0169",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "dumplings",
+      "minutes": 9
+     }
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 5,
+   "L_fill": 5,
+   "plan_text": "<tool_call>[]</tool_call>",
+   "gram_ms": 1.2020000000063646,
+   "build_ms": 1.921999999993318,
+   "gold_len": 26,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   },
+   "violations": [],
+   "env": "kitchen_appliance"
+  },
+  {
+   "id": "heldout_clean_0164",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"get_appliance_status\",\"arguments\":{\"appliance\":\"oven\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_dishwasher",
+     "arguments": {}
+    }
+   ],
+   "forwards": 1,
+   "positions": 23,
+   "L_b": 23,
+   "L_fill": 23,
+   "plan_text": "<tool_call>[{\"name\":\"get_appliance_status\",\"arguments\":{\"appliance\":\"oven\"}}]</tool_call>",
+   "gram_ms": 11.113999999992075,
+   "build_ms": 2.859000000000833,
+   "gold_len": 15,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   },
+   "violations": [],
+   "env": "kitchen_appliance"
+  },
+  {
+   "id": "heldout_clean_0192",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 5,
+   "L_fill": 5,
+   "plan_text": "<tool_call>[]</tool_call>",
+   "gram_ms": 1.1800000000050659,
+   "build_ms": 1.594999999994684,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "kitchen_appliance"
+  },
+  {
+   "id": "heldout_clean_0159",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "warm"
+     }
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 5,
+   "L_fill": 5,
+   "plan_text": "<tool_call>[]</tool_call>",
+   "gram_ms": 1.0839999999916472,
+   "build_ms": 1.4079999999978554,
+   "gold_len": 20,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   },
+   "violations": [],
+   "env": "kitchen_appliance"
+  },
+  {
+   "id": "heldout_clean_0150",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":206}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 210
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 38,
+   "L_b": 19,
+   "L_fill": 19,
+   "plan_text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":201}}]</tool_call>",
+   "gram_ms": 13.080999999999676,
+   "build_ms": 2.7489999999943393,
+   "gold_len": 18,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "kitchen_appliance"
+  },
+  {
+   "id": "heldout_clean_0178",
+   "cat": "parallel",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":190}},{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"a\",\"minutes\":125}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 190
+     }
+    },
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "garlic knots",
+      "minutes": 12
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 76,
+   "L_b": 38,
+   "L_fill": 38,
+   "plan_text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":190}},{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"timer\",\"minutes\":55}}]</tool_call>",
+   "gram_ms": 20.365999999995665,
+   "build_ms": 4.388000000005832,
+   "gold_len": 39,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "kitchen_appliance"
+  },
+  {
+   "id": "heldout_clean_0239",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "positions": 38,
+   "L_b": 19,
+   "L_fill": 19,
+   "plan_text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}}]</tool_call>",
+   "gram_ms": 6.645999999989272,
+   "build_ms": 1.7130000000094014,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   },
+   "violations": [],
+   "env": "wearable"
+  },
+  {
+   "id": "heldout_clean_0234",
+   "cat": "missing",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 5,
+   "L_fill": 5,
+   "plan_text": "<tool_call>[]</tool_call>",
+   "gram_ms": 0.7149999999995771,
+   "build_ms": 1.0180000000019618,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "wearable"
+  },
+  {
+   "id": "heldout_clean_0216",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"strength\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "strength"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 40,
+   "L_b": 20,
+   "L_fill": 20,
+   "plan_text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"strength\"}}]</tool_call>",
+   "gram_ms": 7.144999999994184,
+   "build_ms": 1.656000000011204,
+   "gold_len": 20,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "wearable"
+  },
+  {
+   "id": "heldout_clean_0220",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"end_workout\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "end_workout",
+     "arguments": {}
+    }
+   ],
+   "forwards": 1,
+   "positions": 13,
+   "L_b": 13,
+   "L_fill": 13,
+   "plan_text": "<tool_call>[{\"name\":\"end_workout\",\"arguments\":{}}]</tool_call>",
+   "gram_ms": 3.185000000001992,
+   "build_ms": 1.38299999998992,
+   "gold_len": 13,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "wearable"
+  },
+  {
+   "id": "heldout_clean_0206",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Dr. Patel\",\"text\":\"Please move\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Dr. Patel",
+      "text": "Please move it to Friday"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 64,
+   "L_b": 32,
+   "L_fill": 32,
+   "plan_text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Dr. Patel\",\"text\":\"Please move\"}}]</tool_call>",
+   "gram_ms": 11.212999999997919,
+   "build_ms": 2.3439999999936845,
+   "gold_len": 33,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "wearable"
+  },
+  {
+   "id": "heldout_clean_0211",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Leo\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Leo"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 31,
+   "L_b": 31,
+   "L_fill": 31,
+   "plan_text": "<tool_call>[{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Leo\"}}]</tool_call>",
+   "gram_ms": 5.988000000016314,
+   "build_ms": 2.3529999999993834,
+   "gold_len": 21,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "wearable"
+  },
+  {
+   "id": "heldout_clean_0202",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Dr. Patel\",\"text\":\"messaged me, answer with\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Dr. Patel",
+      "text": "Thursday at 4 works"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 68,
+   "L_b": 34,
+   "L_fill": 34,
+   "plan_text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Dr. Patel\",\"text\":\"me, answer with Thursday at\"}}]</tool_call>",
+   "gram_ms": 11.116999999998711,
+   "build_ms": 2.988000000001989,
+   "gold_len": 32,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "wearable"
+  },
+  {
+   "id": "heldout_clean_0225",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"find_my_phone\",\"arguments\":{}},{\"name\":\"end_workout\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "find_my_phone",
+     "arguments": {}
+    }
+   ],
+   "forwards": 1,
+   "positions": 23,
+   "L_b": 23,
+   "L_fill": 23,
+   "plan_text": "<tool_call>[{\"name\":\"find_my_phone\",\"arguments\":{}},{\"name\":\"end_workout\",\"arguments\":{}}]</tool_call>",
+   "gram_ms": 4.578999999992561,
+   "build_ms": 1.983000000009838,
+   "gold_len": 15,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   },
+   "violations": [],
+   "env": "wearable"
+  },
+  {
+   "id": "heldout_clean_0244",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 5,
+   "L_fill": 5,
+   "plan_text": "<tool_call>[]</tool_call>",
+   "gram_ms": 0.6060000000047694,
+   "build_ms": 0.8959999999973434,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "wearable"
+  },
+  {
+   "id": "heldout_clean_0248",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"swimming\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "positions": 22,
+   "L_b": 22,
+   "L_fill": 22,
+   "plan_text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"swimming\"}}]</tool_call>",
+   "gram_ms": 4.795999999998912,
+   "build_ms": 1.9569999999902166,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   },
+   "violations": [],
+   "env": "wearable"
+  },
+  {
+   "id": "heldout_clean_0230",
+   "cat": "parallel",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"walking\"}},{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Cactus Team\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "walking"
+     }
+    },
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Cactus Team"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 82,
+   "L_b": 41,
+   "L_fill": 41,
+   "plan_text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"walking\"}},{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Cactus Team\"}}]</tool_call>",
+   "gram_ms": 15.591000000000577,
+   "build_ms": 4.643000000015718,
+   "gold_len": 38,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "wearable"
+  },
+  {
+   "id": "heldout_clean_0277",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_weight\",\"arguments\":{\"weight_kg\":103.200}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_weight",
+     "arguments": {
+      "weight_kg": 103.2
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 56,
+   "L_b": 28,
+   "L_fill": 28,
+   "plan_text": "<tool_call>[{\"name\":\"log_weight\",\"arguments\":{\"weight_kg\":83.23}}]</tool_call>",
+   "gram_ms": 123.39799999998036,
+   "build_ms": 21.976999999992586,
+   "gold_len": 21,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "data_capture"
+  },
+  {
+   "id": "heldout_clean_0286",
+   "cat": "missing",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 5,
+   "L_fill": 5,
+   "plan_text": "<tool_call>[]</tool_call>",
+   "gram_ms": 10.973000000007005,
+   "build_ms": 11.738999999977295,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "data_capture"
+  },
+  {
+   "id": "heldout_clean_0291",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Rafael's email\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "positions": 46,
+   "L_b": 23,
+   "L_fill": 23,
+   "plan_text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Rafael's email\"}}]</tool_call>",
+   "gram_ms": 112.73199999996564,
+   "build_ms": 16.250999999982696,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   },
+   "violations": [],
+   "env": "data_capture"
+  },
+  {
+   "id": "heldout_clean_0262",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":34,\"category\":\"groceries\",\"merchant\":\"Best Buy\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 349.99,
+      "category": "shopping",
+      "merchant": "Best Buy"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 64,
+   "L_b": 32,
+   "L_fill": 32,
+   "plan_text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":454,\"category\":\"groceries\",\"merchant\":\"Best Buy\"}}]</tool_call>",
+   "gram_ms": 126.85599999997521,
+   "build_ms": 21.552999999983058,
+   "gold_len": 32,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "data_capture"
+  },
+  {
+   "id": "heldout_clean_0281",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"the\",\"email\":\"55\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "positions": 42,
+   "L_b": 21,
+   "L_fill": 21,
+   "plan_text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"the\",\"email\":\"14\"}}]</tool_call>",
+   "gram_ms": 114.5569999999907,
+   "build_ms": 20.83600000000274,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   },
+   "violations": [],
+   "env": "data_capture"
+  },
+  {
+   "id": "heldout_clean_0272",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_water_intake\",\"arguments\":{\"amount_ml\":1883}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_water_intake",
+     "arguments": {
+      "amount_ml": 1800
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 48,
+   "L_b": 24,
+   "L_fill": 24,
+   "plan_text": "<tool_call>[{\"name\":\"log_water_intake\",\"arguments\":{\"amount_ml\":3350}}]</tool_call>",
+   "gram_ms": 98.04900000003158,
+   "build_ms": 18.01099999997291,
+   "gold_len": 23,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "data_capture"
+  },
+  {
+   "id": "heldout_clean_0295",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 5,
+   "L_fill": 5,
+   "plan_text": "<tool_call>[]</tool_call>",
+   "gram_ms": 8.718999999985044,
+   "build_ms": 9.224999999986494,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "data_capture"
+  },
+  {
+   "id": "heldout_clean_0258",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":9.550,\"category\":\"food\",\"merchant\":\"Burrito Barn, put it\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 9.5,
+      "category": "food",
+      "merchant": "Burrito Barn"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 80,
+   "L_b": 40,
+   "L_fill": 40,
+   "plan_text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":95050,\"category\":\"food\",\"merchant\":\".50 at Burrito Barn\"}}]</tool_call>",
+   "gram_ms": 130.0860000000057,
+   "build_ms": 31.91000000001054,
+   "gold_len": 32,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "data_capture"
+  },
+  {
+   "id": "heldout_clean_0267",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"shawarma wrap with garlic sauce\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "shawarma wrap with garlic sauce"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 62,
+   "L_b": 31,
+   "L_fill": 31,
+   "plan_text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"shawarma wrap with garlic sauce\"}}]</tool_call>",
+   "gram_ms": 107.71399999998721,
+   "build_ms": 21.850999999998066,
+   "gold_len": 29,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "data_capture"
+  },
+  {
+   "id": "heldout_clean_0253",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Dmitri Volkov\",\"email\":\"+166601    9\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Dmitri Volkov",
+      "phone": "+1 646 555 0129"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 88,
+   "L_b": 44,
+   "L_fill": 44,
+   "plan_text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Dmitri Volkov\",\"email\":\"phone+66666 5   9\"}}]</tool_call>",
+   "gram_ms": 171.2119999999686,
+   "build_ms": 34.92099999999709,
+   "gold_len": 36,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": false
+   },
+   "violations": [],
+   "env": "data_capture"
+  },
+  {
+   "id": "heldout_clean_0103",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"50 seconds\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "50 seconds"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 40,
+   "L_b": 20,
+   "L_fill": 20,
+   "plan_text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"50 seconds\"}}]</tool_call>",
+   "gram_ms": 8.584000000013248,
+   "build_ms": 3.369999999989659,
+   "gold_len": 20,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "productivity"
+  },
+  {
+   "id": "heldout_clean_0136",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"for tomorrow morning\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "positions": 42,
+   "L_b": 21,
+   "L_fill": 21,
+   "plan_text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"for tomorrow morning\"}}]</tool_call>",
+   "gram_ms": 19.24500000001217,
+   "build_ms": 4.5619999999928496,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   },
+   "violations": [],
+   "env": "productivity"
+  },
+  {
+   "id": "heldout_clean_0108",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "return the library books",
+      "date_time_human": "this evening"
+     }
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 5,
+   "L_fill": 5,
+   "plan_text": "<tool_call>[]</tool_call>",
+   "gram_ms": 1.2559999999837146,
+   "build_ms": 1.6840000000115651,
+   "gold_len": 30,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   },
+   "violations": [],
+   "env": "productivity"
+  },
+  {
+   "id": "heldout_clean_0117",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"add_task\",\"arguments\":{\"title\":\"replace the smoke detector\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "replace the smoke detector battery"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 48,
+   "L_b": 24,
+   "L_fill": 24,
+   "plan_text": "<tool_call>[{\"name\":\"add_task\",\"arguments\":{\"title\":\"replace the smoke detector\"}}]</tool_call>",
+   "gram_ms": 30.42300000001319,
+   "build_ms": 8.122999999983449,
+   "gold_len": 24,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "productivity"
+  },
+  {
+   "id": "heldout_clean_0127",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"the Airbnb\",\"title\":\"the Airbnb\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_note",
+     "arguments": {
+      "text": "the Airbnb checkout is at 11"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 60,
+   "L_b": 30,
+   "L_fill": 30,
+   "plan_text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"the Airbnb\",\"title\":\"the Airbnb\"}}]</tool_call>",
+   "gram_ms": 32.16900000001033,
+   "build_ms": 8.670999999992546,
+   "gold_len": 26,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": false
+   },
+   "violations": [],
+   "env": "productivity"
+  },
+  {
+   "id": "heldout_clean_0141",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "positions": 21,
+   "L_b": 21,
+   "L_fill": 21,
+   "plan_text": "<tool_call>[]</tool_call>",
+   "gram_ms": 16.512000000034277,
+   "build_ms": 8.003999999999678,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "productivity"
+  },
+  {
+   "id": "heldout_clean_0145",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 5,
+   "L_fill": 5,
+   "plan_text": "<tool_call>[]</tool_call>",
+   "gram_ms": 2.005999999994401,
+   "build_ms": 2.7499999999918145,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "productivity"
+  },
+  {
+   "id": "heldout_clean_0131",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"buy\",\"date_time_human\":\"remind\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "positions": 58,
+   "L_b": 29,
+   "L_fill": 29,
+   "plan_text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"buy\",\"date_time_human\":\"remind\"}}]</tool_call>",
+   "gram_ms": 28.513000000003785,
+   "build_ms": 8.724000000000842,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": false,
+    "names": false,
+    "ncalls": false,
+    "struct": false
+   },
+   "violations": [],
+   "env": "productivity"
+  },
+  {
+   "id": "heldout_clean_0009",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"on\",\"brightness_percent\":20,\"color\":\"red\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "study",
+      "action": "on",
+      "color": "red"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 76,
+   "L_b": 38,
+   "L_fill": 38,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"on\",\"brightness_percent\":100,\"color\":\"red\"}}]</tool_call>",
+   "gram_ms": 13.253999999989219,
+   "build_ms": 3.5059999999873526,
+   "gold_len": 26,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": false
+   },
+   "violations": [],
+   "env": "smart_home"
+  },
+  {
+   "id": "heldout_clean_0038",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 5,
+   "L_fill": 5,
+   "plan_text": "<tool_call>[]</tool_call>",
+   "gram_ms": 1.2409999999931642,
+   "build_ms": 1.79800000000796,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "smart_home"
+  },
+  {
+   "id": "heldout_clean_0005",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"dim\",\"brightness_percent\":45}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "study",
+      "action": "dim",
+      "brightness_percent": 45
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 56,
+   "L_b": 28,
+   "L_fill": 28,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"dim\",\"brightness_percent\":45}}]</tool_call>",
+   "gram_ms": 11.91199999999526,
+   "build_ms": 3.5519999999849006,
+   "gold_len": 28,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "smart_home"
+  },
+  {
+   "id": "heldout_clean_0033",
+   "cat": "missing",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 5,
+   "L_fill": 5,
+   "plan_text": "<tool_call>[]</tool_call>",
+   "gram_ms": 1.0580000000004475,
+   "build_ms": 1.469999999983429,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "smart_home"
+  },
+  {
+   "id": "heldout_clean_0019",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"study\",\"action\":\"on\",\"speed\":\"high\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "study",
+      "action": "open"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 58,
+   "L_b": 29,
+   "L_fill": 29,
+   "plan_text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"study\",\"action\":\"on\",\"speed\":\"high\"}}]</tool_call>",
+   "gram_ms": 12.152000000043017,
+   "build_ms": 2.949999999998454,
+   "gold_len": 23,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": false,
+    "ncalls": true,
+    "struct": false
+   },
+   "violations": [],
+   "env": "smart_home"
+  },
+  {
+   "id": "heldout_clean_0047",
+   "cat": "invalid",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 5,
+   "L_fill": 5,
+   "plan_text": "<tool_call>[]</tool_call>",
+   "gram_ms": 0.8080000000063592,
+   "build_ms": 1.2340000000108375,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "smart_home"
+  },
+  {
+   "id": "heldout_clean_0122",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"add_task\",\"arguments\":{\"title\":\"call the landlord about the leak\",\"priority\":\"medium\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "call the landlord about the leak",
+      "priority": "medium"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 70,
+   "L_b": 35,
+   "L_fill": 35,
+   "plan_text": "<tool_call>[{\"name\":\"add_task\",\"arguments\":{\"title\":\"call the landlord about the leak\",\"priority\":\"medium\"}}]</tool_call>",
+   "gram_ms": 47.54499999998529,
+   "build_ms": 14.581999999990103,
+   "gold_len": 30,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "productivity"
+  },
+  {
+   "id": "heldout_clean_0014",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"off\",\"speed\":\"medium\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "bedroom",
+      "action": "on"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 52,
+   "L_b": 26,
+   "L_fill": 26,
+   "plan_text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\",\"speed\":\"medium\"}}]</tool_call>",
+   "gram_ms": 9.879000000012184,
+   "build_ms": 3.222999999991316,
+   "gold_len": 22,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": false
+   },
+   "violations": [],
+   "env": "smart_home"
+  },
+  {
+   "id": "heldout_clean_0023",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"start\",\"room\":\"bedroom\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 48,
+   "L_b": 24,
+   "L_fill": 24,
+   "plan_text": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"start\",\"room\":\"bedroom\"}}]</tool_call>",
+   "gram_ms": 9.717999999992344,
+   "build_ms": 2.5110000000267974,
+   "gold_len": 20,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": false
+   },
+   "violations": [],
+   "env": "smart_home"
+  },
+  {
+   "id": "heldout_clean_0042",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 5,
+   "L_fill": 5,
+   "plan_text": "<tool_call>[]</tool_call>",
+   "gram_ms": 1.0919999999998709,
+   "build_ms": 1.5689999999892734,
+   "gold_len": 5,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "smart_home"
+  },
+  {
+   "id": "heldout_clean_0000",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"on\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "study",
+      "action": "on"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 44,
+   "L_b": 22,
+   "L_fill": 22,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"on\"}}]</tool_call>",
+   "gram_ms": 8.46799999999348,
+   "build_ms": 2.253999999993539,
+   "gold_len": 22,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "smart_home"
+  },
+  {
+   "id": "heldout_clean_0028",
+   "cat": "parallel",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"close\"}},{\"name\":\"control_lights\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"off\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "bedroom",
+      "action": "close"
+     }
+    },
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "kitchen",
+      "action": "off"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 86,
+   "L_b": 43,
+   "L_fill": 43,
+   "plan_text": "<tool_call>[{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"close\"}},{\"name\":\"control_lights\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"off\"}}]</tool_call>",
+   "gram_ms": 13.991999999973359,
+   "build_ms": 3.88700000002018,
+   "gold_len": 38,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "smart_home"
+  },
+  {
+   "id": "heldout_clean_0112",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_calendar_event\",\"arguments\":{\"title\":\"Piano\",\"start_time_human\":\"Sunday at 2pm\",\"location\":\"Hillcrest Church\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "Piano recital",
+      "start_time_human": "Sunday at 2pm",
+      "location": "Hillcrest Church"
+     }
+    }
+   ],
+   "forwards": 2,
+   "positions": 94,
+   "L_b": 47,
+   "L_fill": 47,
+   "plan_text": "<tool_call>[{\"name\":\"create_calendar_event\",\"arguments\":{\"title\":\"Piano\",\"start_time_human\":\"Sunday at 2pm\",\"location\":\"s at Hillcrest\"}}]</tool_call>",
+   "gram_ms": 71.26600000000849,
+   "build_ms": 20.679000000001224,
+   "gold_len": 44,
+   "in_language": true,
+   "plan_ok": {
+    "refusal": true,
+    "names": true,
+    "ncalls": true,
+    "struct": true
+   },
+   "violations": [],
+   "env": "productivity"
+  }
+ ]
+}

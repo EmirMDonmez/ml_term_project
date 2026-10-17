@@ -158,7 +158,7 @@ def train_step(model, method, batch, credit, cfg, state):
                 adv = R - (R.sum(0, keepdim=True) - R) / (n - 1)                             # LOO baseline
                 score = F.one_hot(scodes, K).to(p.dtype) - p.unsqueeze(0)                   # d log p / d logits
                 err -= torch.einsum('nbt,nbtk->btk', adv, score)   # dL/dlogits = -E[adv * dlogp]
-            err /= P                                                 # same (summed-loss) scale as dust
+            err /= P * B * T_out                                     # gradient of the MEAN loss (as in every arm)
         n_dec = getattr(cfg, 'dec_draws', 0)
         if n_dec:
             u = torch.rand((n_dec, B, T, K), generator=state.gen, device=base.device).clamp_(1e-10, 1 - 1e-10)
@@ -201,7 +201,11 @@ def train_step(model, method, batch, credit, cfg, state):
                 if n > 1:
                     r = r - r.mean(0, keepdim=True)                  # Dust: center across the draw chunk
                 err -= torch.einsum('nbt,nbtk->btk', r, a) / sigma
-            err /= P                                                 # estimate of dL/dlogits
+            # estimate of d(mean loss)/dlogits: the per-draw sum over credited outputs estimates the gradient of
+            # the summed loss, so divide by the B * T_out loss terms (the backprop arms all use loss.mean()).
+            # Without this the dust/reinforce_loo error was ~B*T_out = 512x too large relative to the diversity
+            # term (Adam made it harmless when diversity = 0, but diversity 0.3 was effectively 0.3/512).
+            err /= P * B * T_out
         n_dec = getattr(cfg, 'dec_draws', 0)
         if n_dec:
             # Berthet-style stochastic forward model: also train the decoder on perturbed codes so that

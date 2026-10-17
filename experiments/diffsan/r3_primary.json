@@ -1,0 +1,151 @@
+{
+ "what": "PRE-REGISTERED PRIMARY (r3_eval_plan.md): final ckpt ckpt/r3_diff8_s12000.pt, --decoder skel, --len-mode head --len-q 0.9, S in {1,2}, split heldout_clean (300 rows)",
+ "command": "../../.venv-torch/bin/python r3_eval.py --ckpt ckpt/r3_diff8_s12000.pt --log-tag eval --split heldout_clean --decoder skel --steps 1,2 --len-mode head --len-q 0.9 --tag primary_s12000_heldout_clean_skel_head90",
+ "device": "mps (batched, uncached forwards; outputs are decoder-deterministic)",
+ "baseline": {
+  "arm": "constrained AR r2_ar8 (eval_r3a_car_r2_ar8_heldout_SNone.json)",
+  "exact": 0.7033333333333334,
+  "fwd_row": 6.72
+ },
+ "bar": 0.633,
+ "bar_def": "0.9 x 0.703",
+ "recorded_at": "2026-10-17 04:53:21",
+ "results": {
+  "S=1": {
+   "file": "eval_r3_primary_s12000_heldout_clean_skel_head90_S1.json",
+   "n": 300,
+   "exact": 0.44,
+   "exact_ci95": [
+    0.38333333333333336,
+    0.49666666666666665
+   ],
+   "names": 0.76,
+   "parse_fail": 0.0,
+   "fwd_row": 0.7266666666666667,
+   "pos_row": 19.55666666666667,
+   "zero_forward_rows": 82,
+   "L_b_mean": 20.923333333333332,
+   "true_len_mean": 17.586666666666666,
+   "len_coverage": 0.8866666666666667,
+   "plan_decisions": {
+    "refusal": 0.8266666666666667,
+    "names": 0.76,
+    "ncalls": 0.7966666666666666,
+    "struct": 0.7066666666666667
+   },
+   "grammar_ms_row": 7.15463000000004,
+   "by_category": {
+    "invalid": [
+     0.3333333333333333,
+     18
+    ],
+    "irrelevant": [
+     0.6666666666666666,
+     30
+    ],
+    "missing": [
+     0.6388888888888888,
+     36
+    ],
+    "negation": [
+     0.9333333333333333,
+     30
+    ],
+    "parallel": [
+     0.2777777777777778,
+     18
+    ],
+    "positive": [
+     0.2976190476190476,
+     168
+    ]
+   },
+   "ratio_vs_constrained_AR": 0.6255924170616114,
+   "ratio_ci95": [
+    0.5497835497835498,
+    0.7045454545454546
+   ],
+   "paired_diff_vs_constrained_AR": {
+    "n": 300,
+    "diff": -0.2633333333333333,
+    "ci95": [
+     -0.3233333333333333,
+     -0.20333333333333334
+    ],
+    "arm_only": 14,
+    "ctl_only": 93
+   },
+   "passes_bar_0.633": false
+  },
+  "S=2": {
+   "file": "eval_r3_primary_s12000_heldout_clean_skel_head90_S2.json",
+   "n": 300,
+   "exact": 0.45666666666666667,
+   "exact_ci95": [
+    0.4,
+    0.5133333333333333
+   ],
+   "names": 0.76,
+   "parse_fail": 0.0,
+   "fwd_row": 1.2933333333333332,
+   "pos_row": 35.623333333333335,
+   "zero_forward_rows": 82,
+   "L_b_mean": 20.923333333333332,
+   "true_len_mean": 17.586666666666666,
+   "len_coverage": 0.8866666666666667,
+   "plan_decisions": {
+    "refusal": 0.8266666666666667,
+    "names": 0.76,
+    "ncalls": 0.7966666666666666,
+    "struct": 0.7066666666666667
+   },
+   "grammar_ms_row": 13.12624000000015,
+   "by_category": {
+    "invalid": [
+     0.3333333333333333,
+     18
+    ],
+    "irrelevant": [
+     0.6666666666666666,
+     30
+    ],
+    "missing": [
+     0.6388888888888888,
+     36
+    ],
+    "negation": [
+     0.9333333333333333,
+     30
+    ],
+    "parallel": [
+     0.3333333333333333,
+     18
+    ],
+    "positive": [
+     0.32142857142857145,
+     168
+    ]
+   },
+   "ratio_vs_constrained_AR": 0.6492890995260664,
+   "ratio_ci95": [
+    0.5753424657534246,
+    0.7263681592039801
+   ],
+   "paired_diff_vs_constrained_AR": {
+    "n": 300,
+    "diff": -0.24666666666666667,
+    "ci95": [
+     -0.30666666666666664,
+     -0.18666666666666668
+    ],
+    "arm_only": 13,
+    "ctl_only": 87
+   },
+   "passes_bar_0.633": false
+  }
+ },
+ "verdict": {
+  "S=1": false,
+  "S=2": false
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "kind": "r4_primary",
+ "written": "2026-10-17 12:45:08",
+ "prereg": "r4_prereg.md (sha256 6aacaa2d4e9934cac33f22db5f3e09685f610eccab875dee8544fbca30661004)",
+ "split": "heldout_fresh (300 rows, data_dl/diffsan/heldout_fresh.jsonl)",
+ "diffusion": {
+  "ckpt": "ckpt/r4_diff8_pad_s2739.pt",
+  "decoder": "r4_decode defaults: layout pad, copy on, num range, fill slot, score sum, str_cap 16, len head q=0.9, CPU 4 threads",
+  "command": "../../.venv-torch/bin/python r4_eval.py --ckpt ckpt/r4_diff8_pad_s2739.pt --rows-file ../../data_dl/diffsan/heldout_fresh.jsonl --split heldout_fresh --steps 1,2 --tag r4e_primary_fresh --log-tag E-primary"
+ },
+ "comparator": {
+  "ckpt": "ckpt/r2_ar8.pt",
+  "cfg": "copy_range",
+  "command": "python3 r4_constrained_ar.py --ckpt ckpt/r2_ar8.pt --rows-file ../../data_dl/diffsan/heldout_fresh.jsonl --cfg copy_range --threads 1 --tag r4e_car_fresh --log-tag r4:E-primary",
+  "file": "eval_r4e_car_fresh_copy_range_SNone.json",
+  "exact": 0.6733333333333333,
+  "fwd_row_incl_prefill": 5.753333333333333,
+  "decode_fwd_row": 4.753333333333333
+ },
+ "bar": "diffusion exact >= 0.9 x comparator exact, per S",
+ "results": {
+  "S1": {
+   "n": 300,
+   "diff_exact": 0.4633333333333333,
+   "ar_exact": 0.6733333333333333,
+   "ratio": 0.6881188118811881,
+   "bar": 0.9,
+   "pass_point": false,
+   "diff_exact_ci": [
+    0.4066666666666667,
+    0.52
+   ],
+   "ar_exact_ci": [
+    0.62,
+    0.7266666666666667
+   ],
+   "ratio_ci": [
+    0.6157318376068377,
+    0.7614213197969544
+   ],
+   "paired_diff": -0.21000000000000002,
+   "paired_diff_ci": [
+    -0.2666666666666666,
+    -0.15333333333333343
+   ],
+   "only_diffusion_right": 11,
+   "only_ar_right": 74,
+   "noninf_stat_mean": -0.1426666666666667,
+   "noninf_stat_ci": [
+    -0.19599999999999998,
+    -0.09033333333333336
+   ],
+   "noninf_p_one_sided": 1.0,
+   "mcnemar_p_one_sided_ar_better": 6.444157615081908e-13,
+   "bootstrap": {
+    "B": 10000,
+    "seed": 0,
+    "method": "paired percentile, numpy default_rng"
+   },
+   "diff_file": "eval_r4_r4e_primary_fresh_S1.json",
+   "ar_file": "eval_r4e_car_fresh_copy_range_SNone.json",
+   "fwd_row": 0.6766666666666666,
+   "pos_row": 26.406666666666666,
+   "L_b_mean": 28.023333333333333,
+   "zero_forward_rows": 97,
+   "violation_rows": 0,
+   "parse_fail": 0.0,
+   "names": 0.7333333333333333,
+   "in_language_rows": 293,
+   "noninf_p_holm": 1
+  },
+  "S2": {
+   "n": 300,
+   "diff_exact": 0.5266666666666666,
+   "ar_exact": 0.6733333333333333,
+   "ratio": 0.7821782178217821,
+   "bar": 0.9,
+   "pass_point": false,
+   "diff_exact_ci": [
+    0.47,
+    0.5833333333333334
+   ],
+   "ar_exact_ci": [
+    0.62,
+    0.7266666666666667
+   ],
+   "ratio_ci": [
+    0.7128205128205127,
+    0.8516746411483255
+   ],
+   "paired_diff": -0.14666666666666672,
+   "paired_diff_ci": [
+    -0.19999999999999996,
+    -0.09666666666666668
+   ],
+   "only_diffusion_right": 12,
+   "only_ar_right": 56,
+   "noninf_stat_mean": -0.07933333333333335,
+   "noninf_stat_ci": [
+    -0.129,
+    -0.03166666666666667
+   ],
+   "noninf_p_one_sided": 0.9997,
+   "mcnemar_p_one_sided_ar_better": 3.1047478687810937e-08,
+   "bootstrap": {
+    "B": 10000,
+    "seed": 0,
+    "method": "paired percentile, numpy default_rng"
+   },
+   "diff_file": "eval_r4_r4e_primary_fresh_S2.json",
+   "ar_file": "eval_r4e_car_fresh_copy_range_SNone.json",
+   "fwd_row": 1.2666666666666666,
+   "pos_row": 50.513333333333335,
+   "L_b_mean": 28.023333333333333,
+   "zero_forward_rows": 97,
+   "violation_rows": 0,
+   "parse_fail": 0.0,
+   "names": 0.7333333333333333,
+   "in_language_rows": 293,
+   "noninf_p_holm": 1
+  }
+ },
+ "verdict": {
+  "S1": "FAIL",
+  "S2": "FAIL"
+ },
+ "verdict_text": "primary FAILS at S=1 and at S=2"
+}

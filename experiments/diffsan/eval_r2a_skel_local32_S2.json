@@ -1,0 +1,595 @@
+{
+ "summary": {
+  "kind": "eval",
+  "tag": "r2a_skel_local32",
+  "mode": "diffusion",
+  "S": 2,
+  "L": 56,
+  "depth": 8,
+  "ckpt": "ckpt/diff8_zero_masked.pt",
+  "split": "gold",
+  "remask": null,
+  "wall_s": 52.27528429031372,
+  "forward_passes": 11,
+  "constrained": "skeleton",
+  "forwards_row_mean": 2.53125,
+  "device": "cpu",
+  "every": 6,
+  "limit": 32,
+  "engram_mode": "zero_masked",
+  "n": 32,
+  "exact": 0.0625,
+  "names": 0.1875,
+  "parse_fail": 0.0,
+  "by_category": {
+   "invalid": [
+    0.0,
+    2
+   ],
+   "irrelevant": [
+    0.0,
+    4
+   ],
+   "missing": [
+    0.0,
+    4
+   ],
+   "negation": [
+    0.0,
+    2
+   ],
+   "parallel": [
+    0.0,
+    2
+   ],
+   "positive": [
+    0.1111111111111111,
+    18
+   ]
+  },
+  "token_acc": {
+   "key": [
+    0.19607843137254902,
+    51
+   ],
+   "marker": [
+    0.3203125,
+    128
+   ],
+   "name": [
+    0.4523809523809524,
+    84
+   ],
+   "structure": [
+    0.6756756756756757,
+    148
+   ],
+   "value": [
+    0.11486486486486487,
+    148
+   ]
+  },
+  "slot_len": "plan",
+  "plan_rule": "local",
+  "ref_threshold": 0.5,
+  "defer_tail": true,
+  "commit_rule": "greedy",
+  "max_calls": 2,
+  "m_str": 16,
+  "m_num": 6,
+  "tokens_forwarded": 48812,
+  "plan_cache": true
+ },
+ "rows": [
+  {
+   "id": "env_suite_0078",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"resume\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "resume_media",
+     "arguments": {}
+    }
+   ],
+   "forwards": 2,
+   "plan_text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"f\"}}]</tool_call>",
+   "p_refusal": 0.0037424314857576577
+  },
+  {
+   "id": "env_suite_0072",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":15}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 15
+     }
+    }
+   ],
+   "forwards": 2,
+   "plan_text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":15}}]</tool_call>",
+   "p_refusal": 0.0035295374248297245
+  },
+  {
+   "id": "env_suite_0084",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"down\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "plan_text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"f\"}}]</tool_call>",
+   "p_refusal": 0.0057724837296546675
+  },
+  {
+   "id": "env_suite_0090",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":90}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "plan_text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":32}}]</tool_call>",
+   "p_refusal": 0.008199659924998593
+  },
+  {
+   "id": "env_suite_0066",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"Bl\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Blinding Lights by The Weeknd"
+     }
+    }
+   ],
+   "forwards": 2,
+   "plan_text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"abl\"}}]</tool_call>",
+   "p_refusal": 0.001340562157006449
+  },
+  {
+   "id": "env_suite_0048",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":7}}]</tool_call>",
+   "gold": [
+    {
+     "name": "get_appliance_status",
+     "arguments": {
+      "appliance": "dishwasher"
+     }
+    }
+   ],
+   "forwards": 2,
+   "plan_text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":32}}]</tool_call>",
+   "p_refusal": 0.008003648696681246
+  },
+  {
+   "id": "env_suite_0036",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":6}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "brew"
+     }
+    }
+   ],
+   "forwards": 2,
+   "plan_text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":32}}]</tool_call>",
+   "p_refusal": 0.00504122350262462
+  },
+  {
+   "id": "env_suite_0060",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":3}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "plan_text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":32}}]</tool_call>",
+   "p_refusal": 0.004120148104527118
+  },
+  {
+   "id": "env_suite_0042",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":20}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_dishwasher",
+     "arguments": {
+      "cycle": "quick"
+     }
+    }
+   ],
+   "forwards": 2,
+   "plan_text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":66}}]</tool_call>",
+   "p_refusal": 0.0031894791027890146
+  },
+  {
+   "id": "env_suite_0054",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":7}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "plan_text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":66}}]</tool_call>",
+   "p_refusal": 0.009724974192615312
+  },
+  {
+   "id": "env_suite_0180",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"walking\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "plan_text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}}]</tool_call>",
+   "p_refusal": 0.0036759774865087916
+  },
+  {
+   "id": "env_suite_0168",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "running"
+     }
+    }
+   ],
+   "forwards": 2,
+   "plan_text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}}]</tool_call>",
+   "p_refusal": 0.003723899611674625
+  },
+  {
+   "id": "env_suite_0174",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "end_workout",
+     "arguments": {}
+    }
+   ],
+   "forwards": 2,
+   "plan_text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}}]</tool_call>",
+   "p_refusal": 0.00623277183807085
+  },
+  {
+   "id": "env_suite_0186",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 2,
+   "plan_text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}}]</tool_call>",
+   "p_refusal": 0.012797080444304316
+  },
+  {
+   "id": "env_suite_0162",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Cactus Team",
+      "text": "the build is green"
+     }
+    }
+   ],
+   "forwards": 2,
+   "plan_text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}}]</tool_call>",
+   "p_refusal": 0.005110769021321032
+  },
+  {
+   "id": "env_suite_0000",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":50,\"category\":\"food\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Maya Chen"
+     }
+    }
+   ],
+   "forwards": 3,
+   "plan_text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":99,\"category\":\"food\"}}]</tool_call>",
+   "p_refusal": 0.010319734493733098
+  },
+  {
+   "id": "env_suite_0006",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":14,\"category\":\"food\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 142.75,
+      "category": "utilities"
+     }
+    }
+   ],
+   "forwards": 3,
+   "plan_text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":32,\"category\":\"transport\"}}]</tool_call>",
+   "p_refusal": 0.0020043113735443746
+  },
+  {
+   "id": "env_suite_0018",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":45,\"category\":\"food\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 3,
+   "plan_text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":45,\"category\":\"food\"}}]</tool_call>",
+   "p_refusal": 0.000811554679615791
+  },
+  {
+   "id": "env_suite_0024",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":20,\"category\":\"food\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 3,
+   "plan_text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":32,\"category\":\"food\"}}]</tool_call>",
+   "p_refusal": 0.004214580875203679
+  },
+  {
+   "id": "env_suite_0012",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":18,\"category\":\"food\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "rice cakes with peanut butter"
+     }
+    }
+   ],
+   "forwards": 3,
+   "plan_text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":32,\"category\":\"food\"}}]</tool_call>",
+   "p_refusal": 0.0021479716502352327
+  },
+  {
+   "id": "env_suite_0030",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"twur_____\"}},{\"name\":\"create_contact\",\"arguments\":{\"name\":\"ry zowel_ lunch lunch\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "turkey sandwich on rye",
+      "meal_type": "lunch"
+     }
+    },
+    {
+     "name": "log_water_intake",
+     "arguments": {
+      "amount_ml": 600
+     }
+    }
+   ],
+   "forwards": 3,
+   "plan_text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"lunchlunchlunchlunchlunchlunchlunchlunch\"}},{\"name\":\"create_contact\",\"arguments\":{\"name\":\"argumentsargumentsargumentsargumentsargumentsarguments\"}}]</tool_call>",
+   "p_refusal": 0.00019903485611968313
+  },
+  {
+   "id": "env_suite_0096",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"start\",\"date_time_human\":\"25\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "25 minutes"
+     }
+    }
+   ],
+   "forwards": 3,
+   "plan_text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"arguments\",\"date_time_human\":\"f\"}}]</tool_call>",
+   "p_refusal": 0.0023511241328953835
+  },
+  {
+   "id": "env_suite_0120",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"O\",\"date_time_human\":\"tomorrow\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 3,
+   "plan_text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"}}]\",\"date_time_human\":\"}}]\"}}]</tool_call>",
+   "p_refusal": 0.014517972772618635
+  },
+  {
+   "id": "env_suite_0114",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"take\",\"date_time_human\":\"today\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 3,
+   "plan_text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"}}]\",\"date_time_human\":\"f\"}}]</tool_call>",
+   "p_refusal": 0.008537794664891218
+  },
+  {
+   "id": "env_suite_0150",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"off\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 3,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"on\"}}]</tool_call>",
+   "p_refusal": 0.011521097990360166
+  },
+  {
+   "id": "env_suite_0108",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"des\",\"date_time_human\":\"today\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "descale the kettle"
+     }
+    }
+   ],
+   "forwards": 3,
+   "plan_text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"}}]\",\"date_time_human\":\"}}]\"}}]</tool_call>",
+   "p_refusal": 0.020750628625367733
+  },
+  {
+   "id": "env_suite_0144",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start",
+      "room": "bedroom"
+     }
+    }
+   ],
+   "forwards": 3,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\"}}]</tool_call>",
+   "p_refusal": 0.004686912944223347
+  },
+  {
+   "id": "env_suite_0102",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"take\",\"date_time_human\":\"8\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "take my vitamins",
+      "date_time_human": "8:15am"
+     }
+    }
+   ],
+   "forwards": 3,
+   "plan_text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"message\",\"date_time_human\":\"arguments\"}}]</tool_call>",
+   "p_refusal": 0.004601686465175086
+  },
+  {
+   "id": "env_suite_0132",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "on",
+      "color": "blue"
+     }
+    }
+   ],
+   "forwards": 3,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\"}}]</tool_call>",
+   "p_refusal": 0.010235973165787116
+  },
+  {
+   "id": "env_suite_0138",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "living_room",
+      "action": "on",
+      "speed": "high"
+     }
+    }
+   ],
+   "forwards": 3,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"dim\"}}]</tool_call>",
+   "p_refusal": 0.0038548392155972827
+  },
+  {
+   "id": "env_suite_0156",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"dim\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 3,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"dim\"}}]</tool_call>",
+   "p_refusal": 0.009618828245591099
+  },
+  {
+   "id": "env_suite_0126",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"Timer forminutestime\",\"date_time_human\":\"10\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "10 minutes"
+     }
+    },
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "hydrate",
+      "date_time_human": "5pm"
+     }
+    }
+   ],
+   "forwards": 3,
+   "plan_text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"argumentsargumentsargumentsarguments\",\"date_time_human\":\" '5\"}}]</tool_call>",
+   "p_refusal": 0.0006035804170820233
+  }
+ ]
+}

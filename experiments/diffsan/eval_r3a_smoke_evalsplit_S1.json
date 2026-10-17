@@ -1,0 +1,141 @@
+{
+ "summary": {
+  "kind": "eval",
+  "tag": "r3a_smoke_evalsplit",
+  "mode": "diffusion",
+  "S": 1,
+  "L": 56,
+  "depth": 8,
+  "ckpt": "ckpt/r2_diff8.pt",
+  "split": "heldout_clean",
+  "remask": null,
+  "wall_s": 5.719228982925415,
+  "forward_passes": 1,
+  "constrained": "grammar",
+  "forwards_row_mean": 1.0,
+  "device": "cpu",
+  "every": 1,
+  "limit": 4,
+  "engram_mode": "zero_masked",
+  "n": 4,
+  "exact": 0.75,
+  "names": 1.0,
+  "parse_fail": 0.0,
+  "by_category": {
+   "positive": [
+    0.75,
+    4
+   ]
+  },
+  "token_acc": {
+   "key": [
+    1.0,
+    8
+   ],
+   "marker": [
+    1.0,
+    16
+   ],
+   "name": [
+    1.0,
+    12
+   ],
+   "structure": [
+    1.0,
+    24
+   ],
+   "value": [
+    0.9629629629629629,
+    27
+   ]
+  },
+  "slot_len": "plan",
+  "plan_rule": "greedy",
+  "ref_threshold": 0.5,
+  "defer_tail": false,
+  "commit_rule": "greedy",
+  "max_calls": 2,
+  "m_str": 16,
+  "m_num": 6,
+  "tokens_forwarded": 2865,
+  "plan_cache": false
+ },
+ "rows": [
+  {
+   "id": "heldout_clean_0001",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"on\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "kitchen",
+      "action": "on"
+     }
+    }
+   ],
+   "forwards": 1,
+   "plan_text": null,
+   "p_refusal": null
+  },
+  {
+   "id": "heldout_clean_0002",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"off\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "off"
+     }
+    }
+   ],
+   "forwards": 1,
+   "plan_text": null,
+   "p_refusal": null
+  },
+  {
+   "id": "heldout_clean_0000",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"on\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "study",
+      "action": "on"
+     }
+    }
+   ],
+   "forwards": 1,
+   "plan_text": null,
+   "p_refusal": null
+  },
+  {
+   "id": "heldout_clean_0003",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "living_room",
+      "action": "off"
+     }
+    }
+   ],
+   "forwards": 1,
+   "plan_text": null,
+   "p_refusal": null
+  }
+ ]
+}

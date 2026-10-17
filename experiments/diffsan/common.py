@@ -64,7 +64,9 @@ def _rows(path):
 
 
 def build_examples(split, tok=None):
-    """split: 'train' (synth env minus gold-query overlap) | 'gold' (gold_env_suite) | 'gold_droidcall'."""
+    """split: 'train' (synth env minus gold-query overlap) | 'gold' (gold_env_suite) | 'gold_droidcall'
+    | 'heldout_clean' (round 3 clean held-out env set) | 'heldout_fresh' (round 4 fresh held-out set #2)
+    | 'heldout_fresh2' (round 5 fresh held-out set #3)."""
     cache = os.path.join(CACHE, f"{split}.pt")
     if os.path.exists(cache):
         return torch.load(cache)
@@ -81,6 +83,25 @@ def build_examples(split, tok=None):
     elif split == "gold_droidcall":
         rows = _rows(os.path.join(DATA, "gold_droidcall.jsonl"))
         key = "gold_calls"
+    elif split == "heldout_clean":
+        # round 3 task A: hand-written held-out env set (heldout_clean_src.py -> build_heldout_clean.py),
+        # same row format / gold semantics as gold_env_suite, disjoint from train (r3a_overlap.py)
+        rows = _rows(os.path.join(DATA, "heldout_clean.jsonl"))
+        key = "gold_calls"
+    elif split == "heldout_fresh":
+        # round 4 task C: fresh hand-written held-out set #2 (heldout_fresh_src.py -> build_heldout_fresh.py),
+        # same row format / gold semantics as heldout_clean, disjoint from train AND heldout_clean
+        # (r3a_overlap.py / r4c_overlap.py); rows also carry `value_not_in_query` (gold value not a query
+        # span), copied into the example dict.  Reserved for the round-4 pre-registered primary.
+        rows = _rows(os.path.join(DATA, "heldout_fresh.jsonl"))
+        key = "gold_calls"
+    elif split == "heldout_fresh2":
+        # round 5 task C: fresh hand-written held-out set #3 (heldout_fresh2_src.py -> build_heldout_fresh2.py),
+        # same row format / gold semantics / value_not_in_query fields as heldout_fresh, disjoint from train,
+        # teacher_synth_env, gold_env_suite, heldout_clean and heldout_fresh (r3a_overlap.py / r4c_overlap.py,
+        # r5c_overlap.sh).  Reserved for the round-5 pre-registered primary.
+        rows = _rows(os.path.join(DATA, "heldout_fresh2.jsonl"))
+        key = "gold_calls"
     else:
         raise ValueError(split)
     out = []
@@ -89,7 +110,9 @@ def build_examples(split, tok=None):
         target = D.render_target(r[key])
         out.append({"id": r["id"], "meta": r.get("meta", {}), "calls": r[key], "tools": r["tools"],
                     "prompt_ids": tok.encode(prompt), "target_ids": tok.encode(target),
-                    "target": target})
+                    "target": target, **({"value_not_in_query": r["value_not_in_query"],
+                                          "value_not_in_query_detail": r["value_not_in_query_detail"]}
+                                         if "value_not_in_query" in r else {})})
     torch.save(out, cache)
     return out
 

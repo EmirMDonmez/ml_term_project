@@ -1,0 +1,648 @@
+{
+ "summary": {
+  "kind": "r5_dev",
+  "tag": "smoke20",
+  "config": "S1",
+  "dec": {
+   "S": 1,
+   "open": "none",
+   "open_start": "commit",
+   "open_prev": "mask",
+   "rerank": 1,
+   "rr_sig": "struct",
+   "rr_lam": 1.0
+  },
+  "ckpt": "ckpt/r3_diff8_s12000.pt",
+  "split": "heldout_fresh",
+  "len_mode": "head",
+  "len_q": 0.9,
+  "num_mode": "range",
+  "n": 20,
+  "exact": 0.3,
+  "names": 0.9,
+  "parse_fail": 0.0,
+  "by_category": {
+   "positive": [
+    0.3,
+    20
+   ]
+  },
+  "forwards_row": 0.95,
+  "batch_rows_row": 0.95,
+  "positions_row": 33.25,
+  "L_b_mean": 33.5,
+  "zero_forward_rows": 1,
+  "rr_changed_rows": 0,
+  "open_rounds_row": 0.0,
+  "plan_decisions": {
+   "refusal": 0.95,
+   "names": 0.9,
+   "ncalls": 0.9,
+   "struct": 0.55
+  },
+  "struct_decisions": {
+   "refusal": 0.95,
+   "names": 0.9,
+   "ncalls": 0.9,
+   "struct": 0.55
+  },
+  "stages": {
+   "structure right, a value wrong": 5,
+   "#calls / key set wrong": 7,
+   "refusal-vs-call wrong": 1,
+   "exact": 6,
+   "tool names wrong": 1
+  },
+  "refusal_decision": [
+   19,
+   1,
+   0
+  ],
+  "str_anatomy": {
+   "num_or_other": 4,
+   "str_other": 1
+  },
+  "grammar_ms_row": 7.993099999999219,
+  "build_ms_row": 8.460700000000143,
+  "violation_rows": 0,
+  "vs_ar_copy_range": {
+   "ratio": 0.37499999999999994,
+   "ratio_ci": [
+    0.13333333333333333,
+    0.6666666666666666
+   ],
+   "diff": -0.5,
+   "only_diff": 1,
+   "only_ar": 11,
+   "noninf_p": 0.9987
+  },
+  "ar_exact": 0.6733333333333333
+ },
+ "rows": [
+  {
+   "id": "heldout_fresh_0000",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"dim\",\"brightness_percent\":5}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "study",
+      "action": "dim",
+      "brightness_percent": 35
+     }
+    }
+   ],
+   "forwards": 1,
+   "batch_rows": 1,
+   "positions": 29,
+   "L_b": 29,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"dim\",\"brightness_percent\":5}}]</tool_call>",
+   "struct_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"dim\",\"brightness_percent\":5}}]</tool_call>",
+   "n_cands": 1,
+   "rr_changed": false,
+   "open_rounds": 0,
+   "gram_ms": 14.41600000000065,
+   "build_ms": 12.751999999999875,
+   "violations": []
+  },
+  {
+   "id": "heldout_fresh_0001",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"on\",\"brightness_percent\":66}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "kitchen",
+      "action": "on"
+     }
+    }
+   ],
+   "forwards": 1,
+   "batch_rows": 1,
+   "positions": 43,
+   "L_b": 43,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"on\",\"brightness_percent\":66}}]</tool_call>",
+   "struct_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"on\",\"brightness_percent\":66}}]</tool_call>",
+   "n_cands": 1,
+   "rr_changed": false,
+   "open_rounds": 0,
+   "gram_ms": 8.751000000000175,
+   "build_ms": 8.224000000000231,
+   "violations": []
+  },
+  {
+   "id": "heldout_fresh_0002",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "kitchen",
+      "action": "off"
+     }
+    }
+   ],
+   "forwards": 0,
+   "batch_rows": 0,
+   "positions": 0,
+   "L_b": 5,
+   "plan_text": "<tool_call>[]</tool_call>",
+   "struct_text": "<tool_call>[]</tool_call>",
+   "n_cands": 1,
+   "rr_changed": false,
+   "open_rounds": 0,
+   "gram_ms": 1.6449999999998965,
+   "build_ms": 6.927000000001016,
+   "violations": []
+  },
+  {
+   "id": "heldout_fresh_0003",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "on"
+     }
+    }
+   ],
+   "forwards": 1,
+   "batch_rows": 1,
+   "positions": 21,
+   "L_b": 21,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\"}}]</tool_call>",
+   "struct_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\"}}]</tool_call>",
+   "n_cands": 1,
+   "rr_changed": false,
+   "open_rounds": 0,
+   "gram_ms": 7.471999999999923,
+   "build_ms": 6.747999999999976,
+   "violations": []
+  },
+  {
+   "id": "heldout_fresh_0004",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"dim\",\"brightness_percent\":0,\"color\":\"warm white\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "dim",
+      "brightness_percent": 5
+     }
+    }
+   ],
+   "forwards": 1,
+   "batch_rows": 1,
+   "positions": 34,
+   "L_b": 34,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"dim\",\"brightness_percent\":0,\"color\":\"warm white\"}}]</tool_call>",
+   "struct_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"dim\",\"brightness_percent\":0,\"color\":\"warm white\"}}]</tool_call>",
+   "n_cands": 1,
+   "rr_changed": false,
+   "open_rounds": 0,
+   "gram_ms": 10.569000000000273,
+   "build_ms": 10.780000000000456,
+   "violations": []
+  },
+  {
+   "id": "heldout_fresh_0005",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\",\"brightness_percent\":6,\"color\":\"blue\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "living_room",
+      "action": "on",
+      "color": "warm white"
+     }
+    }
+   ],
+   "forwards": 1,
+   "batch_rows": 1,
+   "positions": 41,
+   "L_b": 41,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\",\"brightness_percent\":6,\"color\":\"blue\"}}]</tool_call>",
+   "struct_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\",\"brightness_percent\":6,\"color\":\"blue\"}}]</tool_call>",
+   "n_cands": 1,
+   "rr_changed": false,
+   "open_rounds": 0,
+   "gram_ms": 10.621000000000436,
+   "build_ms": 9.28299999999993,
+   "violations": []
+  },
+  {
+   "id": "heldout_fresh_0006",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"dim\",\"brightness_percent\":62}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "on",
+      "color": "blue"
+     }
+    }
+   ],
+   "forwards": 1,
+   "batch_rows": 1,
+   "positions": 28,
+   "L_b": 28,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"dim\",\"brightness_percent\":62}}]</tool_call>",
+   "struct_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"dim\",\"brightness_percent\":62}}]</tool_call>",
+   "n_cands": 1,
+   "rr_changed": false,
+   "open_rounds": 0,
+   "gram_ms": 9.24899999999873,
+   "build_ms": 9.14000000000037,
+   "violations": []
+  },
+  {
+   "id": "heldout_fresh_0007",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"dim\",\"brightness_percent\":100}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "study",
+      "action": "dim",
+      "brightness_percent": 90
+     }
+    }
+   ],
+   "forwards": 1,
+   "batch_rows": 1,
+   "positions": 35,
+   "L_b": 35,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"dim\",\"brightness_percent\":100}}]</tool_call>",
+   "struct_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"dim\",\"brightness_percent\":100}}]</tool_call>",
+   "n_cands": 1,
+   "rr_changed": false,
+   "open_rounds": 0,
+   "gram_ms": 6.934000000001106,
+   "build_ms": 7.953000000000543,
+   "violations": []
+  },
+  {
+   "id": "heldout_fresh_0008",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"off\",\"color\":\"red\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "living_room",
+      "action": "off"
+     }
+    }
+   ],
+   "forwards": 1,
+   "batch_rows": 1,
+   "positions": 29,
+   "L_b": 29,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"off\",\"color\":\"red\"}}]</tool_call>",
+   "struct_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"off\",\"color\":\"red\"}}]</tool_call>",
+   "n_cands": 1,
+   "rr_changed": false,
+   "open_rounds": 0,
+   "gram_ms": 6.67100000000076,
+   "build_ms": 7.41999999999976,
+   "violations": []
+  },
+  {
+   "id": "heldout_fresh_0009",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"dim\",\"brightness_percent\":0}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "kitchen",
+      "action": "dim",
+      "brightness_percent": 40
+     }
+    }
+   ],
+   "forwards": 1,
+   "batch_rows": 1,
+   "positions": 60,
+   "L_b": 60,
+   "plan_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"dim\",\"brightness_percent\":0}}]</tool_call>",
+   "struct_text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"dim\",\"brightness_percent\":0}}]</tool_call>",
+   "n_cands": 1,
+   "rr_changed": false,
+   "open_rounds": 0,
+   "gram_ms": 11.053000000000424,
+   "build_ms": 10.177000000002323,
+   "violations": []
+  },
+  {
+   "id": "heldout_fresh_0010",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":22}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 26
+     }
+    }
+   ],
+   "forwards": 1,
+   "batch_rows": 1,
+   "positions": 32,
+   "L_b": 32,
+   "plan_text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":22}}]</tool_call>",
+   "struct_text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":22}}]</tool_call>",
+   "n_cands": 1,
+   "rr_changed": false,
+   "open_rounds": 0,
+   "gram_ms": 6.821999999999662,
+   "build_ms": 7.1979999999989275,
+   "violations": []
+  },
+  {
+   "id": "heldout_fresh_0011",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":18}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 18
+     }
+    }
+   ],
+   "forwards": 1,
+   "batch_rows": 1,
+   "positions": 18,
+   "L_b": 18,
+   "plan_text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":18}}]</tool_call>",
+   "struct_text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":18}}]</tool_call>",
+   "n_cands": 1,
+   "rr_changed": false,
+   "open_rounds": 0,
+   "gram_ms": 5.165999999995563,
+   "build_ms": 6.573999999996971,
+   "violations": []
+  },
+  {
+   "id": "heldout_fresh_0012",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":22}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 22
+     }
+    }
+   ],
+   "forwards": 1,
+   "batch_rows": 1,
+   "positions": 31,
+   "L_b": 31,
+   "plan_text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":22}}]</tool_call>",
+   "struct_text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":22}}]</tool_call>",
+   "n_cands": 1,
+   "rr_changed": false,
+   "open_rounds": 0,
+   "gram_ms": 7.080999999999449,
+   "build_ms": 8.075999999999084,
+   "violations": []
+  },
+  {
+   "id": "heldout_fresh_0013",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":24}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 24
+     }
+    }
+   ],
+   "forwards": 1,
+   "batch_rows": 1,
+   "positions": 18,
+   "L_b": 18,
+   "plan_text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":24}}]</tool_call>",
+   "struct_text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":24}}]</tool_call>",
+   "n_cands": 1,
+   "rr_changed": false,
+   "open_rounds": 0,
+   "gram_ms": 5.176999999996212,
+   "build_ms": 6.63499999999928,
+   "violations": []
+  },
+  {
+   "id": "heldout_fresh_0014",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"study\",\"action\":\"off\"}},{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "bedroom",
+      "action": "on",
+      "speed": "high"
+     }
+    }
+   ],
+   "forwards": 1,
+   "batch_rows": 1,
+   "positions": 42,
+   "L_b": 42,
+   "plan_text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"study\",\"action\":\"off\"}},{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\"}}]</tool_call>",
+   "struct_text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"study\",\"action\":\"off\"}},{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\"}}]</tool_call>",
+   "n_cands": 1,
+   "rr_changed": false,
+   "open_rounds": 0,
+   "gram_ms": 8.00699999999921,
+   "build_ms": 9.304000000000201,
+   "violations": []
+  },
+  {
+   "id": "heldout_fresh_0015",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"study\",\"action\":\"on\",\"speed\":\"medium\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "study",
+      "action": "off"
+     }
+    }
+   ],
+   "forwards": 1,
+   "batch_rows": 1,
+   "positions": 35,
+   "L_b": 35,
+   "plan_text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"study\",\"action\":\"on\",\"speed\":\"medium\"}}]</tool_call>",
+   "struct_text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"study\",\"action\":\"on\",\"speed\":\"medium\"}}]</tool_call>",
+   "n_cands": 1,
+   "rr_changed": false,
+   "open_rounds": 0,
+   "gram_ms": 7.396999999997433,
+   "build_ms": 7.533000000002232,
+   "violations": []
+  },
+  {
+   "id": "heldout_fresh_0016",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\",\"speed\":\"low\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "living_room",
+      "action": "on",
+      "speed": "low"
+     }
+    }
+   ],
+   "forwards": 1,
+   "batch_rows": 1,
+   "positions": 28,
+   "L_b": 28,
+   "plan_text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\",\"speed\":\"low\"}}]</tool_call>",
+   "struct_text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\",\"speed\":\"low\"}}]</tool_call>",
+   "n_cands": 1,
+   "rr_changed": false,
+   "open_rounds": 0,
+   "gram_ms": 7.671000000001982,
+   "build_ms": 8.652999999998912,
+   "violations": []
+  },
+  {
+   "id": "heldout_fresh_0017",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\",\"speed\":\"medium\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "living_room",
+      "action": "on"
+     }
+    }
+   ],
+   "forwards": 1,
+   "batch_rows": 1,
+   "positions": 46,
+   "L_b": 46,
+   "plan_text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\",\"speed\":\"medium\"}}]</tool_call>",
+   "struct_text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\",\"speed\":\"medium\"}}]</tool_call>",
+   "n_cands": 1,
+   "rr_changed": false,
+   "open_rounds": 0,
+   "gram_ms": 9.534999999996074,
+   "build_ms": 8.41000000000136,
+   "violations": []
+  },
+  {
+   "id": "heldout_fresh_0018",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"study\",\"action\":\"on\",\"speed\":\"medium\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "study",
+      "action": "on",
+      "speed": "medium"
+     }
+    }
+   ],
+   "forwards": 1,
+   "batch_rows": 1,
+   "positions": 35,
+   "L_b": 35,
+   "plan_text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"study\",\"action\":\"on\",\"speed\":\"medium\"}}]</tool_call>",
+   "struct_text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"study\",\"action\":\"on\",\"speed\":\"medium\"}}]</tool_call>",
+   "n_cands": 1,
+   "rr_changed": false,
+   "open_rounds": 0,
+   "gram_ms": 6.548999999999694,
+   "build_ms": 8.37800000000044,
+   "violations": []
+  },
+  {
+   "id": "heldout_fresh_0019",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"living_room\",\"action\":\"close\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "living_room",
+      "action": "close"
+     }
+    }
+   ],
+   "forwards": 1,
+   "batch_rows": 1,
+   "positions": 60,
+   "L_b": 60,
+   "plan_text": "<tool_call>[{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"living_room\",\"action\":\"close\"}}]</tool_call>",
+   "struct_text": "<tool_call>[{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"living_room\",\"action\":\"close\"}}]</tool_call>",
+   "n_cands": 1,
+   "rr_changed": false,
+   "open_rounds": 0,
+   "gram_ms": 9.075999999996753,
+   "build_ms": 9.049000000000973,
+   "violations": []
+  }
+ ]
+}

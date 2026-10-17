@@ -1,0 +1,673 @@
+{
+ "system_text": "date: 2026-10-16 Fri 14:49; Copy names, merchants, and descriptions verbatim from the user. Record only values the user stated; never estimate. Map each explicit supported record to exactly one declared call. Unsupported, incomplete, ambiguous, and negated requests return no call.",
+ "tools": [
+  {
+   "name": "create_contact",
+   "description": "Save a new contact. Copy the name word for word and the number digit for digit; never invent or complete them.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Full name of the contact, copied word for word.",
+      "minLength": 1,
+      "maxLength": 60
+     },
+     "phone": {
+      "type": "string",
+      "description": "The phone number exactly as given; include only when stated.",
+      "pattern": "^\\+?[0-9][0-9 -]{5,17}$"
+     },
+     "email": {
+      "type": "string",
+      "description": "The email address; include only when stated.",
+      "format": "email"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  {
+   "name": "log_expense",
+   "description": "Record money spent. Log only amounts the user stated; never estimate.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "amount": {
+      "type": "number",
+      "description": "The amount as stated, digits only.",
+      "minimum": 0,
+      "maximum": 100000
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "food",
+       "groceries",
+       "transport",
+       "entertainment",
+       "utilities",
+       "shopping"
+      ],
+      "description": "The spending category the user named."
+     },
+     "merchant": {
+      "type": "string",
+      "description": "The store or vendor copied word for word; include only when named.",
+      "minLength": 1,
+      "maxLength": 60
+     }
+    },
+    "required": [
+     "amount",
+     "category"
+    ]
+   }
+  },
+  {
+   "name": "log_meal",
+   "description": "Log a meal or food item. Use log_expense for money spent on food.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "description": {
+      "type": "string",
+      "description": "What was eaten, copied word for word.",
+      "minLength": 1,
+      "maxLength": 120
+     },
+     "meal_type": {
+      "type": "string",
+      "enum": [
+       "breakfast",
+       "lunch",
+       "dinner",
+       "snack"
+      ],
+      "description": "Which meal; include only when stated."
+     }
+    },
+    "required": [
+     "description"
+    ]
+   }
+  },
+  {
+   "name": "log_water_intake",
+   "description": "Log water consumption in your water log.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "amount_ml": {
+      "type": "integer",
+      "description": "Amount of water in milliliters.",
+      "minimum": 1,
+      "maximum": 5000
+     }
+    },
+    "required": [
+     "amount_ml"
+    ]
+   }
+  },
+  {
+   "name": "log_weight",
+   "description": "Record a body-weight measurement in kilograms.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "weight_kg": {
+      "type": "number",
+      "description": "The weight in kilograms as stated.",
+      "minimum": 20,
+      "maximum": 300
+     }
+    },
+    "required": [
+     "weight_kg"
+    ]
+   }
+  }
+ ],
+ "env": "data_capture",
+ "n_static_prefix_tokens_incl_bos": 583,
+ "template_tail_tokens": 5,
+ "k_suffix_min": 6,
+ "targets": [
+  6,
+  7,
+  8,
+  9,
+  12,
+  13,
+  15,
+  16,
+  18,
+  21,
+  23,
+  24,
+  27,
+  29,
+  30,
+  32,
+  33,
+  36,
+  37,
+  39,
+  42,
+  45,
+  53,
+  56,
+  61,
+  69,
+  77
+ ],
+ "queries": [
+  {
+   "para": 0,
+   "k_suffix": 6,
+   "n_query_tokens": 1,
+   "query": "add"
+  },
+  {
+   "para": 0,
+   "k_suffix": 7,
+   "n_query_tokens": 2,
+   "query": "add a"
+  },
+  {
+   "para": 0,
+   "k_suffix": 8,
+   "n_query_tokens": 3,
+   "query": "add a contact"
+  },
+  {
+   "para": 0,
+   "k_suffix": 9,
+   "n_query_tokens": 4,
+   "query": "add a contact named"
+  },
+  {
+   "para": 0,
+   "k_suffix": 12,
+   "n_query_tokens": 7,
+   "query": "add a contact named Maya Ch"
+  },
+  {
+   "para": 0,
+   "k_suffix": 13,
+   "n_query_tokens": 8,
+   "query": "add a contact named Maya Chen"
+  },
+  {
+   "para": 0,
+   "k_suffix": 15,
+   "n_query_tokens": 10,
+   "query": "add a contact named Maya Chen with phone"
+  },
+  {
+   "para": 0,
+   "k_suffix": 16,
+   "n_query_tokens": 11,
+   "query": "add a contact named Maya Chen with phone 5"
+  },
+  {
+   "para": 0,
+   "k_suffix": 18,
+   "n_query_tokens": 13,
+   "query": "add a contact named Maya Chen with phone 555-0"
+  },
+  {
+   "para": 0,
+   "k_suffix": 21,
+   "n_query_tokens": 16,
+   "query": "add a contact named Maya Chen with phone 555-0134 and"
+  },
+  {
+   "para": 0,
+   "k_suffix": 23,
+   "n_query_tokens": 18,
+   "query": "add a contact named Maya Chen with phone 555-0134 and email may"
+  },
+  {
+   "para": 0,
+   "k_suffix": 24,
+   "n_query_tokens": 19,
+   "query": "add a contact named Maya Chen with phone 555-0134 and email maya"
+  },
+  {
+   "para": 0,
+   "k_suffix": 27,
+   "n_query_tokens": 22,
+   "query": "add a contact named Maya Chen with phone 555-0134 and email maya@chen"
+  },
+  {
+   "para": 0,
+   "k_suffix": 29,
+   "n_query_tokens": 24,
+   "query": "add a contact named Maya Chen with phone 555-0134 and email maya@chen.de"
+  },
+  {
+   "para": 0,
+   "k_suffix": 30,
+   "n_query_tokens": 25,
+   "query": "add a contact named Maya Chen with phone 555-0134 and email maya@chen.dev"
+  },
+  {
+   "para": 0,
+   "k_suffix": 32,
+   "n_query_tokens": 27,
+   "query": "add a contact named Maya Chen with phone 555-0134 and email maya@chen.dev, she"
+  },
+  {
+   "para": 0,
+   "k_suffix": 33,
+   "n_query_tokens": 28,
+   "query": "add a contact named Maya Chen with phone 555-0134 and email maya@chen.dev, she is"
+  },
+  {
+   "para": 0,
+   "k_suffix": 36,
+   "n_query_tokens": 31,
+   "query": "add a contact named Maya Chen with phone 555-0134 and email maya@chen.dev, she is my new colle"
+  },
+  {
+   "para": 0,
+   "k_suffix": 37,
+   "n_query_tokens": 32,
+   "query": "add a contact named Maya Chen with phone 555-0134 and email maya@chen.dev, she is my new colleague"
+  },
+  {
+   "para": 0,
+   "k_suffix": 39,
+   "n_query_tokens": 34,
+   "query": "add a contact named Maya Chen with phone 555-0134 and email maya@chen.dev, she is my new colleague from the"
+  },
+  {
+   "para": 0,
+   "k_suffix": 42,
+   "n_query_tokens": 37,
+   "query": "add a contact named Maya Chen with phone 555-0134 and email maya@chen.dev, she is my new colleague from the design team and"
+  },
+  {
+   "para": 0,
+   "k_suffix": 45,
+   "n_query_tokens": 40,
+   "query": "add a contact named Maya Chen with phone 555-0134 and email maya@chen.dev, she is my new colleague from the design team and we met at"
+  },
+  {
+   "para": 0,
+   "k_suffix": 53,
+   "n_query_tokens": 48,
+   "query": "add a contact named Maya Chen with phone 555-0134 and email maya@chen.dev, she is my new colleague from the design team and we met at the conference last week in Ber"
+  },
+  {
+   "para": 0,
+   "k_suffix": 56,
+   "n_query_tokens": 51,
+   "query": "add a contact named Maya Chen with phone 555-0134 and email maya@chen.dev, she is my new colleague from the design team and we met at the conference last week in Berlin where she"
+  },
+  {
+   "para": 0,
+   "k_suffix": 61,
+   "n_query_tokens": 56,
+   "query": "add a contact named Maya Chen with phone 555-0134 and email maya@chen.dev, she is my new colleague from the design team and we met at the conference last week in Berlin where she gave a long talk about"
+  },
+  {
+   "para": 0,
+   "k_suffix": 69,
+   "n_query_tokens": 64,
+   "query": "add a contact named Maya Chen with phone 555-0134 and email maya@chen.dev, she is my new colleague from the design team and we met at the conference last week in Berlin where she gave a long talk about typography, color, and accessible"
+  },
+  {
+   "para": 0,
+   "k_suffix": 77,
+   "n_query_tokens": 72,
+   "query": "add a contact named Maya Chen with phone 555-0134 and email maya@chen.dev, she is my new colleague from the design team and we met at the conference last week in Berlin where she gave a long talk about typography, color, and accessible interfaces for small screens,"
+  },
+  {
+   "para": 1,
+   "k_suffix": 6,
+   "n_query_tokens": 1,
+   "query": "log"
+  },
+  {
+   "para": 1,
+   "k_suffix": 7,
+   "n_query_tokens": 2,
+   "query": "log an"
+  },
+  {
+   "para": 1,
+   "k_suffix": 8,
+   "n_query_tokens": 3,
+   "query": "log an expense"
+  },
+  {
+   "para": 1,
+   "k_suffix": 9,
+   "n_query_tokens": 4,
+   "query": "log an expense of"
+  },
+  {
+   "para": 1,
+   "k_suffix": 12,
+   "n_query_tokens": 7,
+   "query": "log an expense of 42 dollars"
+  },
+  {
+   "para": 1,
+   "k_suffix": 13,
+   "n_query_tokens": 8,
+   "query": "log an expense of 42 dollars at"
+  },
+  {
+   "para": 1,
+   "k_suffix": 15,
+   "n_query_tokens": 10,
+   "query": "log an expense of 42 dollars at Blue"
+  },
+  {
+   "para": 1,
+   "k_suffix": 16,
+   "n_query_tokens": 11,
+   "query": "log an expense of 42 dollars at Blue B"
+  },
+  {
+   "para": 1,
+   "k_suffix": 18,
+   "n_query_tokens": 13,
+   "query": "log an expense of 42 dollars at Blue Bottle"
+  },
+  {
+   "para": 1,
+   "k_suffix": 21,
+   "n_query_tokens": 16,
+   "query": "log an expense of 42 dollars at Blue Bottle Coffee for"
+  },
+  {
+   "para": 1,
+   "k_suffix": 23,
+   "n_query_tokens": 18,
+   "query": "log an expense of 42 dollars at Blue Bottle Coffee for the team"
+  },
+  {
+   "para": 1,
+   "k_suffix": 24,
+   "n_query_tokens": 19,
+   "query": "log an expense of 42 dollars at Blue Bottle Coffee for the team break"
+  },
+  {
+   "para": 1,
+   "k_suffix": 27,
+   "n_query_tokens": 22,
+   "query": "log an expense of 42 dollars at Blue Bottle Coffee for the team breakfast this morning"
+  },
+  {
+   "para": 1,
+   "k_suffix": 29,
+   "n_query_tokens": 24,
+   "query": "log an expense of 42 dollars at Blue Bottle Coffee for the team breakfast this morning, which"
+  },
+  {
+   "para": 1,
+   "k_suffix": 30,
+   "n_query_tokens": 25,
+   "query": "log an expense of 42 dollars at Blue Bottle Coffee for the team breakfast this morning, which included"
+  },
+  {
+   "para": 1,
+   "k_suffix": 32,
+   "n_query_tokens": 27,
+   "query": "log an expense of 42 dollars at Blue Bottle Coffee for the team breakfast this morning, which included pastries"
+  },
+  {
+   "para": 1,
+   "k_suffix": 33,
+   "n_query_tokens": 28,
+   "query": "log an expense of 42 dollars at Blue Bottle Coffee for the team breakfast this morning, which included pastries,"
+  },
+  {
+   "para": 1,
+   "k_suffix": 36,
+   "n_query_tokens": 31,
+   "query": "log an expense of 42 dollars at Blue Bottle Coffee for the team breakfast this morning, which included pastries, two large l"
+  },
+  {
+   "para": 1,
+   "k_suffix": 37,
+   "n_query_tokens": 32,
+   "query": "log an expense of 42 dollars at Blue Bottle Coffee for the team breakfast this morning, which included pastries, two large latt"
+  },
+  {
+   "para": 1,
+   "k_suffix": 39,
+   "n_query_tokens": 34,
+   "query": "log an expense of 42 dollars at Blue Bottle Coffee for the team breakfast this morning, which included pastries, two large lattes,"
+  },
+  {
+   "para": 1,
+   "k_suffix": 42,
+   "n_query_tokens": 37,
+   "query": "log an expense of 42 dollars at Blue Bottle Coffee for the team breakfast this morning, which included pastries, two large lattes, an oat"
+  },
+  {
+   "para": 1,
+   "k_suffix": 45,
+   "n_query_tokens": 40,
+   "query": "log an expense of 42 dollars at Blue Bottle Coffee for the team breakfast this morning, which included pastries, two large lattes, an oat milk capp"
+  },
+  {
+   "para": 1,
+   "k_suffix": 53,
+   "n_query_tokens": 48,
+   "query": "log an expense of 42 dollars at Blue Bottle Coffee for the team breakfast this morning, which included pastries, two large lattes, an oat milk cappuccino, and a fruit b"
+  },
+  {
+   "para": 1,
+   "k_suffix": 56,
+   "n_query_tokens": 51,
+   "query": "log an expense of 42 dollars at Blue Bottle Coffee for the team breakfast this morning, which included pastries, two large lattes, an oat milk cappuccino, and a fruit bowl that"
+  },
+  {
+   "para": 1,
+   "k_suffix": 61,
+   "n_query_tokens": 56,
+   "query": "log an expense of 42 dollars at Blue Bottle Coffee for the team breakfast this morning, which included pastries, two large lattes, an oat milk cappuccino, and a fruit bowl that we all shared before the"
+  },
+  {
+   "para": 1,
+   "k_suffix": 69,
+   "n_query_tokens": 64,
+   "query": "log an expense of 42 dollars at Blue Bottle Coffee for the team breakfast this morning, which included pastries, two large lattes, an oat milk cappuccino, and a fruit bowl that we all shared before the quarterly planning meeting started in the"
+  },
+  {
+   "para": 1,
+   "k_suffix": 77,
+   "n_query_tokens": 72,
+   "query": "log an expense of 42 dollars at Blue Bottle Coffee for the team breakfast this morning, which included pastries, two large lattes, an oat milk cappuccino, and a fruit bowl that we all shared before the quarterly planning meeting started in the big conference room on the third floor"
+  },
+  {
+   "para": 2,
+   "k_suffix": 6,
+   "n_query_tokens": 1,
+   "query": "record"
+  },
+  {
+   "para": 2,
+   "k_suffix": 7,
+   "n_query_tokens": 2,
+   "query": "record my"
+  },
+  {
+   "para": 2,
+   "k_suffix": 8,
+   "n_query_tokens": 3,
+   "query": "record my weight"
+  },
+  {
+   "para": 2,
+   "k_suffix": 9,
+   "n_query_tokens": 4,
+   "query": "record my weight as"
+  },
+  {
+   "para": 2,
+   "k_suffix": 12,
+   "n_query_tokens": 7,
+   "query": "record my weight as 72.5"
+  },
+  {
+   "para": 2,
+   "k_suffix": 13,
+   "n_query_tokens": 8,
+   "query": "record my weight as 72.5 kil"
+  },
+  {
+   "para": 2,
+   "k_suffix": 15,
+   "n_query_tokens": 10,
+   "query": "record my weight as 72.5 kilograms"
+  },
+  {
+   "para": 2,
+   "k_suffix": 16,
+   "n_query_tokens": 11,
+   "query": "record my weight as 72.5 kilograms from"
+  },
+  {
+   "para": 2,
+   "k_suffix": 18,
+   "n_query_tokens": 13,
+   "query": "record my weight as 72.5 kilograms from this morning"
+  },
+  {
+   "para": 2,
+   "k_suffix": 21,
+   "n_query_tokens": 16,
+   "query": "record my weight as 72.5 kilograms from this morning after my run"
+  },
+  {
+   "para": 2,
+   "k_suffix": 23,
+   "n_query_tokens": 18,
+   "query": "record my weight as 72.5 kilograms from this morning after my run, I"
+  },
+  {
+   "para": 2,
+   "k_suffix": 24,
+   "n_query_tokens": 19,
+   "query": "record my weight as 72.5 kilograms from this morning after my run, I we"
+  },
+  {
+   "para": 2,
+   "k_suffix": 27,
+   "n_query_tokens": 22,
+   "query": "record my weight as 72.5 kilograms from this morning after my run, I weighed my"
+  },
+  {
+   "para": 2,
+   "k_suffix": 29,
+   "n_query_tokens": 24,
+   "query": "record my weight as 72.5 kilograms from this morning after my run, I weighed myself right"
+  },
+  {
+   "para": 2,
+   "k_suffix": 30,
+   "n_query_tokens": 25,
+   "query": "record my weight as 72.5 kilograms from this morning after my run, I weighed myself right after"
+  },
+  {
+   "para": 2,
+   "k_suffix": 32,
+   "n_query_tokens": 27,
+   "query": "record my weight as 72.5 kilograms from this morning after my run, I weighed myself right after I got"
+  },
+  {
+   "para": 2,
+   "k_suffix": 33,
+   "n_query_tokens": 28,
+   "query": "record my weight as 72.5 kilograms from this morning after my run, I weighed myself right after I got home"
+  },
+  {
+   "para": 2,
+   "k_suffix": 36,
+   "n_query_tokens": 31,
+   "query": "record my weight as 72.5 kilograms from this morning after my run, I weighed myself right after I got home and before break"
+  },
+  {
+   "para": 2,
+   "k_suffix": 37,
+   "n_query_tokens": 32,
+   "query": "record my weight as 72.5 kilograms from this morning after my run, I weighed myself right after I got home and before breakfast"
+  },
+  {
+   "para": 2,
+   "k_suffix": 39,
+   "n_query_tokens": 34,
+   "query": "record my weight as 72.5 kilograms from this morning after my run, I weighed myself right after I got home and before breakfast, and"
+  },
+  {
+   "para": 2,
+   "k_suffix": 42,
+   "n_query_tokens": 37,
+   "query": "record my weight as 72.5 kilograms from this morning after my run, I weighed myself right after I got home and before breakfast, and I think the"
+  },
+  {
+   "para": 2,
+   "k_suffix": 45,
+   "n_query_tokens": 40,
+   "query": "record my weight as 72.5 kilograms from this morning after my run, I weighed myself right after I got home and before breakfast, and I think the scale in the"
+  },
+  {
+   "para": 2,
+   "k_suffix": 53,
+   "n_query_tokens": 48,
+   "query": "record my weight as 72.5 kilograms from this morning after my run, I weighed myself right after I got home and before breakfast, and I think the scale in the bathroom is about half a kil"
+  },
+  {
+   "para": 2,
+   "k_suffix": 56,
+   "n_query_tokens": 51,
+   "query": "record my weight as 72.5 kilograms from this morning after my run, I weighed myself right after I got home and before breakfast, and I think the scale in the bathroom is about half a kilo heav"
+  },
+  {
+   "para": 2,
+   "k_suffix": 61,
+   "n_query_tokens": 56,
+   "query": "record my weight as 72.5 kilograms from this morning after my run, I weighed myself right after I got home and before breakfast, and I think the scale in the bathroom is about half a kilo heavier than the one at"
+  },
+  {
+   "para": 2,
+   "k_suffix": 69,
+   "n_query_tokens": 64,
+   "query": "record my weight as 72.5 kilograms from this morning after my run, I weighed myself right after I got home and before breakfast, and I think the scale in the bathroom is about half a kilo heavier than the one at the gym, but please just store the"
+  },
+  {
+   "para": 2,
+   "k_suffix": 77,
+   "n_query_tokens": 72,
+   "query": "record my weight as 72.5 kilograms from this morning after my run, I weighed myself right after I got home and before breakfast, and I think the scale in the bathroom is about half a kilo heavier than the one at the gym, but please just store the number exactly as I said it without any"
+  }
+ ],
+ "m_query": {
+  "para": 0,
+  "k_suffix": 13,
+  "n_query_tokens": 8,
+  "query": "add a contact named Maya Chen"
+ },
+ "m_sweep": [
+  1,
+  2,
+  3,
+  4,
+  6,
+  8,
+  10,
+  12,
+  16
+ ],
+ "note": "k_suffix counts tokens after '</tools>\\n' (query + 5 template tokens); if the engine's static prefix stops before the '\\n' the true suffix is k_suffix+1 (constant offset)."
+}

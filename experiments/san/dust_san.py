@@ -36,6 +36,7 @@ R/T scopes (each is exact local algebra on cached activations, see `reassemble`)
   * final_norm gain: T through the tied head (linear), times the cached unit vector.
   * engram: g_ev = α ĝ_ι (swap), T through the dilated conv and W_v / W_k, scatter-add per table.
   * mHC: ∇Φ = a Σ nx ĝᵀ, ∇b = Σ ĝ, ∇a = Σ <ĝ, nx Φ>; rres noise is double-centered (Sinkhorn null space).
+    The last layer's rres error is exactly zero (column-stochastic Sinkhorn + lane mean) and is not drawn.
 Gradients are for the SUMMED token loss; `step` divides by the number of valid tokens (like dust.py).
 """
 from __future__ import annotations
@@ -71,7 +72,8 @@ DEFAULT_SIGMA = dict(
     hub_shallow=0.2,   # × RMS(O), layers < L/2
     hub_deep=0.4,      # × RMS(O), layers >= L/2
     embedding=0.2,     # × RMS(x0)
-    router=0.5,        # absolute, on the mHC logits
+    router=0.2,        # absolute, on the mHC logits. 0.5 over-estimated the res/post logit errors by up to
+                       # 1.48x / 1.10x (Sinkhorn exp curvature; beta vs autograd, test 5); 0.2 gives <= 1.12x
     local=0.05,        # × RMS(site) for every L site
     head=0.05,         # absolute, on the logits
 )
@@ -808,7 +810,13 @@ class DUSTSAN(DUST):
             writers = [f'rattn@{l}', f'rmlp@{l}'] + ([f'inject@{l}'] if l in self.model.sites else [])
             E.update(self.direct_errors(writers, r.writers[l], resume=('R0', l)))
             E.update(self.direct_errors([f'hub@{l}'], r.hubs[l], resume=('R1', l)))
-            E.update(self.direct_errors([f'rpre@{l}', f'rpost@{l}', f'rres@{l}'], r.routers[l], resume=('R0', l)))
+            # The last layer's Sinkhorn ends on a column normalisation, so its columns sum to 1 exactly and
+            # the lane mean read by final_norm is independent of hres: the res logits of layer L-1 have an
+            # exactly zero gradient (autograd: ~1e-15). Jittering them would only add noise to phi/a/b_res.
+            routers = [f'rpre@{l}', f'rpost@{l}'] + ([f'rres@{l}'] if l < L - 1 else [])
+            E.update(self.direct_errors(routers, r.routers[l], resume=('R0', l)))
+            if l == L - 1:
+                E[f'rres@{l}'] = torch.zeros_like(C[f'rres@{l}'], dtype=torch.float32)
         E.update(self.direct_errors(['x0'], r.embedding))
         gA = {l: E[f'hub@{l}'] * C[f'sg@{l}'].float() for l in range(L)}
         for kind in ('q', 'k', 'v') + (('qn', 'kn') if r.train_gains else ()):
@@ -829,9 +837,11 @@ class DUSTSAN(DUST):
         optimizer.zero_grad(set_to_none=True)
         for name, parameter in self.model.named_parameters():
             frozen = not self.settings.train_gains and group_of(name) in GAIN_PARAMS
-            if frozen or name not in grads:
+            if frozen:
                 parameter.grad = None
                 continue
+            if name not in grads:   # never train a parameter silently with no estimate
+                raise KeyError(f'No estimate for trainable parameter {name}')
             gradient = (grads[name] / valid).to(parameter.dtype)
             if not torch.isfinite(gradient).all():
                 raise FloatingPointError(f'Non-finite estimate for {name}')

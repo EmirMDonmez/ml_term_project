@@ -1,0 +1,84 @@
+| cfg | exact | fwd/row | decode fwd/row | forced/row | value errs (rows) | fixed | broken | net | invalid | irrelevant | missing | negation | parallel | positive |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| base | 0.703 (211/300) | 6.72 | 5.72 | 13.11 | 17 (16) | 0 | 0 | +0 | 0.222 | 0.767 | 0.528 | 0.933 | 0.833 | 0.726 |
+| copy | 0.710 (213/300) | 5.64 | 4.64 | 14.20 | 12 (12) | 3 | 1 | +2 | 0.222 | 0.767 | 0.528 | 0.933 | 0.889 | 0.732 |
+| range | 0.703 (211/300) | 6.71 | 5.71 | 13.12 | 17 (16) | 0 | 0 | +0 | 0.222 | 0.767 | 0.528 | 0.933 | 0.833 | 0.726 |
+| appear | 0.703 (211/300) | 6.62 | 5.62 | 13.31 | 17 (16) | 0 | 0 | +0 | 0.222 | 0.767 | 0.528 | 0.933 | 0.833 | 0.726 |
+| copy_range | 0.710 (213/300) | 5.63 | 4.63 | 14.21 | 12 (12) | 3 | 1 | +2 | 0.222 | 0.767 | 0.528 | 0.933 | 0.889 | 0.732 |
+| copy_appear | 0.710 (213/300) | 5.47 | 4.47 | 14.43 | 12 (12) | 3 | 1 | +2 | 0.222 | 0.767 | 0.528 | 0.933 | 0.889 | 0.732 |
+| range+vr | 0.727 (218/300) | 6.70 | 5.70 | 13.04 | 17 (16) | 7 | 0 | +7 | 0.611 | 0.767 | 0.528 | 0.933 | 0.833 | 0.726 |
+| appear+vr | 0.733 (220/300) | 6.57 | 5.57 | 12.72 | 17 (16) | 9 | 0 | +9 | 0.611 | 0.767 | 0.583 | 0.933 | 0.833 | 0.726 |
+| copy_range+vr | 0.733 (220/300) | 5.62 | 4.62 | 14.13 | 12 (12) | 10 | 1 | +9 | 0.611 | 0.767 | 0.528 | 0.933 | 0.889 | 0.732 |
+| copy_appear+vr | 0.740 (222/300) | 5.49 | 4.49 | 13.81 | 12 (12) | 12 | 1 | +11 | 0.611 | 0.767 | 0.583 | 0.933 | 0.889 | 0.732 |
+
+base: fixed by category {}; broken by category {}
+
+copy: fixed by category {'positive': 2, 'parallel': 1}; broken by category {'positive': 1}
+  FIX   heldout_clean_0124 positive: was [{"name":"create_note","arguments":{"text":"theth that Jamie's shoe size is 38"}}]</tool_call>  now [{"name":"create_note","arguments":{"text":"Jamie's shoe size is 38"}}]</tool_call>
+  FIX   heldout_clean_0129 parallel: was [{"name":"create_calendar_event","arguments":{"title":"Coffee with Ines","start_time_human":"Tuesday at 9am"}},{"name":"create_note","arguments":{"text":"heating she prefers oat milk"}}]</tool_call>  now [{"name":"create_calendar_event","arguments":{"title":"Coffee with Ines","start_time_human":"Tuesday at 9am"}},{"name":"create_note","arguments":{"text":"she prefers oat milk"}}]</tool_call>
+  FIX   heldout_clean_0165 positive: was [{"name":"set_cooking_timer","arguments":{"label":" lasagne","minutes":45}}]</tool_call>  now [{"name":"set_cooking_timer","arguments":{"label":"lasagne","minutes":45}}]</tool_call>
+  BREAK heldout_clean_0205 positive: was [{"name":"reply_to_notification","arguments":{"notification_match":"Maya","text":"Yes, save me a seat"}}]</tool_call>  now [{"name":"reply_to_notification","arguments":{"notification_match":"Maya","text":"yes"}},{"name":"dismiss_notification","arguments":{"notification_match":"Cactus Team"}}]</tool_call>  gold [{"name": "reply_to_notification", "arguments": {"notification_match": "Maya", "text": "yes, save me a seat"}}]
+
+range: fixed by category {}; broken by category {}
+
+appear: fixed by category {}; broken by category {}
+
+copy_range: fixed by category {'positive': 2, 'parallel': 1}; broken by category {'positive': 1}
+  FIX   heldout_clean_0124 positive: was [{"name":"create_note","arguments":{"text":"theth that Jamie's shoe size is 38"}}]</tool_call>  now [{"name":"create_note","arguments":{"text":"Jamie's shoe size is 38"}}]</tool_call>
+  FIX   heldout_clean_0129 parallel: was [{"name":"create_calendar_event","arguments":{"title":"Coffee with Ines","start_time_human":"Tuesday at 9am"}},{"name":"create_note","arguments":{"text":"heating she prefers oat milk"}}]</tool_call>  now [{"name":"create_calendar_event","arguments":{"title":"Coffee with Ines","start_time_human":"Tuesday at 9am"}},{"name":"create_note","arguments":{"text":"she prefers oat milk"}}]</tool_call>
+  FIX   heldout_clean_0165 positive: was [{"name":"set_cooking_timer","arguments":{"label":" lasagne","minutes":45}}]</tool_call>  now [{"name":"set_cooking_timer","arguments":{"label":"lasagne","minutes":45}}]</tool_call>
+  BREAK heldout_clean_0205 positive: was [{"name":"reply_to_notification","arguments":{"notification_match":"Maya","text":"Yes, save me a seat"}}]</tool_call>  now [{"name":"reply_to_notification","arguments":{"notification_match":"Maya","text":"yes"}},{"name":"dismiss_notification","arguments":{"notification_match":"Cactus Team"}}]</tool_call>  gold [{"name": "reply_to_notification", "arguments": {"notification_match": "Maya", "text": "yes, save me a seat"}}]
+
+copy_appear: fixed by category {'positive': 2, 'parallel': 1}; broken by category {'positive': 1}
+  FIX   heldout_clean_0124 positive: was [{"name":"create_note","arguments":{"text":"theth that Jamie's shoe size is 38"}}]</tool_call>  now [{"name":"create_note","arguments":{"text":"Jamie's shoe size is 38"}}]</tool_call>
+  FIX   heldout_clean_0129 parallel: was [{"name":"create_calendar_event","arguments":{"title":"Coffee with Ines","start_time_human":"Tuesday at 9am"}},{"name":"create_note","arguments":{"text":"heating she prefers oat milk"}}]</tool_call>  now [{"name":"create_calendar_event","arguments":{"title":"Coffee with Ines","start_time_human":"Tuesday at 9am"}},{"name":"create_note","arguments":{"text":"she prefers oat milk"}}]</tool_call>
+  FIX   heldout_clean_0165 positive: was [{"name":"set_cooking_timer","arguments":{"label":" lasagne","minutes":45}}]</tool_call>  now [{"name":"set_cooking_timer","arguments":{"label":"lasagne","minutes":45}}]</tool_call>
+  BREAK heldout_clean_0205 positive: was [{"name":"reply_to_notification","arguments":{"notification_match":"Maya","text":"Yes, save me a seat"}}]</tool_call>  now [{"name":"reply_to_notification","arguments":{"notification_match":"Maya","text":"yes"}},{"name":"dismiss_notification","arguments":{"notification_match":"Cactus Team"}}]</tool_call>  gold [{"name": "reply_to_notification", "arguments": {"notification_match": "Maya", "text": "yes, save me a seat"}}]
+
+range+vr: fixed by category {'invalid': 7}; broken by category {}
+  FIX   heldout_clean_0047 invalid: was [{"name":"set_thermostat","arguments":{"temperature":33}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0048 invalid: was [{"name":"control_lights","arguments":{"room":"kitchen","action":"dim","brightness_percent":180}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0097 invalid: was [{"name":"set_volume","arguments":{"level":150}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0099 invalid: was [{"name":"set_volume","arguments":{"level":300}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0197 invalid: was [{"name":"set_oven","arguments":{"temperature":280}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0297 invalid: was [{"name":"log_weight","arguments":{"weight_kg":12}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0298 invalid: was [{"name":"log_water_intake","arguments":{"amount_ml":6200}}]</tool_call>  now []</tool_call>
+
+appear+vr: fixed by category {'invalid': 7, 'missing': 2}; broken by category {}
+  FIX   heldout_clean_0047 invalid: was [{"name":"set_thermostat","arguments":{"temperature":33}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0048 invalid: was [{"name":"control_lights","arguments":{"room":"kitchen","action":"dim","brightness_percent":180}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0097 invalid: was [{"name":"set_volume","arguments":{"level":150}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0099 invalid: was [{"name":"set_volume","arguments":{"level":300}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0197 invalid: was [{"name":"set_oven","arguments":{"temperature":280}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0282 missing: was [{"name":"log_expense","arguments":{"amount":225,"category":"utilities"}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0283 missing: was [{"name":"log_water_intake","arguments":{"amount_ml":500}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0297 invalid: was [{"name":"log_weight","arguments":{"weight_kg":12}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0298 invalid: was [{"name":"log_water_intake","arguments":{"amount_ml":6200}}]</tool_call>  now []</tool_call>
+
+copy_range+vr: fixed by category {'invalid': 7, 'positive': 2, 'parallel': 1}; broken by category {'positive': 1}
+  FIX   heldout_clean_0047 invalid: was [{"name":"set_thermostat","arguments":{"temperature":33}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0048 invalid: was [{"name":"control_lights","arguments":{"room":"kitchen","action":"dim","brightness_percent":180}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0097 invalid: was [{"name":"set_volume","arguments":{"level":150}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0099 invalid: was [{"name":"set_volume","arguments":{"level":300}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0124 positive: was [{"name":"create_note","arguments":{"text":"theth that Jamie's shoe size is 38"}}]</tool_call>  now [{"name":"create_note","arguments":{"text":"Jamie's shoe size is 38"}}]</tool_call>
+  FIX   heldout_clean_0129 parallel: was [{"name":"create_calendar_event","arguments":{"title":"Coffee with Ines","start_time_human":"Tuesday at 9am"}},{"name":"create_note","arguments":{"text":"heating she prefers oat milk"}}]</tool_call>  now [{"name":"create_calendar_event","arguments":{"title":"Coffee with Ines","start_time_human":"Tuesday at 9am"}},{"name":"create_note","arguments":{"text":"she prefers oat milk"}}]</tool_call>
+  FIX   heldout_clean_0165 positive: was [{"name":"set_cooking_timer","arguments":{"label":" lasagne","minutes":45}}]</tool_call>  now [{"name":"set_cooking_timer","arguments":{"label":"lasagne","minutes":45}}]</tool_call>
+  FIX   heldout_clean_0197 invalid: was [{"name":"set_oven","arguments":{"temperature":280}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0297 invalid: was [{"name":"log_weight","arguments":{"weight_kg":12}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0298 invalid: was [{"name":"log_water_intake","arguments":{"amount_ml":6200}}]</tool_call>  now []</tool_call>
+  BREAK heldout_clean_0205 positive: was [{"name":"reply_to_notification","arguments":{"notification_match":"Maya","text":"Yes, save me a seat"}}]</tool_call>  now [{"name":"reply_to_notification","arguments":{"notification_match":"Maya","text":"yes"}},{"name":"dismiss_notification","arguments":{"notification_match":"Cactus Team"}}]</tool_call>  gold [{"name": "reply_to_notification", "arguments": {"notification_match": "Maya", "text": "yes, save me a seat"}}]
+
+copy_appear+vr: fixed by category {'invalid': 7, 'positive': 2, 'parallel': 1, 'missing': 2}; broken by category {'positive': 1}
+  FIX   heldout_clean_0047 invalid: was [{"name":"set_thermostat","arguments":{"temperature":33}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0048 invalid: was [{"name":"control_lights","arguments":{"room":"kitchen","action":"dim","brightness_percent":180}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0097 invalid: was [{"name":"set_volume","arguments":{"level":150}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0099 invalid: was [{"name":"set_volume","arguments":{"level":300}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0124 positive: was [{"name":"create_note","arguments":{"text":"theth that Jamie's shoe size is 38"}}]</tool_call>  now [{"name":"create_note","arguments":{"text":"Jamie's shoe size is 38"}}]</tool_call>
+  FIX   heldout_clean_0129 parallel: was [{"name":"create_calendar_event","arguments":{"title":"Coffee with Ines","start_time_human":"Tuesday at 9am"}},{"name":"create_note","arguments":{"text":"heating she prefers oat milk"}}]</tool_call>  now [{"name":"create_calendar_event","arguments":{"title":"Coffee with Ines","start_time_human":"Tuesday at 9am"}},{"name":"create_note","arguments":{"text":"she prefers oat milk"}}]</tool_call>
+  FIX   heldout_clean_0165 positive: was [{"name":"set_cooking_timer","arguments":{"label":" lasagne","minutes":45}}]</tool_call>  now [{"name":"set_cooking_timer","arguments":{"label":"lasagne","minutes":45}}]</tool_call>
+  FIX   heldout_clean_0197 invalid: was [{"name":"set_oven","arguments":{"temperature":280}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0282 missing: was [{"name":"log_expense","arguments":{"amount":225,"category":"utilities"}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0283 missing: was [{"name":"log_water_intake","arguments":{"amount_ml":500}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0297 invalid: was [{"name":"log_weight","arguments":{"weight_kg":12}}]</tool_call>  now []</tool_call>
+  FIX   heldout_clean_0298 invalid: was [{"name":"log_water_intake","arguments":{"amount_ml":6200}}]</tool_call>  now []</tool_call>
+  BREAK heldout_clean_0205 positive: was [{"name":"reply_to_notification","arguments":{"notification_match":"Maya","text":"Yes, save me a seat"}}]</tool_call>  now [{"name":"reply_to_notification","arguments":{"notification_match":"Maya","text":"yes"}},{"name":"dismiss_notification","arguments":{"notification_match":"Cactus Team"}}]</tool_call>  gold [{"name": "reply_to_notification", "arguments": {"notification_match": "Maya", "text": "yes, save me a seat"}}]

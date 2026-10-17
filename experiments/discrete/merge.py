@@ -23,7 +23,7 @@ def load(p):
 
 
 main, extra = load(MAIN), load(EXTRA)
-bad = [r for r in main if r['method'] == 'oracle' and r['final_tok_acc'] < 0.5]
+bad = [r for r in main if r['method'] == 'oracle' and r['task'] == 'copy' and r['K'] == 32 and r['final_tok_acc'] < 0.5]  # pre-fix copy rows only (recall oracle is legitimately < 0.5)
 keep = [r for r in main if r not in bad]
 have = {key_of(r) for r in keep}
 new = [r for r in extra if key_of(r) not in have]
