@@ -1,0 +1,105 @@
+% F0: method overview (TikZ), drawn for full page width (about 16.5 cm wide, within \textwidth = 7.16 in).
+% Use inside figure*:
+%   \begin{figure*}[t]\centering\input{figures/overview.tex}\caption{...}\label{fig:overview}\end{figure*}
+% Preamble needs: \usepackage{tikz} \usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+% Colours follow the figure palette: AR = #2a78d6 (blue), diffusion = #eb6834 (orange); text stays in ink.
+\begin{tikzpicture}[
+    font=\footnotesize,
+    >={Latex[length=1.6mm,width=1.2mm]},
+    box/.style={draw=ovInkTwo, line width=0.4pt, rounded corners=1.5pt, fill=white, align=center,
+                inner sep=2pt, minimum height=10mm},
+    dbox/.style={box, draw=ovDiff, line width=0.6pt},
+    abox/.style={box, draw=ovAR, line width=0.6pt},
+    flow/.style={->, line width=0.6pt, draw=ovInk},
+    cflow/.style={->, line width=0.5pt, draw=ovInkTwo, densely dashed},
+    note/.style={font=\scriptsize, text=ovInkTwo, align=left},
+    cell/.style={draw=ovInkTwo, line width=0.3pt, minimum width=2.2mm, minimum height=2.2mm, inner sep=0pt},
+  ]
+  \definecolor{ovInk}{HTML}{0B0B0B}
+  \definecolor{ovInkTwo}{HTML}{52514E}
+  \definecolor{ovAR}{HTML}{2A78D6}
+  \definecolor{ovDiff}{HTML}{EB6834}
+  \definecolor{ovMask}{HTML}{B9B7B1}
+  \colorlet{ovDiffBg}{ovDiff!7}
+  \colorlet{ovARBg}{ovAR!7}
+  \colorlet{ovFill}{ovDiff!45}
+
+  % ------------------------------------------------------------------ shared front end (left column)
+  \node[box, text width=25mm] (prompt) at (0,1.0) {\textbf{Prompt}\\system + tool schemas\\+ user query};
+  \node[box, text width=25mm] (enc) at (0,-1.1)
+       {\textbf{SAN encoder}\\Needle~3, 8 of 20 layers\\prefill $\rightarrow$ prefix cache};
+  \node[note, text width=29mm, below=1.2mm of enc] (encnote)
+       {[MASK]: an unused vocabulary token. Engram $n$-gram rows are zeroed when the $n$-gram holds a mask.};
+  \draw[flow] (prompt) -- (enc);
+
+  % ------------------------------------------------------------------ diffusion lane (top)
+  \def\yD{2.15}
+  \node[dbox, text width=19mm] (len) at (4.15,\yD) {\textbf{Length head}\\block length $L_b$\\(no forward)};
+  \node[dbox, text width=24mm, right=3.5mm of len] (plan) {\textbf{Round 1: plan}\\one forward over an\\all-[MASK] canvas};
+  \node[dbox, text width=25mm, right=3.5mm of plan] (vit)
+       {\textbf{Grammar Viterbi}\\joint MAP path;\\top-$k$ plans (skeletons)};
+  \node[dbox, text width=30mm, right=3.5mm of vit] (fill)
+       {\textbf{Round 2: fill} ($S{=}2$)\\$k$ skeletons in one batched\\forward; rerank, fill values};
+  \node[box, text width=10mm, right=3.5mm of fill] (outD) {\textbf{JSON}\\\textbf{call}};
+  \draw[flow] (len) -- (plan);
+  \draw[flow] (plan) -- (vit);
+  \draw[flow] (vit) -- (fill);
+  \draw[flow] (fill) -- (outD);
+  \draw[flow] (vit.north) -- ++(0,2.6mm) -| node[note, above, pos=0.25] {$S{=}1$: emit the MAP path} (outD.north);
+
+  % mini canvases (L_b = 9 cells): grey = [MASK], white = literal, orange = filled value
+  \foreach \i in {0,...,8} {
+    \node[cell, fill=ovMask] (pc\i) at ($(plan.south)+(-1.0+0.25*\i,-2.6mm)$) {};
+  }
+  \foreach \i/\c in {0/white,1/white,2/white,3/ovMask,4/ovMask,5/white,6/ovMask,7/white,8/white} {
+    \node[cell, fill=\c] (vc\i) at ($(vit.south)+(-1.0+0.25*\i,-2.6mm)$) {};
+  }
+  \foreach \i/\c in {0/white,1/white,2/white,3/ovFill,4/ovFill,5/white,6/ovFill,7/white,8/white} {
+    \node[cell, fill=\c] (fc\i) at ($(fill.south)+(-1.0+0.25*\i,-2.6mm)$) {};
+  }
+  \node[note, anchor=north west] (legD) at ($(len.south west)+(0,-1.2mm)$)
+       {\tikz\node[cell,fill=ovMask]{};\,[MASK]\\[0.3mm] \tikz\node[cell,fill=white]{};\,literal\\[0.3mm]
+        \tikz\node[cell,fill=ovFill]{};\,value};
+
+  % ------------------------------------------------------------------ AR lane (bottom)
+  \def\yA{-2.45}
+  \node[abox, text width=19mm] (step) at (4.15,\yA) {\textbf{Decode step}\\one forward,\\one free token};
+  \node[abox, text width=24mm, right=3.5mm of step] (mask) {\textbf{Grammar mask}\\same automaton,\\same constraints};
+  \node[abox, text width=25mm, right=3.5mm of mask] (jf)
+       {\textbf{Jump-forward}\\append the forced run\\without a forward};
+  \node[box, text width=10mm] (outA) at (outD |- jf) {\textbf{JSON}\\\textbf{call}};
+  \draw[flow] (step) -- (mask);
+  \draw[flow] (mask) -- (jf);
+  \draw[flow] (jf) -- node[note, above] {end of call} (outA);
+  \draw[flow] (jf.south) -- ++(0,-3.0mm) -| (step.south);
+  \node[note, anchor=north] (loopnote) at ($(mask.south)+(0,-4.4mm)$)
+       {next free token; the forced run is fed with it as one chunk};
+
+  % ------------------------------------------------------------------ shared constraints (middle)
+  \node[box, dashed, text width=100mm, minimum height=7mm] (cons) at ($(vit.south)!0.5!(jf.north)+(0.6,-0.12)$)
+       {\textbf{Prompt-derived constraints, identical for both decoders:} free strings = copy-from-query
+        spans\,\textperiodcentered\,numbers = schema-range digit DFA\,\textperiodcentered\,enums, tool names
+        and keys from the schemas\,\textperiodcentered\,diffusion output parses by construction};
+  \draw[cflow] (cons.north -| vc4) -- (vc4.south);
+  \draw[cflow] (cons.north -| fc4) -- (fc4.south);
+  \draw[cflow] (cons.south -| mask) -- (mask.north);
+
+  % ------------------------------------------------------------------ encoder to lanes
+  \coordinate (split) at ($(enc.east)+(4mm,0)$);
+  \draw[line width=0.6pt, draw=ovInk] (enc.east) -- (split);
+  \draw[flow] (split) |- (len.west);
+  \draw[flow] (split) |- (step.west);
+
+  % ------------------------------------------------------------------ lane backgrounds + titles
+  \coordinate (dtop) at ($(vit.north)+(0,6.5mm)$);
+  \begin{scope}[on background layer]
+    \node[fit=(len)(plan)(vit)(fill)(outD)(legD)(pc0)(dtop), inner xsep=1.5mm, inner ysep=1.2mm,
+          fill=ovDiffBg, draw=none, rounded corners=2pt] (laneD) {};
+    \node[fit=(step)(mask)(jf)(outA)(loopnote), inner xsep=1.5mm, inner ysep=1.2mm,
+          fill=ovARBg, draw=none, rounded corners=2pt] (laneA) {};
+  \end{scope}
+  \node[anchor=north west, inner sep=1.2pt, font=\footnotesize\bfseries] at (laneD.north west)
+       {Diffusion SAN decoder (ours)};
+  \node[anchor=south east, inner sep=1.2pt, font=\footnotesize\bfseries] at (laneA.south east)
+       {AR baseline (constrained, jump-forward)};
+\end{tikzpicture}

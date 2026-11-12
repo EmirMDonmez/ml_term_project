@@ -1,0 +1,96 @@
+% Constrained diffusion decoder, faithful to experiments/diffsan/r5_decode.py (RowDecoder5)
+% with the prompt-derived automaton of r4_decode.py (Grammar4, layout='contig').
+% Both are algorithm* (full width in two-column IEEEtran). Requires in the preamble:  \usepackage{algorithm}  \usepackage{algpseudocode}  \usepackage{amsmath,amssymb}
+% Registered primary (r5_prereg.md): S=1 -> Dec5(S=1); S=2 -> k=4, sig=align, score=mix, lambda=2,
+% forward-all=true, open=none. The OPEN branch (truncation fix) is shown for completeness; it is a secondary.
+
+\algnewcommand{\LineComment}[1]{\State \(\triangleright\) #1}
+
+\begin{algorithm*}[t]
+\caption{Grammar-safe constrained diffusion decoding (one row; \texttt{r5\_decode.RowDecoder5}).}
+\label{alg:decoder}
+\begin{algorithmic}[1]
+\Require prompt $x$ (tools $\mathcal{T}$, query $q$ recovered from $x$); diffusion SAN $f_\theta$ with length head $g$;
+  rounds $S\ge1$; rerank size $k$; weight $\lambda$; length quantile $\rho{=}0.9$
+\Ensure tool-call text $y$ that parses and satisfies every constraint
+\State $\mathcal{A}\gets\textsc{Automaton}(\mathcal{T},q)$
+  \Comment{refusal or $\le2$ calls, distinct tools, schema-order keys; values: enum trie, copy-span trie, range DFA}
+\State $(\mathcal{K}, h)\gets$ causal prefill of $\langle\textsc{bos}\rangle x$ \Comment{KV cache; $h$ = last prompt state}
+\State $L\gets\min\{\ell:\sum_{j\le\ell}g(h)_j\ge\rho\}$ clamped to $[5,127]$ \Comment{block length, no forward counted}
+\State $c\gets(\varnothing)^{L}$;\quad $c\gets\textsc{Force}(\mathcal{A},c,\cdot)$ \Comment{$c_0=\langle$tool\_call$\rangle$; if only \texttt{[]} fits $L$, $c$ is complete}
+\If{$c$ has no masked position} \Return $\textsc{Finish}(c)$ \Comment{refusal decided by $g$, 0 forwards}
+\EndIf
+\State $\ell^{\mathrm{plan}}\gets\textsc{Fwd}(\mathcal{K},[c])$ \Comment{round 1: plan canvas $\langle$tool\_call$\rangle$\,[M]$^{L-1}$}
+\If{$S=1$} \Return $\textsc{Finish}(\textsc{Viterbi}(\mathcal{A},\ell^{\mathrm{plan}},c,\mathbf{1}))$ \Comment{joint structure + value choice}
+\EndIf
+\State $\Pi\gets\textsc{TopKPlans}(\mathcal{A},\ell^{\mathrm{plan}},c,k)$ \Comment{$\pi_1$ = Viterbi plan; Alg.~\ref{alg:helpers}}
+\State $\mathcal{B}\gets\{\textsc{NextBranch}(\pi,c,S-1):\pi\in\Pi\}$ \Comment{each $b=(c_b,E_b,\pi_b)$}
+\State $s\gets1$
+\If{$|\mathcal{B}|>1$} \Comment{round 2: rerank}
+  \State $\{\ell_b\}\gets\textsc{Fwd}(\mathcal{K},[c_b]_{b\in\mathcal{B}})$ \Comment{one batched forward over all $k$ canvases}
+  \For{$b\in\mathcal{B}$}
+    \State $\hat\pi_b\gets\textsc{Viterbi}(\mathcal{A},\ell_b,c_b,E_b)$;\quad $\hat c_b\gets c_b$ with masked positions from $\hat\pi_b$
+    \State $\sigma_b\gets\sum_{p:\,c_{b,p}\neq\varnothing}\ell^{\mathrm{plan}}_p(c_{b,p})+\lambda\sum_{p<L}\ell_{b,p}(\hat c_{b,p})$ \Comment{score \texttt{mix}}
+  \EndFor
+  \State $b^\star\gets\arg\max_b\sigma_b$;\quad $s\gets2$
+  \State $b^\star\gets\textsc{Commit}(b^\star,\ell_{b^\star},S-1)$
+\Else
+  \State $b^\star\gets$ the single branch
+\EndIf
+\While{$b^\star$ has a masked position \textbf{and} $s<S$} \Comment{rounds $s{+}1,\dots,S$ (none for the $S{=}2$ primary)}
+  \State $\ell\gets\textsc{Fwd}(\mathcal{K},[c_{b^\star}])$;\quad $b^\star\gets\textsc{Commit}(b^\star,\ell,S-s)$;\quad $s\gets s+1$
+\EndWhile
+\State fill any still-masked position of $c_{b^\star}$ from $\textsc{Viterbi}$ on the last log-probs \Comment{never exceed $S$ rounds}
+\State \Return $\textsc{Finish}(c_{b^\star})$ \Comment{cut at EOS / $\langle|$im\_end$|\rangle$, drop PAD}
+\end{algorithmic}
+\end{algorithm*}
+
+\begin{algorithm*}[t]
+\caption{Helpers of Alg.~\ref{alg:decoder} (\texttt{r5\_decode.py}, \texttt{constrained.py}, \texttt{r4\_decode.py}).}
+\label{alg:helpers}
+\begin{algorithmic}[1]
+\Function{Fwd}{$\mathcal{K}$, canvases}
+  \State block forward of each canvas against the cached prompt (prompt causal, block bidirectional, nothing committed)
+  \State \Return per canvas $\ell_p=\log\mathrm{softmax}(z_{p-1})$ with $\ell_p([\mathrm{M}])=-\infty$ \Comment{shift: position $p$ read at $p-1$}
+\EndFunction
+\Function{Viterbi}{$\mathcal{A},\ell,c,E$}
+  \State clamp committed positions: $\ell_p(t)\gets-\infty$ for $t\neq c_p$
+  \State $\mathrm{Em}_{p,\kappa}\gets\max_{t\in\kappa}\ell_p(t)$ for every edge class $\kappa$ of $\mathcal{A}$
+  \State \Return $\arg\max$ over accepted length-$L$ edge paths allowed by the per-position edge mask $E$ of $\sum_p\mathrm{Em}_{p,\kappa(e_p)}$
+\EndFunction
+\Function{Force}{$\mathcal{A},c,E$}
+  \State forward/backward reachability over $\mathcal{A}$ for length $L$ given $c$ and $E$
+  \State commit every masked $p$ whose set of reachable tokens is a single token \Comment{free, no forward}
+\EndFunction
+\Function{TopKPlans}{$\mathcal{A},\ell,c,k$}
+  \State $\pi_1\gets\textsc{Viterbi}(\mathcal{A},\ell,c,\mathbf{1})$;\quad $\Pi\gets[\pi_1]$;\quad covered $\gets$ edges of $\pi_1$
+  \State max-marginals $m(p,e)=\alpha_p(\mathrm{src}\,e)+\mathrm{Em}_{p,\kappa(e)}+\beta_{p+1}(\mathrm{dst}\,e)$ (max-product forward/backward)
+  \For{literal edges $(p,e)$ in decreasing $m(p,e)$, at most 64 reconstructions}
+    \If{$(p,e)\notin$ covered}
+      \State $\pi\gets$ best path through $(p,e)$ from the back-pointers;\quad covered $\gets$ covered $\cup$ edges of $\pi$
+      \If{signature $\{(p',\text{literal token})\}$ of $\pi$ is new} append $\pi$ to $\Pi$ \EndIf
+      \If{$|\Pi|=k$} \textbf{break} \EndIf
+    \EndIf
+  \EndFor
+  \State \Return $\Pi$
+\EndFunction
+\Function{NextBranch}{$\pi,c,r$} \Comment{$r$ = rounds left}
+  \If{\textsc{open} is off \textbf{or} $\pi$ has no undecided openable slot} \Comment{primary: off}
+    \State $c'\gets$ literals of $\pi$ visible at their positions, every value slot [M] at $\pi$'s width, EOS, PAD tail; keep $c$'s commits
+    \State $E\gets$ literal positions pinned to $\pi$'s automaton nodes, slot positions to their slot
+  \Else \Comment{truncation fix: opened slot $u$ starting at $p_0$}
+    \State $c'_{<p_0}$ and $E_{<p_0}$ as in $\pi$;\quad $c'_{p_0}\gets\pi_{p_0}$ or [M];\quad $c'_{>p_0}\gets$ [M]
+    \State $E_{>p_0}\gets$ any edge of $\pi$'s structure at any position \Comment{later lengths free, end-of-value scored}
+  \EndIf
+  \State \Return $(\textsc{Force}(\mathcal{A},c',E),E,\pi)$
+\EndFunction
+\Function{Commit}{$b,\ell,r$}
+  \State $\hat\pi\gets\textsc{Viterbi}(\mathcal{A},\ell,c_b,E_b)$;\quad $M\gets$ masked positions of $c_b$
+  \If{$r\le1$} \Return $b$ with $c_{b,M}\gets\hat\pi_M$ \EndIf
+  \If{$b$ is an open branch} commit $\hat\pi$ through the end of the opened slot and the literal run after it
+  \Else\ commit the $\lceil|M|/r\rceil$ positions $p\in M$ with the largest $\ell_p(\hat\pi_p)$
+  \EndIf
+  \State \Return $\textsc{NextBranch}(\hat\pi,c_b,r-1)$ \Comment{re-lay out the canvas from the new path}
+\EndFunction
+\end{algorithmic}
+\end{algorithm*}

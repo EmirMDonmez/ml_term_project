@@ -1,0 +1,10 @@
+[r5e_mps_smoke_dev] r5 bench device=mps threads=4 compile=False rows=64 of heldout_fresh.jsonl reps=1 warmup_pass=1 arms=['car_copy_range', 'diff_S1', 'diff_S2'] ar=/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r2_ar8.pt diff=/Users/baydogan/Desktop/les/University/Machine Learning/T
+[r5e_mps_smoke_dev] car_copy_range: exact 0.641 fwd/row 6.31 pos/row 17.1 decode 579.3 ms/row (p50 556.9 p90 1270.3; cpu 430.7) = fwd 576.6 (91.3/fwd) + grammar 2.0 + expand 0.0 + other 0.7; build 5.2; prefill 114.2 ms; engine t1b/cpu 22.5 ms/row; rep-mismatch 0
+[r5e_mps_smoke_dev] diff_S1: exact 0.406 fwd/row 0.75 pos/row 24.2 decode 109.9 ms/row (p50 93.2 p90 206.9; cpu 76.9) = fwd 74.7 (99.6/fwd) + grammar 34.9 + expand 0.0 + other 0.2; build 7.3; prefill 104.4 ms; engine t1b/cpu 28.4 ms/row; rep-mismatch 0
+[r5e_mps_smoke_dev] diff_S1 vs car_copy_range: measured decode 5.27x [4.29, 6.38] (cpu-time 5.60x, forward-only 7.72x, incl build 4.99x); engine t1b/cpu 0.79x [0.69, 0.90] (fl 0.74/0.68), t2/wall_p10 0.83x [0.73, 0.94] (fl 0.77/0.71), t4native/wall 1.14x [0.99, 1.30] (fl 1.07/0.98)
+[r5e_mps_smoke_dev] diff_S2: exact 0.500 fwd/row 1.50 pos/row 121.0 decode 275.2 ms/row (p50 214.8 p90 578.8; cpu 190.9) = fwd 139.1 (92.8/fwd) + grammar 134.1 + expand 1.7 + other 0.3; build 7.0; prefill 87.9 ms; engine t1b/cpu 142.3 ms/row; rep-mismatch 0
+[r5e_mps_smoke_dev] diff_S2 vs car_copy_range: measured decode 2.10x [1.81, 2.48] (cpu-time 2.26x, forward-only 4.14x, incl build 2.07x); engine t1b/cpu 0.16x [0.14, 0.18] (fl 0.15/0.14), t2/wall_p10 0.17x [0.15, 0.19] (fl 0.16/0.14), t4native/wall 0.24x [0.21, 0.28] (fl 0.23/0.21)
+[r5e_mps_smoke_dev] verify car_copy_range vs eval_r5e_car_heldout_fresh_copy_range_SNone.json: text 64/64 forwards 64/64 chunks 64/64
+[r5e_mps_smoke_dev] verify diff_S1 vs eval_r5_r5e_s4000_heldout_fresh_S1.json: text 64/64 forwards 64/64
+[r5e_mps_smoke_dev] verify diff_S2 vs eval_r5_r5e_s4000_heldout_fresh_S2_rr4-align-l2-smix-fa.json: text 64/64 forwards 64/64
+[r5e_mps_smoke_dev] wrote r5_bench_r5e_mps_smoke_dev.json; timed 83s warm-up 105s loadavg (12.4, 12.3, 15.7) -> (26.0, 18.6, 17.6)

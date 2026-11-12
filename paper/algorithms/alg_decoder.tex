@@ -1,0 +1,39 @@
+% Split from notes/algorithm.tex (unchanged content). \LineComment is defined in main.tex.
+\begin{algorithm*}[!t]
+\caption{Grammar-safe constrained diffusion decoding (one row; \texttt{r5\_decode.RowDecoder5}).}
+\label{alg:decoder}
+\begin{algorithmic}[1]
+\Require prompt $x$ (tools $\mathcal{T}$, query $q$ recovered from $x$); diffusion SAN $f_\theta$ with length head $g$;
+  rounds $S\ge1$; rerank size $k$; weight $\lambda$; length quantile $\rho{=}0.9$
+\Ensure tool-call text $y$ that parses and satisfies every constraint
+\State $\mathcal{A}\gets\textsc{Automaton}(\mathcal{T},q)$
+  \Comment{refusal or $\le2$ calls, distinct tools, schema-order keys; values: enum trie, copy-span trie, range DFA}
+\State $(\mathcal{K}, h)\gets$ causal prefill of $\langle\textsc{bos}\rangle x$ \Comment{KV cache; $h$ = last prompt state}
+\State $L\gets\min\{\ell:\sum_{j\le\ell}g(h)_j\ge\rho\}$ clamped to $[5,127]$ \Comment{block length, no forward counted}
+\State $c\gets(\varnothing)^{L}$;\quad $c\gets\textsc{Force}(\mathcal{A},c,\cdot)$ \Comment{$c_0=\langle$tool\_call$\rangle$; if only \texttt{[]} fits $L$, $c$ is complete}
+\If{$c$ has no masked position} \Return $\textsc{Finish}(c)$ \Comment{refusal decided by $g$, 0 forwards}
+\EndIf
+\State $\ell^{\mathrm{plan}}\gets\textsc{Fwd}(\mathcal{K},[c])$ \Comment{round 1: plan canvas $\langle$tool\_call$\rangle$\,[M]$^{L-1}$}
+\If{$S=1$} \Return $\textsc{Finish}(\textsc{Viterbi}(\mathcal{A},\ell^{\mathrm{plan}},c,\mathbf{1}))$ \Comment{joint structure + value choice}
+\EndIf
+\State $\Pi\gets\textsc{TopKPlans}(\mathcal{A},\ell^{\mathrm{plan}},c,k)$ \Comment{$\pi_1$ = Viterbi plan; Alg.~\ref{alg:helpers}}
+\State $\mathcal{B}\gets\{\textsc{NextBranch}(\pi,c,S-1):\pi\in\Pi\}$ \Comment{each $b=(c_b,E_b,\pi_b)$}
+\State $s\gets1$
+\If{$|\mathcal{B}|>1$} \Comment{round 2: rerank}
+  \State $\{\ell_b\}\gets\textsc{Fwd}(\mathcal{K},[c_b]_{b\in\mathcal{B}})$ \Comment{one batched forward over all $k$ canvases}
+  \For{$b\in\mathcal{B}$}
+    \State $\hat\pi_b\gets\textsc{Viterbi}(\mathcal{A},\ell_b,c_b,E_b)$;\quad $\hat c_b\gets c_b$ with masked positions from $\hat\pi_b$
+    \State $\sigma_b\gets\sum_{p:\,c_{b,p}\neq\varnothing}\ell^{\mathrm{plan}}_p(c_{b,p})+\lambda\sum_{p<L}\ell_{b,p}(\hat c_{b,p})$ \Comment{score \texttt{mix}}
+  \EndFor
+  \State $b^\star\gets\arg\max_b\sigma_b$;\quad $s\gets2$
+  \State $b^\star\gets\textsc{Commit}(b^\star,\ell_{b^\star},S-1)$
+\Else
+  \State $b^\star\gets$ the single branch
+\EndIf
+\While{$b^\star$ has a masked position \textbf{and} $s<S$} \Comment{rounds $s{+}1,\dots,S$ (none for the $S{=}2$ primary)}
+  \State $\ell\gets\textsc{Fwd}(\mathcal{K},[c_{b^\star}])$;\quad $b^\star\gets\textsc{Commit}(b^\star,\ell,S-s)$;\quad $s\gets s+1$
+\EndWhile
+\State fill any still-masked position of $c_{b^\star}$ from $\textsc{Viterbi}$ on the last log-probs \Comment{never exceed $S$ rounds}
+\State \Return $\textsc{Finish}(c_{b^\star})$ \Comment{cut at EOS / $\langle|$im\_end$|\rangle$, drop PAD}
+\end{algorithmic}
+\end{algorithm*}

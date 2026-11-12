@@ -1,0 +1,408 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+% Build: latexmk -pdf main.tex   (pdflatex + bibtex; figures in figures/, tables in tables/)
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,multirow}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Diffusion Simple Attention Networks for On-Device Tool Calling versus Constrained Autoregression},
+  pdfauthor={Emir Mete Donmez, Yigit Aydogan, Anton Kalinin}}
+% Items the authors must fill in or confirm before submission (rendered in red; see TEAM_NOTES.md)
+\newcommand{\TODO}[1]{\textcolor{red}{[TEAM: #1]}}
+
+\input{tables/macros}
+% Float placement: let floats fill more of a page (many tables and figures)
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{2}
+\setcounter{totalnumber}{5}
+\algnewcommand{\LineComment}[1]{\State \(\triangleright\) #1}
+
+% Set names and recurring notation
+\newcommand{\ges}{\texttt{gold\_\allowbreak env\_\allowbreak suite}}
+\newcommand{\hcl}{\texttt{heldout\_\allowbreak clean}}
+\newcommand{\hfr}{\texttt{heldout\_\allowbreak fresh}}
+\newcommand{\hfrr}{\texttt{heldout\_\allowbreak fresh2}}
+\newcommand{\MASK}{\textsc{[mask]}}
+\newcommand{\CI}[2]{[#1,\,#2]}
+\newcommand{\x}{$\times$}
+
+\begin{document}
+
+\title{Diffusion Simple Attention Networks for On-Device Tool Calling versus Constrained Autoregression: Prompt-Derived Constraints and Hardware-Dependent Speed}
+
+\author{%
+\IEEEauthorblockN{Emir Mete Donmez}
+\IEEEauthorblockA{\textit{Department of ...}\\\textit{University ...}\\City, Country}
+\and
+\IEEEauthorblockN{Yigit Aydogan}
+\IEEEauthorblockA{\textit{Department of ...}\\\textit{University ...}\\City, Country}
+\and
+\IEEEauthorblockN{Anton Kalinin}
+\IEEEauthorblockA{\textit{Department of ...}\\\textit{University ...}\\City, Country}
+}
+
+\maketitle
+
+\begin{abstract}
+Tiny on-device models must turn a request into a valid JSON tool call with few forward passes. Building on the Simple Attention Network (SAN), an attention-only transformer design, we adapt the 8-layer subnetwork of Needle~3, a released tool-calling SAN, from its autoregressive (AR) weights into a masked-diffusion model that writes the whole call block in one or two forwards. All 52.2M parameters are fine-tuned (2,000 AR and 16,000 diffusion steps). The decoder combines a JSON/schema automaton with prompt-derived value constraints (copy-from-query spans, schema numeric ranges), so every output parses. The value constraints help diffusion (+4.7 points in a pre-listed round-4 comparison, +2.3 post hoc on the final set) and leave AR unchanged. We compare against the same AR model under the same constraints with jump-forward decoding. In three pre-registered rounds on new test sets, diffusion never reaches the bar of 90\% of AR exact match. On the final set it scores 0.330 and 0.380 against 0.613: ratio 0.538 (95\% CI \CI{0.459}{0.619}) with one forward and 0.620 \CI{0.538}{0.702} with two. The deficit is on rows that need a call; on refusal rows we find no detectable difference. Speed depends on hardware. In our PyTorch port on an Apple GPU, where each forward has a fixed launch cost and which is slower than the CPU for both models, diffusion is 4.94\x{} and 1.92\x{} faster. On CPU the same code gives 3.23\x{} and 0.81\x, and a cost model calibrated on the 2-bit C++ engine gives 0.67\x{} and 0.13\x. The faster decoders are also much less accurate.
+\end{abstract}
+
+\begin{IEEEkeywords}
+constrained decoding, masked diffusion language models, on-device inference, simple attention networks, tool calling
+\end{IEEEkeywords}
+
+% =====================================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Phones, watches and home devices increasingly expose their functions as tools that a language model can call. A request such as ``set the living-room lights to 40\%'' must become a JSON object that names a tool and fills its arguments. Models for this job must be small and fast. Needle~3~\cite{needle3,needle3hf} is a recent example: a 20-layer Simple Attention Network (SAN) built for tool calling on small devices, whose parameters fit in a 35.3\,MB 2-bit engine file. This work builds on the SAN study of Ndubuaku et al.~\cite{ndubuaku2026san}, which removes the feed-forward layers from decoder transformers and finds that, once the freed budget is moved into attention depth, SANs nearly match standard transformers and are relatively stronger on context-grounded than on parametric-recall tasks. Needle~3 is the same team's released tool-calling SAN. We take its autoregressive (AR) weights as our starting point and ask whether a SAN can be turned into a masked-diffusion decoder that is both accurate and fast.
+
+An AR model writes such a call one token per forward pass. Masked diffusion language models~\cite{austin2021d3pm,sahoo2024mdlm,nie2025llada} can instead predict many tokens in one forward, and they are often presented as fast decoders for this reason~\cite{khanna2025mercury,wu2026fastdllm,wang2026npu}. A common argument says this should pay off on device. AR decoding of large models is limited by memory bandwidth, because each step streams all weights to produce one token~\cite{pope2023scaling,williams2009roofline}. If so, a forward over many positions costs about as much as a forward over one, and a model that fills a whole block per forward should win. Tool calls look like a good fit: they are short and highly structured, and most of their tokens are fixed by JSON syntax and the tool schema.
+
+This paper tests that argument on a real tiny model. Two points make the test harder than it looks. First, the structure that helps diffusion also helps AR. Constrained decoding~\cite{willard2023outlines,dong2025xgrammar} with \emph{jump-forward}~\cite{zheng2024sglang} appends every forced token without a model call; Needle's own engine already decodes under a grammar compiled from the tool schemas~\cite{needle3}. On our final test set jump-forward skips 75\% of the emitted tokens, so the AR model needs only 4.72 decode forwards per row. Second, whether a forward over many positions is cheap depends on the hardware and the implementation. It is not a property of the model.
+
+We therefore compare against an AR baseline that uses the same constraints, and we time both decoders in three cost regimes (Fig.~\ref{fig:overview}). In short, diffusion is faster only where forwards are expensive and positions are cheap, and on our test sets it is clearly less accurate than an AR model that uses the same constraints. Our contributions are:
+\begin{enumerate}
+\item \textbf{A diffusion SAN.} To our knowledge, this is the first masked-diffusion adaptation of a SAN, started from Needle~3's released AR weights. We report the SAN-specific problems it raised: the vocabulary has no mask token and the reused token was untrained; the engram $n$-gram memory reads \MASK{} tokens; we use a ladder subnetwork; and the block length must be predicted. All 52.2M parameters are fine-tuned, with 2,000 AR and then 16,000 diffusion steps (Sec.~\ref{sec:model}).
+\item \textbf{Grammar-safe constrained decoding with prompt-derived value constraints.} As in prior constrained diffusion decoding~\cite{suresh2025dingo,dang2026automata}, the decoder runs a dynamic program over an automaton; we do not claim that step as new. We add value languages derived from the prompt (copy-from-query spans, schema numeric ranges) for a tiny model, and top-$k$ plan reranking in one batched forward together with a learned block length. Every diffusion output parses by construction. Adding the value constraints cuts wrong values with repeated-token ``stutter'' from 72 (in 60 rows) to 5, improves diffusion and leaves AR unchanged (Sec.~\ref{sec:decoding} and~\ref{sec:res-ablation}).
+\item \textbf{A careful negative result on accuracy.} We ran five rounds; the last three each had a pre-registered test on a new set. Diffusion never reaches 90\% of the equally constrained AR. The final ratios are 0.538 ($S{=}1$) and 0.620 ($S{=}2$), where $S$ is the maximum number of block forwards per row (rows that the length head decides as refusals use none). A round-4 model, ineligible as the round-5 primary, reaches a ratio of 0.766 on the final set. The deficit is on rows that need a call (tool names, call structure, values). On refusal rows we find no detectable difference, and those decisions come mostly from the length head (Sec.~\ref{sec:results}).
+\item \textbf{A measured, hardware-dependent speed result.} Where cost per forward is flat (our launch-bound port on an Apple GPU), diffusion is faster: 4.94\x{} at $S{=}1$ and 1.92\x{} at $S{=}2$. Where cost grows with positions (CPU), it is slower: 0.67\x{} and 0.13\x{} in a cost model calibrated on the real C++ engine. The same PyTorch code drops from 1.92\x{} on the GPU to 0.81\x{} on the CPU at $S{=}2$. For this model on CPU, the bandwidth argument does not hold (Sec.~\ref{sec:res-speed},~\ref{sec:discussion}).
+\end{enumerate}
+An earlier phase of the project built on Dust~\cite{dahal2026dust}, a backpropagation-free training method; that track was negative and is reported in Appendix~\ref{app:dust}. The main text builds on the SAN study~\cite{ndubuaku2026san} and its released model Needle~3.
+
+% =====================================================================================
+\section{Background and Related Work}
+\label{sec:related}
+
+\textbf{SANs and Needle~3.} Ndubuaku et al.~\cite{ndubuaku2026san}, the paper this work builds on, define the Simple Attention Network and compare attention-only decoders with standard transformers at matched parameters, compute and depth. Removing the feed-forward layers costs 0.47 nats at matched depth, but moving the freed budget into attention depth leaves a gap of only 0.006 nats at matched parameters. QK-normalisation, not the feed-forward layers, keeps deep SANs trainable, and SANs do relatively better on context-grounded answers than on parametric recall. The study also tests a pre-registered prediction, a practice we follow. Needle~3~\cite{needle3,needle3hf}, by the same team, is a released 20-layer SAN for tool calling on tiny devices. Each block has gated grouped-query attention~\cite{ainslie2023gqa} with short causal convolutions on queries, keys and values~\cite{so2021primer}. It also has a very small Monarch-style Hadamard MLP~\cite{dao2022monarch}: 25,600 parameters per layer, against 1.8M for attention. So the block is close to, but not strictly, attention-only. Further parts are a 4-lane hyper-connection residual stream~\cite{zhu2025hyper} and, at five layers, a hashed $n$-gram memory (``engram'') that adds a value looked up from the last two or three token ids. Hashed $n$-gram lookups are also studied as conditional memory in~\cite{cheng2026engram}.
+
+\textbf{Masked and block diffusion LMs.} Discrete diffusion with an absorbing \MASK{} state~\cite{austin2021d3pm,lou2024sedd} led to masked diffusion LMs~\cite{sahoo2024mdlm,nie2025llada}. DiffuLLaMA~\cite{gong2025diffullama} and Dream~\cite{ye2025dream} adapt pretrained AR models into diffusion models and keep the AR head by predicting position $r$ from the hidden state at $r{-}1$; we use the same shift. Block diffusion~\cite{arriola2025bd3lm} and Fast-dLLM~\cite{wu2026fastdllm} add caching and parallel decoding, and Wang et al.~\cite{wang2026npu} run an 8B diffusion LM on a mobile NPU. DAEDAL~\cite{li2025daedal} lets a diffusion LM grow its output length during denoising; we instead predict the block length from the prompt. Our model is block diffusion with a single block: the prompt is causal and cached, and the tool-call block is bidirectional.
+
+\textbf{Constrained decoding.} For AR models, grammar-constrained decoding masks tokens that would leave a formal language~\cite{scholak2021picard,poesia2022synchromesh,geng2023gcd,willard2023outlines,dong2025xgrammar}. Geng et al.~\cite{geng2023gcd} let the grammar depend on the input, as our value constraints do. SGLang~\cite{zheng2024sglang} introduced \emph{jump-forward} decoding: when the grammar allows exactly one continuation, the decoder appends it without a model call. Needle's own engine decodes under a byte-level grammar compiled from the tool schemas~\cite{needle3}; our constrained AR baseline follows the same idea. For diffusion LMs, constrained decoding has been studied for context-free grammars~\cite{mundler2026cfg,zhang2026lave}, regular expressions~\cite{suresh2025dingo} and finite automata~\cite{dang2026automata}. Our plan step is the same kind of dynamic program: DINGO~\cite{suresh2025dingo} finds the most probable string of a regular language under per-position marginals, and Dang and Ermon~\cite{dang2026automata} apply automaton constraints to function calling with 7--8B diffusion LMs. We do not claim the dynamic program as new. What we add is (i)~value languages derived from the prompt (copy spans, schema ranges) for a tiny model, (ii)~top-$k$ plan reranking in one batched forward, together with a learned block length, and (iii)~an evaluation against AR that uses the same constraints and jump-forward, on accuracy and in three cost regimes.
+
+\textbf{Copy mechanisms.} Pointer and copy networks~\cite{vinyals2015pointer,gu2016copynet,see2017pointergen,wu2019trade} copy spans from the input, trie-constrained decoding restricts outputs to a set of valid strings, such as entity names in GENRE~\cite{decao2021genre}, and lexically constrained beam search forces given phrases into the output~\cite{hokamp2017gbs,post2018dba}. Our copy constraint is a hard version: a free-text argument must be a span of the user query.
+
+\textbf{Tool calling on device.} Related benchmarks, data and models include BFCL~\cite{patil2025bfcl}, xLAM~\cite{zhang2025xlam}, TinyAgent~\cite{erdogan2024tinyagent}, DroidCall~\cite{xie2025droidcall}, FunctionGemma~\cite{functiongemma2025} and Mobile Actions~\cite{mobileactions2025}. We use DroidCall as an out-of-domain set.
+
+\textbf{Inference cost.} The roofline model~\cite{williams2009roofline} separates compute-bound from bandwidth-bound kernels. Pope et al.~\cite{pope2023scaling} show that large-model AR decoding at small batch is bandwidth-bound. A third regime matters for small models in eager frameworks: \emph{launch-bound} execution, where fixed per-call overhead dominates and cost is nearly flat in the number of positions.
+
+\textbf{Zeroth-order training and Dust.} Zeroth-order methods estimate gradients from forward passes only. Examples are node perturbation~\cite{werfel2003node}, MeZO~\cite{malladi2023mezo}, QuZO for quantized models~\cite{zhou2025quzo} and evolution strategies~\cite{sarkar2026eggroll}. Dust~\cite{dahal2026dust,dustcode} pretrains transformers by perturbing activations per token. This project started from Dust. Appendix~\ref{app:dust} compares it with the straight-through estimator (STE)~\cite{bengio2013ste}, Gumbel-softmax~\cite{jang2017gumbel,maddison2017concrete}, REINFORCE~\cite{williams1992reinforce} and perturbed optimizers~\cite{berthet2020perturbed}.
+
+% =====================================================================================
+\section{Diffusion SAN}
+\label{sec:model}
+
+Figure~\ref{fig:overview} gives an overview of the model and of both decoders.
+
+\begin{figure*}[t]
+\centering
+\input{figures/overview.tex}
+\caption{Method overview. Both decoders share the prompt prefill, the grammar automaton and the prompt-derived value constraints. \emph{Diffusion SAN} (top): the length head picks the block length $L_b$ from the last prompt state, with no forward. The plan forward reads an all-\MASK{} canvas, and a grammar Viterbi search finds the best joint path and the top-$k$ plans. At $S{=}1$ the best path is the output. At $S{=}2$ the $k$ plan canvases go through one batched fill forward, which reranks them and fills their values. \emph{Constrained AR} (bottom): one forward per free token; forced runs are appended without a forward (jump-forward) and fed back as one chunk.}
+\label{fig:overview}
+\end{figure*}
+
+\subsection{Base model and subnetwork}
+We ported Needle's Flax~\cite{heek2023flax,bradbury2018jax} SAN to PyTorch~\cite{paszke2019pytorch} module by module. On a small 4-layer test configuration, its logits match Flax to about $5{\times}10^{-6}$ in fp32. The released \texttt{needle3} checkpoint (fp16 weights) loads with every tensor used. It has 20 layers, width 768, 12 query and 2 key-value heads, and a SentencePiece~\cite{kudo2018sentencepiece} vocabulary of 8,192 pieces (Table~\ref{tab:san} in the appendix). The Needle README~\cite{needle3} describes the model as a \emph{ladder}: subnetworks of fewer layers can run on their own. We use the 8-layer subnetwork of layers 0, 4, 6, 9, 11, 14, 16 and 19, the first eight layers of the ladder's bisection order. As in Flax, each layer takes its hyper-connection lane offsets from its position in the subnetwork. The subnetwork has 52.2M parameters, of which 28.3M are the two remaining engram tables. The metadata of the released checkpoint lists no ladder depths for its last training stage. We therefore treat the ``ladder'' property as a claim of the README, not as a verified fact. Before fine-tuning, the 8-layer subnetwork is weaker than the full model (zero-shot call-token accuracy 0.79 vs.\ 0.83). All 52.2M parameters are fine-tuned.
+
+The prompt holds the system text, the JSON tool schemas and the user query. The target is only the call: a JSON list of \texttt{\{"name":\ldots, "arguments":\{\ldots\}\}} objects between \texttt{<tool\_call>} markers, with \texttt{[]} for a refusal.
+
+\subsection{Masked diffusion from AR weights}
+\label{sec:adapt}
+The attention mask is causal over the prompt. Within the response block it is fully bidirectional, and the prompt never attends to the block. So the prompt is prefilled once into a key-value cache, which both decoders share. Position $r$ of the block is predicted from the hidden state at $r{-}1$, which keeps the AR head~\cite{gong2025diffullama,ye2025dream}. Training follows masked diffusion~\cite{nie2025llada,sahoo2024mdlm}. For each example we draw $t\sim U(0,1)$ and mask each eligible response position with probability $t$, giving the masked set $M$ and the partly masked block $\tilde y_t$. With prompt $x$ we minimise
+\begin{equation}
+\mathcal{L}=\mathbb{E}_{t,M}\Big[\tfrac{1}{\sum_{r\in M}w_r}\textstyle\sum_{r\in M}-w_r\log p_\theta(y_r\mid x,\tilde y_t)\Big],
+\label{eq:loss}
+\end{equation}
+where $w_r$ is a token-type weight. Round 1 used $w_r{=}1$. Later rounds down-weight padding targets (0.25 in round 2, 0.5 in rounds 3--4, 0.5 for the first four and 0.1 for later ones in round 5), and in round 5 literal and EOS targets of plan canvases count twice. Each example counts once in the batch mean, and we did not use the $1/t$ weighting. From round 3 on, the diffusion model starts from an AR fine-tune of the same subnetwork (2,000 steps), not from the base weights. In rounds 2--3, attention inside the block was annealed from causal to bidirectional over the first 300--500 steps~\cite{gong2025diffullama}.
+
+\subsection{SAN-specific issues}
+\textbf{No mask token.} Needle~3 is text-only and has no reserved \MASK{} piece. We reuse id 22 (\texttt{<imagen>}), an unused modality marker. Its embedding was never trained, and its norm is 1504.5 against a median of 665.9. In round 1 it barely moved (0.25 in $L_2$ over 500 steps), and accuracy dropped sharply whenever the left neighbour was a mask (Table~\ref{tab:san}). From round 2 on we set this row to the mean embedding direction at the median norm. In a 100-step A/B run this raised non-padding token accuracy from 0.275 to 0.340.
+
+\textbf{Engram under masks.} The engram hashes the last 2--3 token ids, so a \MASK{} creates $n$-grams that never occur in pretraining. We compared hashing the mask id as an ordinary token (\emph{hash\_mask}) with reading zero for any $n$-gram that contains a mask (\emph{zero\_masked}, which is how Flax treats the sequence start). In one 100-step pilot per mode, \emph{zero\_masked} gave a lower loss (5.08 vs.\ 5.23). We used it in every later model. This is weak evidence. Also, \emph{zero\_masked} reduces the engram signal at masked positions but does not remove it: the gate becomes 0.5, and earlier unmasked $n$-grams still enter through the value convolution. The short convolutions and the engram stay left-context only inside the block. Only attention is bidirectional.
+
+\subsection{Training layouts}
+How the target sits on the canvas matters, because inference must fix the block length before it sees any token. Rounds 3 and 5 use a \emph{contiguous} layout. It tokenises each literal run of the grammar and each value in isolation, then appends EOS and a random number of padding tokens. Round 4 uses a \emph{PAD-slot} layout, where every value gets a fixed schema-dependent width filled with padding. Each example uses one of three noise types: a \emph{plan canvas} (all positions masked), a \emph{skeleton} (literals visible, value tokens masked), or standard random masking. Round 5 adds plan canvases with and without length slack, and up-weights refusal and parallel-call rows. The training pool has 8,984 synthetic rows from our template generator over Needle's six example environments; from round 3 on, 256 of them are held out as a development split, leaving 8,728 training rows (Sec.~\ref{sec:data}). The final model went through 2,000 AR steps and then 16,000 diffusion steps at batch 8 (12,000 in round 3 and 4,000 in round 5). AdamW~\cite{loshchilov2019adamw} with linear warm-up and cosine decay was used throughout; Table~\ref{tab:hparams} in the appendix lists the settings. The round-5 checkpoint is a snapshot taken partway through a restarted cosine schedule.
+
+\subsection{Length head}
+The block length must be chosen before the plan forward. A small MLP (0.23M parameters) reads the last prompt hidden state. That state is causal, so it comes from the prefill at no extra cost. The MLP predicts a distribution over lengths and is trained jointly with the denoiser, by cross-entropy on the gold block length. We take its 0.9 quantile, clamped to $[5,127]$, as $L_b$. In round 5 it covers the gold length on 90.3\% of rows. The price is over-allocation: the mean $L_b$ is 26.3 tokens, against a mean gold length of 18.1. If $L_b$ is so short that only \texttt{[]} fits the grammar, the row is decided as a refusal with no block forward. This happens on 68 of the 300 final test rows.
+
+% =====================================================================================
+\section{Grammar-Safe Constrained Decoding}
+\label{sec:decoding}
+
+Figure~\ref{fig:overview} gives the pipeline. Appendix~\ref{app:repro} gives the diffusion decoder for one row as pseudocode (Algorithm~\ref{alg:decoder}) with its helper procedures (Algorithm~\ref{alg:helpers}).
+
+\subsection{Automaton}
+For each prompt we build a finite automaton from the tool schemas in that prompt. Its language contains \texttt{[]} or one or two calls to distinct tools. Argument keys appear in schema order, and every required key is present. Values are typed. Enumerations, constants and booleans become tries over their tokenised values. Numbers are digit strings accepted by a JSON-number automaton. Free strings are up to 16 string-safe pieces. Each literal run between two values is tokenised as one string and stored as a trie. For a fixed block length, forward-backward reachability gives, at every position, the exact set of tokens that occur in some accepted completion. A position with exactly one such token is \emph{forced} and committed for free.
+
+\subsection{Prompt-derived value constraints}
+We recover the user query from the prompt tokens; the decoders never see the gold answer. \textbf{Copy-from-query:} a free-string argument must be a contiguous span of the query, cut at word or punctuation boundaries, with case kept. Spans that start or end on a comma, semicolon or colon are dropped. Each span is tokenised in isolation, and the spans of a slot form a trie. Fields with a format, such as e-mail, stay free strings. \textbf{Numeric range:} for a numeric field with schema bounds, a digit automaton accepts exactly the integers or decimals in $[\min,\max]$ (fields without a non-negative lower bound fall back to the free number automaton). We lift it to SentencePiece number pieces. The constrained AR uses value sets built by the same functions. The only difference is that AR may also use the merged tokenisations it sees in context. Every committed token is allowed by the current mask, and every Viterbi path is an accepted path. So \emph{every diffusion output parses and satisfies every constraint by construction}. A truncated copy (Sec.~\ref{sec:plan}) is still a span of the query, so it is wrong but valid. On the environment sets the AR decoder also had zero parse failures. For AR this is an observation, not a guarantee: its output is capped at 56 tokens, and on DroidCall the cap causes parse failures on 17--19.5\% of rows.
+
+\subsection{Plan, skeleton and fill}
+\label{sec:plan}
+The \emph{plan forward} runs the block on a canvas made of \texttt{<tool\_call>} followed by $L_b{-}1$ masks. A Viterbi search~\cite{viterbi1967} over the automaton then finds
+\begin{equation}
+\hat y=\arg\max_{y\in\mathcal{A}_x\cap V^{L_b}}\ \textstyle\sum_{r=1}^{L_b}\log p_r(y_r),
+\label{eq:viterbi}
+\end{equation}
+where $\mathcal{A}_x$ is the language of the prompt's automaton, $V$ the vocabulary and $p_r$ the marginal of the plan forward at position $r$. This is a joint choice of structure and values. At $S{=}1$ this path is the output. At $S\ge2$ the path defines a \emph{skeleton}: literals stay visible, value positions are masked again, and later \emph{fill forwards} commit the most confident masked positions of the constrained Viterbi path. In the contiguous layout the plan also fixes the token length of each value. A copied span that needs more tokens than the plan gave it gets cut short. We call this \emph{truncation}.
+
+\subsection{Plan reranking}
+The Viterbi plan is often wrong in structure: a wrong tool, a missing key, or a call where a refusal is correct. At $S{=}2$ we therefore take the $k$ plans with the highest max-marginals over literal edges. The max-marginal of a literal edge at position $r$ is the score~\eqref{eq:viterbi} of the best accepted path that uses that edge at $r$; one forward-backward pass over the automaton gives all of them. The first plan is the Viterbi optimum. The others are diverse high-scoring plans found greedily, not the exact $k$ best. All $k$ skeleton canvases go through one batched fill forward. Each candidate is scored by its plan log-probability on its committed positions plus $\lambda{=}2$ times its fill log-probability, and the best one is filled and returned. Because the plan term sums over different numbers of positions per candidate, the score has a length-dependent bias. The registered primary uses $k{=}4$.
+
+\subsection{Truncation fix}
+The \emph{open} option re-masks everything after the start of one value slot and frees later lengths. It then scores the span length with an explicit end-of-value term. Open is a pre-listed secondary option. It is \emph{not} part of the registered primary decoder.
+
+\subsection{Constrained AR with jump-forward}
+The baseline is the same SAN subnetwork fine-tuned as an AR model. It decodes under the same automaton and the same value constraints, with a key-value cache. At each \emph{decision} position it takes the argmax over the allowed tokens. Forced runs are appended without a forward and fed to the cache with the next decision as one chunk~\cite{zheng2024sglang}. Needle's released engine also constrains decoding with a grammar compiled from the schemas~\cite{needle3}; our baseline adds jump-forward and the value constraints.
+
+\subsection{Cost accounting}
+For each row we count \emph{forwards}, the sequential model calls after the prefill, and \emph{positions}, the sum over forwards of batch size times block length. Forwards is the right latency unit when cost per forward is flat. Positions is the right unit when cost grows with the tokens processed. The prefill and the length head are not counted for either decoder. On the final test set, diffusion uses 0.77 forwards and 25.2 positions per row at $S{=}1$, and 1.55 forwards and 125.6 positions at $S{=}2$ (rerank $k{=}4$). The constrained AR uses 4.72 decode forwards per row.
+
+% =====================================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Data and splits}
+\label{sec:data}
+Table~\ref{tab:datasets} (appendix) lists all sets. \textbf{Training} uses a pool of 8,984 synthetic rows from a template generator over Needle's six example environments (smart home, kitchen, media player, wearable, productivity, data capture; five tools each). The targets are the generator's own calls. From round 3 on, 256 rows are held out as a development split for health checks, leaving 8,728 training rows. \textbf{Evaluation} uses one new set per pre-registered round: \hcl{} (round 3), \hfr{} (round 4) and \hfrr{} (round 5). These sets were written for this study, not produced by the template generator. \TODO{state who wrote the three test sets (the authors, or an AI assistant under the authors' supervision) and who checked them} Each has 300 rows, 50 per environment, with a fixed mix of 168 single-call, 18 two-call and 114 refusal rows. The refusal rows are missing-argument, irrelevant, negated and invalid requests. The builders validate every row against the schema and the environment's own tool code. \textbf{Overlap control:} no held-out query appears in training, and no value-masked query template is shared with training. The highest difflib similarity to any training query is 0.748 for \hfrr. None of its 122 free-text gold values occurs in a training query. About 7\% of rows in \hfr{} and \hfrr{} (20 each) have a gold value that is not a substring of the query, such as a spoken e-mail address. Eight of the \hfrr{} ones lie outside the copy+range language for both decoders and are kept in the score. \ges{} (192 rows), the environments' own acceptance suite, shares templates with training; we use it only in rounds 1--2 and as a secondary set. DroidCall~\cite{xie2025droidcall} (200 rows) is out of domain.
+
+In round 5, \hcl{} and \hfr{} were development sets. They were used to select the checkpoint and decoder, and also to monitor training and stop one training phase. Only \hfrr{} is held out for round 5.
+
+\subsection{Baselines}
+\textbf{Free AR} (rounds 1--2) is the AR fine-tune of the same 8-layer subnetwork with greedy decoding. \textbf{Constrained AR} is the same checkpoint (2,000 steps) decoded as in Sec.~\ref{sec:decoding} with jump-forward. In round 3 it uses only the grammar. From round 4 on it also uses the same copy and range constraints as diffusion. The AR checkpoint was not retrained after round 2, while the diffusion model received 16,000 more steps. This asymmetry favours diffusion.
+
+\subsection{Metric and statistics}
+A row is \emph{exact} if the predicted call set equals the gold set. The match ignores call order, casefolds strings, and treats \texttt{1} and \texttt{1.0} as equal. A refusal row is exact only if the output is \texttt{[]}. The primary quantity is the \emph{ratio} of diffusion exact to AR exact on the same rows, and the pre-registered bar is ratio $\ge0.9$ on point estimates, per $S$. We report 95\% paired percentile bootstrap intervals~\cite{efron1979bootstrap,efron1993bootstrap} (10,000 resamples, seed 0). We also report a one-sided bootstrap non-inferiority test of $d_i-0.9a_i$ (Holm-corrected over $S$~\cite{holm1979}) and a one-sided exact McNemar test~\cite{mcnemar1947}. Secondary and ablation intervals are descriptive and not corrected for multiplicity. Speed ratios are AR time divided by diffusion time, so values above 1 mean diffusion is faster. Their intervals come from a paired bootstrap over rows; timing repetitions are not resampled.
+
+\subsection{Pre-registration across five rounds}
+Rounds 1--2 were exploratory and used \ges{} (results in the note of Table~\ref{tab:main} and in Sec.~\ref{sec:res-ablation}). Rounds 3--5 each fixed a primary comparison before the test set was used: the checkpoint, the decoder, $S\in\{1,2\}$, the comparator and the bar. Round 3 wrote a plan file during training, without hashes. Round 4 wrote a read-only file with SHA-256 hashes of the data, checkpoints and code. Round 5 first fixed a selection rule. It then selected among 5 checkpoints and 6 decoders on the two development sets (600 rows), and wrote a read-only registration with 16 hashes. The winner scored 322/600 and the runner-up 320/600. All registered hashes still match. Every arm that is not in the registration is labelled as such.
+
+\subsection{Hardware and timing}
+All experiments ran on one Apple M3 Max laptop (16 CPU cores, 48\,GB) with PyTorch~\cite{paszke2019pytorch} 2.12.1 in fp32. Accuracy runs used the CPU. The speed benchmark uses 64 evenly spaced \hfrr{} rows, batch 1, and 8 layers for both models. After a warm-up pass, each row is timed 5 times with the arm order rotated; we report the mean over rows of the per-row median. Decode time runs from the end of the prefill to token ids on the host, with device synchronisation. It includes the Python grammar work of both decoders. The prefill code is identical for both and is excluded. We ran three regimes: the port on the GPU through PyTorch's MPS backend, the port on the CPU with 1 and 4 threads, and the engine cost model below. A pre-registered load rule repeated any CPU run that started with a 1-minute load average above 16. The decoded texts are the same as in the accuracy runs on 64 of 64 rows for every arm and device.
+
+\subsection{Engine calibration}
+\label{sec:engine}
+The released 2-bit C++ Needle engine (\texttt{needle3.cact}, 20 layers, 8-bit activations) exposes only a prompt-plus-completion call. We therefore timed it from outside. From the slope of time over output length we get a decode cost of $d=1.98$\,ms per token (1 thread, process CPU time). From paired differences of token-exact prompt suffixes we get the cost $C(k)$ of a forward over $k$ positions: $C(18)=20.3$\,ms (10.3 decode steps) and $C(56)=66.2$\,ms (33.5 steps). The cost model charges AR $\sum C(\text{chunk})$ over its decode chunks and charges diffusion $\sum C(\text{batch}\times L_b)$ over its forwards. This is a \emph{model}, not a measurement. The engine never ran a bidirectional block, the timings come from the 20-layer engine and are applied to the 8-layer model, and the machine was under load during calibration. Also, the cost model extrapolates linearly beyond $k{=}56$. Batched rerank rounds span 36--288 positions (median 130 over the 300 rows), and a few single blocks reach 72. Two engine measurements at $k{=}64$ and 72 lie about 1.5\% and 3\% above the extrapolated line.
+
+\input{tables/tab_main}
+
+% =====================================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Accuracy across rounds and the final pre-registered test}
+\label{sec:res-acc}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/F1_accuracy_ratio.pdf}
+\caption{Exact-match ratio of diffusion to constrained AR in the three pre-registered rounds (95\% paired bootstrap CIs). Filled markers are the registered primaries; hollow markers use the gold block length, an upper bound that is not a valid decoder. The diamond is the round-4 PAD-layout model at $S{=}2$ on \hfrr{} (not eligible as the round-5 primary). The round-3 comparator uses only the grammar; copy and range constraints on AR start in round 4. The round-4 primary is the PAD-layout checkpoint, and round 5 uses the final contiguous checkpoint.}
+\label{fig:ratio}
+\end{figure}
+
+Table~\ref{tab:main} and Fig.~\ref{fig:ratio} give the three pre-registered tests. All six primary comparisons fail the 0.9 bar. The intervals of the ratio exclude 0.9 in every case, and the paired differences favour AR with McNemar $p\le3.1{\times}10^{-8}$. On the final set \hfrr, diffusion scores 0.330 \CI{0.277}{0.383} at $S{=}1$ and 0.380 \CI{0.327}{0.433} at $S{=}2$. Constrained AR scores 0.613 \CI{0.557}{0.670}. The ratios are 0.538 \CI{0.459}{0.619} and 0.620 \CI{0.538}{0.702}. Only 11 (13) rows are solved by diffusion alone, against 96 (83) by AR alone. The non-inferiority $p$ is 1.000 at both $S$.
+
+Round 4 came closest: 0.782 \CI{0.713}{0.852} at $S{=}2$ on \hfr. Its PAD-layout model is also the best model on \hfrr{} that does not use the gold length: exact 0.470, ratio 0.766 \CI{0.684}{0.853} (Table~\ref{tab:r5arms}). It was not eligible as the round-5 primary, because round 5 tested a new contiguous checkpoint. Retraining did not help. On \hfrr, the round-3 checkpoint beats the selected round-5 checkpoint by 3.7 points \CI{0.3}{7.0}, and the round-4 model beats it by 9.0 points \CI{4.7}{13.3}. The round-5 selection margin of 2 rows out of 600 did not carry over to the test set. Moving from development to test also hurt diffusion more than AR. AR fell from 0.673 on \hfr{} to 0.613, while the selected diffusion decoder fell from 0.507 to 0.380 at $S{=}2$. The ratio fell from 0.752 to 0.620.
+
+The gap is larger on new phrasing than on familiar phrasing. On \ges, which shares templates with training, the round-4 decoder reaches a ratio of 0.905 at $S{=}2$, while on DroidCall it reaches only 0.043 (Table~\ref{tab:secondary} in Appendix~\ref{app:extra}). DroidCall is out of domain, and only 149 of its 200 targets fit our 56-token grammar. AR also does poorly there (0.235). For reference, the released 20-layer Needle~3 engine scores 0.839 on \ges{} and 0.465 on DroidCall, against 0.766 and 0.235 for our 8-layer constrained AR. This is not a like-for-like comparison: the engine has 20 layers, writes a reasoning trace before the call and applies its own confidence gate.
+
+The gold-length upper bound reaches parity: 0.633, ratio 1.033 \CI{0.925}{1.153} at $S{=}2$. However, the gold length also reveals every refusal: a row with gold \texttt{[]} gets a block that only fits \texttt{[]}. On the 186 call rows the upper bound scores 0.409 against 0.602 for AR (0.68 of AR). So even a perfect length predictor would leave a large gap on calls.
+
+\subsection{Where diffusion loses}
+\label{sec:res-errors}
+
+\input{tables/tab_r5_arms}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/F3_error_decomposition.pdf}
+\caption{The 300 \hfrr{} rows by first failing stage (round 5), with the same rule for both decoders: refusal-vs-call decision, then tool names, then the number of calls and the key set, then values. Parse failures are 0 for all three decoders.}
+\label{fig:errors}
+\end{figure}
+
+
+The deficit lies in the rows that need a call (Table~\ref{tab:r5arms}; per-category results in Table~\ref{tab:r5cat}, Appendix~\ref{app:extra}). The $S{=}2$ primary differs from AR by $-36.6$ points \CI{$-$44.6}{$-$29.0} on the 186 call rows and by $-1.8$ points \CI{$-$8.8}{5.3} on the 114 refusal rows: no detectable difference on refusals, although the interval is wide ($\pm7$ points). Both decoders decide refusal-vs-call correctly on about the same number of rows (232 vs.\ 235; Table~\ref{tab:r5errors} in Appendix~\ref{app:extra}). This similarity comes mostly from the length head, not from the bidirectional block: 55 of the 70 correct refusals at $S{=}2$ are decided with zero block forwards, and so are 13 call rows that are wrongly refused.
+
+Figure~\ref{fig:errors} shows where the call rows fail. Compared with AR, the $S{=}2$ decoder picks a wrong tool name more often (34 vs.\ 16 rows) and gets the number of calls or the key set wrong more often (24 vs.\ 2). It also has more rows where only a value is wrong (60 vs.\ 33). Two-call rows are the weakest category: 3 of 18 are exact, against 14 of 18 for AR. A likely reason is that one forward over an all-mask canvas must commit to the whole structure at once. The Viterbi plan combines per-position marginals, while a left-to-right decoder conditions each choice on the previous ones. Among wrong values, 22 are truncated strings (AR: 13), the failure mode of the contiguous layout. The PAD-slot model does not freeze value lengths in the plan, but it truncates even more strings (44).
+
+\subsection{What the constraints buy}
+\label{sec:res-ablation}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/F4_ablation_ladder.pdf}
+\caption{Paired change in exact match on \hfrr{} (percentage points, 300 rows; rows fixed/broken in parentheses; 95\% CIs). Hollow markers are steps that involve an arm that was not pre-listed. Copy/range constraints help diffusion and leave AR unchanged; a post-hoc value-refusal rule helps AR (+2.3).}
+\label{fig:ablation}
+\end{figure}
+
+Figure~\ref{fig:ablation} and Table~\ref{tab:ablation} (Appendix~\ref{app:extra}) isolate each decoder component on \hfrr. Copy and range constraints raise diffusion by 2.3 points \CI{0.7}{4.3}, fixing 7 rows and breaking none (exact one-sided sign test $p=1/128\approx0.008$). This comparison starts from an arm that was added after the test set was seen. The pre-listed round-4 comparison on \hfr{} shows a larger effect: +4.7 points \CI{2.3}{7.3} for diffusion (15 fixed, 1 broken). For the constrained AR the same constraints change nothing in either round (+0.0, 1 row fixed and 1 broken each time). The reason is the error mode they remove. Without them, the diffusion decoder writes repeated tokens inside values (``stutter''), for example \texttt{808} where the query says \texttt{80} (round 3). On \hfrr{} the plain $S{=}2$ decoder without the constraints has 72 wrong values with stutter (in 60 rows); with them it has 5, and the registered primary has 6 (Table~\ref{tab:r5errors}). The remaining cases are mostly format-constrained strings, such as e-mail addresses, that the copy constraint does not cover. AR never stutters, so it has nothing to gain from these constraints. A different post-hoc rule does help AR: refusing when a number in the request violates the schema range (\emph{value refusal}) adds 2.3 points (7 refusal rows fixed, 0 broken; Table~\ref{tab:r5arms}).
+
+Plan reranking with $k{=}4$ adds 4.3 points \CI{1.7}{7.3} (16 rows fixed, 3 broken). The truncation fix alone adds 1.3 points \CI{0.3}{2.7} (4/0). It cut truncated strings from 22 to 14 when combined with reranking, but did not remove them. Combining it with $k{=}4$ gives 0.400. That combination was a pre-listed secondary arm but not the registered primary, so 0.400 is not our headline result. More compute helps little. Going from $S{=}1$ to $S{=}2$ without reranking adds 0.7 points, and $S{=}3$ adds nothing over $S{=}2$. Going from $k{=}4$ to $k{=}8$ adds 1.7 points, but this arm was chosen after the test set was seen. The grammar was the largest single gain, but it came earlier. In round 2 on \ges, unconstrained one-forward decoding scored 0.052 with 93.8\% parse failures, and grammar-constrained decoding scored 0.255 with none (Table~\ref{tab:ablation}).
+
+\subsection{Speed by hardware regime}
+\label{sec:res-speed}
+
+\input{tables/tab_speed}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/F2_speed_hardware.pdf}
+\caption{Decode speed-up of diffusion over constrained AR (AR time / diffusion time, log scale, 64 \hfrr{} rows, 95\% paired bootstrap CIs). CPU bars: the quiet 1-thread repeat. Engine bars: calibrated cost model. The decoders differ in accuracy (AR 0.688, $S{=}1$ 0.344, $S{=}2$ 0.469 on these rows); other caveats are in Sec.~\ref{sec:res-speed}.}
+\label{fig:speed}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/F6_cost_vs_positions.pdf}
+\caption{Cost of one forward over $k$ positions. (a)~2-bit C++ engine, 20 layers, 1 thread (median and interquartile band): cost grows almost linearly in $k$, and one forward over 56 positions costs as much as 33.5 one-token decode steps (dashed: $k$ one-token steps at $d=1.98$\,ms). Shaded: $k>56$, where the cost model extrapolates linearly. (b)~Our PyTorch port on MPS, from a calibration run on development prompts (a different checkpoint; cost does not depend on the weights): a forward costs about 73--110\,ms whatever its length, so $k$ one-token steps cost $k$ times more. The benchmark itself measured 92--96\,ms per forward. Dotted line: mean block length $L_b=26.3$ in round 5.}
+\label{fig:cost}
+\end{figure}
+
+Table~\ref{tab:speed} and Fig.~\ref{fig:speed} give the pre-registered speed claims. \textbf{C1 (MPS, cost per forward flat).} Diffusion is faster: 4.94\x{} \CI{3.90}{6.11} at $S{=}1$ and 1.92\x{} \CI{1.49}{2.43} at $S{=}2$. Counting model forward time only, the speed-ups are 7.62\x{} and 3.66\x. \textbf{C2 (same port, CPU, 1 thread).} The registered C2 run started at load 33.8, above the registered threshold, so it was repeated as the rule prescribes. The first run gives 3.16\x{} \CI{2.62}{3.68} at $S{=}1$ and 0.78\x{} \CI{0.63}{0.93} at $S{=}2$; the quiet repeat gives 3.23\x{} \CI{2.62}{3.85} and 0.81\x{} \CI{0.67}{0.95}. In both runs diffusion is faster at $S{=}1$ and slower at $S{=}2$, so C2 holds only at $S{=}1$. \textbf{C3 (engine cost model, CPU, 1 thread).} Diffusion is slower: 0.67\x{} \CI{0.57}{0.79} and 0.13\x{} \CI{0.11}{0.16}. With 4 threads the engine model gives 0.97\x{} and 0.21\x. So the sign of the result depends on the hardware. The cleanest comparison uses the same code: at $S{=}2$ our PyTorch port goes from 1.92\x{} on MPS to 0.81\x{} on the CPU.
+
+Figure~\ref{fig:cost} explains the flip. On MPS a forward costs 92--96\,ms per call for every arm, whatever its length. The port is launch-bound there, so the decoder with fewer forwards wins: diffusion uses 0.75 or 1.50 forwards per row, against 5.52 for AR. On the CPU, cost per forward grows with positions. It is 23.7\,ms for an AR chunk, 40.6\,ms for an $S{=}1$ block and 72.5\,ms per $S{=}2$ forward on average; the batched rerank round alone costs about 104\,ms (an estimate). In the engine, a 56-position forward costs as much as 33.5 single-token steps. Diffusion processes 24.7 positions per row at $S{=}1$ and 123.1 at $S{=}2$, against 14.8 for AR. AR needs few positions because jump-forward feeds forced tokens in chunks and the AR output stops at its true length. The diffusion block is longer than needed (mean $L_b$ 25.9 on these rows; 26.3 against a gold length of 18.1 over all 300), and reranking multiplies its positions by about $k$.
+
+Four caveats limit these numbers. First, MPS is the \emph{slowest} device on this machine for every arm. The CPU runs AR 4\x, $S{=}1$ 2.6\x{} and $S{=}2$ 1.7\x{} faster than MPS, so C1 describes a launch-bound regime, not a deployment recommendation. AR on the CPU against diffusion on MPS gives 1.25\x{} \CI{0.96}{1.59} at $S{=}1$ and 0.48\x{} at $S{=}2$. Second, machine load inflated the Python grammar time on MPS (125.7 vs.\ 50.3\,ms per row at $S{=}2$). With the quiet CPU grammar time substituted, the MPS speed-ups would be about 6.6\x{} and 2.6\x{} (an estimate). Third, the benchmark feeds AR's forced first token as its own forward, while the accuracy runs fuse it into the prefill. This is why AR has 5.52 forwards per row here, against 4.52 on the same rows in the accuracy runs (4.72 over all 300). Without this extra forward the estimated speed-ups shrink (e.g., MPS 4.11\x/1.59\x, CPU 2.70\x/0.68\x; all in the note of Table~\ref{tab:speed}), and no pre-registered verdict changes. Fourth, the engine rows are a cost model (Sec.~\ref{sec:engine}). Finally, all speed numbers compare decoders of different accuracy.
+
+\subsection{Schema-forced tokens}
+\label{sec:res-forced}
+
+Jump-forward AR is a strong baseline because most call tokens are forced (Fig.~\ref{fig:forced} in Appendix~\ref{app:extra}). Under a static schema grammar, the call markers are fully forced. So are 74\% of JSON structure tokens, 64\% of tool-name tokens and 66\% of argument-key tokens, but only 23\% of value tokens. Over all call tokens of \hfrr, 60\% are forced. The exact share depends on the definition and the set. Using the token-level automaton on the gold targets gives 64.5--68.0\% on the environment sets and 76.7\% on DroidCall (Table~\ref{tab:datasets}). During decoding, the constrained AR skipped 75\% of its emitted tokens on \hfrr{} (with copy and range constraints) and 71\% on \ges{} (grammar only, round 2). So AR does not compete with a one-forward block decoder by spending 19 sequential forwards; it spends about 5. These forwards go to the hard decisions (tool, keys, refusal, values), which are the same decisions diffusion gets wrong.
+
+% =====================================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\textbf{Why the bandwidth argument fails here.} The argument assumes that a forward costs about the same for one position and for many, because streaming the weights dominates. For our model on the CPU this does not hold. In the 2-bit engine, cost grows almost linearly with positions (Fig.~\ref{fig:cost}a). A plausible reason is that the weights are tens of megabytes, so the work per position, rather than weight traffic, dominates; we did not measure memory traffic. Two features of our setting make it worse for diffusion. Jump-forward removes most AR forwards, and the AR output is exactly as long as needed, while the diffusion block is over-allocated and reranking replicates it. Even an ideal one-forward decoder pays for every position of its block. A roofline estimate from the engine's throughput in round 2 already put the speed-up of a one-forward, 56-token block at no more than 0.87\x.
+
+\textbf{When diffusion could win.} Diffusion wins when a forward costs about the same for a block as for one token. Our MPS port is such a regime, but because it is launch-bound, it is slower than the CPU for both models. Better candidates are accelerators where a small block fits in one pass at near-constant cost, such as mobile NPUs~\cite{wang2026npu}. Others are batched serving, where AR steps are shared across users, and larger models, where weight streaming dominates~\cite{pope2023scaling}. In each case the gain must be measured against jump-forward AR on the same hardware, and against other ways to cut sequential AR forwards such as speculative decoding~\cite{leviathan2023speculative}. It must also be set against the accuracy gap: a faster decoder that is right on 38\% of rows instead of 61\% is not a better tool caller.
+
+\textbf{Where the bottleneck is.} The oracle-length arm still reaches only 0.68 of AR on call rows. The excess of structure errors over AR (tool names and calls/keys: 58 vs.\ 18 rows) is larger than the excess of value-only errors (60 vs.\ 33). So the main bottleneck is planning the whole structure jointly from one all-mask forward. Directions we have not tested are an AR-decided skeleton with diffusion value fill, sequence-level distillation from the AR model, and plans conditioned on the first committed call.
+
+\textbf{Link to the SAN study.} Tool-call arguments are largely context-grounded, the regime where~\cite{ndubuaku2026san} finds SANs relatively strong; our copy constraint makes this grounding explicit. We did not test a non-SAN control, so we make no claim that the SAN architecture matters for our results.
+
+\textbf{Evaluating structured-output claims for diffusion LMs.} Our results suggest three practices. (i)~Compare with an AR baseline that uses the same constraints and jump-forward. Comparing with unconstrained token-by-token AR overstates the speed advantage, because most call tokens (60--77\%, depending on set and definition) are forced. (ii)~Report forwards and positions as well as wall time, and state which one drives cost on the target hardware. (iii)~Pre-register and use test sets with new phrasing. Our diffusion models looked much better on the template-shared set (ratio 0.905) and on the development sets (0.752--0.798) than on the final test set (0.620). Constraints do help diffusion: the copy and range constraints removed most stutter and never had a negative net effect. Their value for diffusion is to fix a failure mode that AR does not have. They do not close the gap.
+
+% =====================================================================================
+\section{Limitations}
+\label{sec:limitations}
+
+\textbf{Test sets.} The three test sets were written for this study, 300 rows each, over six environments of five tools. They avoid template overlap with training, but the training targets come from templates, and \ges{} shares templates with training. \textbf{Selection.} The round-5 configuration won selection by 2 of 600 development rows, and the order reversed on the test set. The development sets also guided training. Arms marked as added after the primary were chosen with the test set visible. The round-3 registration has no hashes. \textbf{Training.} Each model was trained once (one seed), and the final checkpoint is a snapshot in the middle of a restarted schedule. The AR comparator received far less training than the diffusion model. The \MASK{} and engram choices rest on single short pilots. The 5e-6 parity with Flax was measured on a small test configuration, not on Needle~3. \textbf{Refusals.} The similar refusal accuracy of the two decoders comes mostly from the length head, which uses the causal prompt state, not from diffusion. \textbf{Speed.} All timings come from one laptop, and the speed numbers compare decoders of different accuracy; the other speed caveats are listed in Sec.~\ref{sec:res-speed}. \textbf{Scope.} We study one tiny model family, with no non-SAN control, and at most two calls per row. Our conclusions may not hold for larger models or other hardware.
+
+% =====================================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We adapted a released tool-calling SAN, Needle~3, into a masked-diffusion model, and we built a grammar-safe decoder with prompt-derived value constraints. We then tested it against an equally constrained jump-forward AR baseline in three pre-registered rounds. Every diffusion output parses, and the constraints remove most value stutter. Accuracy still falls short: the final ratios are 0.538 and 0.620 of AR, and the loss is on rows that need a call. Speed depends on hardware. Diffusion is faster where a forward costs the same regardless of length (4.94\x{} and 1.92\x{} on our launch-bound GPU port). It is slower where cost grows with positions (0.81\x{} for the same code on CPU at $S{=}2$, and 0.13\x{} in the engine cost model). For tiny structured-output models, the right baseline is constrained AR with jump-forward, and the right cost unit depends on the hardware. The main open problem is joint structure planning in one forward; an AR-decided skeleton with diffusion value fill is a natural next step.
+
+\section*{Acknowledgment}
+\TODO{IEEE asks authors to disclose AI-generated content (text, code, data, figures) in the acknowledgments. Write exactly what AI assistance was used for (e.g., experiment code, test-set rows, figures, drafting of this paper) and that the authors checked it. Also name the course and instructor if wanted.}
+
+% =====================================================================================
+\appendices
+
+\section{The Dust Track}
+\label{app:dust}
+
+\input{tables/tab_datasets}
+\input{tables/tab_san}
+\input{tables/tab_hparams}
+
+\input{tables/tab_dust}
+
+The project first aimed to build on Dust~\cite{dahal2026dust,dustcode}. Dust trains a transformer without backpropagation. It adds per-token Gaussian jitter to activations, runs a population of $P$ perturbed forwards, and estimates the gradient with respect to each activation from how the loss changes with the jitter. This is node perturbation~\cite{werfel2003node}. Weight updates are formed from these activation errors and the layer inputs. Because Dust needs no derivative of the forward function, we tested whether it beats surrogate gradients on non-differentiable parts. Table~\ref{tab:dust} summarises three studies.
+
+\textbf{(a) Low-bit activations: no advantage.} With jitter applied before a quantizer, Dust estimates the gradient of the Gaussian-smoothed quantized loss. For jitter of at least half a quantization bin, the jitter acts as dither: the expected quantized output equals the input to within 1.4\%. Then Dust's expected gradient equals the STE~\cite{bengio2013ste} gradient on a noise-injected network. For smaller jitter its variance grows by a factor of $1+1/(6r^2)$, where $r$ is the jitter-to-bin ratio. The measurements agree. On a small 4-layer GPT trained on FineWeb~\cite{penedo2024fineweb} tokens from Dust's data pipeline, with 2-bit quantization, the STE gradient of the attention-output and MLP groups has cosine 0.73--0.78 with a $P{=}4096$ Dust reference estimate, while full-precision backprop has only 0.30--0.36 (over all parameter groups the ranges are 0.24--0.96 and 0.11--0.91). The variance of Dust is also costly. At $P{=}256$ it adds 0.643\,nats of validation loss at 200 steps on a full-precision network. That is more than the entire 2-bit STE gap of 0.277 (0.104 at 600 steps). Our STE runs quantize block outputs rather than a deployable activation quantizer, and they use one seed. Needle itself quantizes weights and keeps 8-bit activations, so low-bit activations were not the deployment target in any case.
+
+\textbf{(b) Hard discrete bottlenecks: correct but expensive.} An encoder picks one of $K$ codes per position by a hard argmax, and a decoder sees only the codes. With jitter on the encoder logits, Dust's estimate is the perturbed-argmax gradient of~\cite{berthet2020perturbed}, up to a known shrink factor from its centring. In a one-position toy problem, it matched finite differences of the smoothed objective (cosine 0.999--1.000). On a copy task with $K{=}32$, STE and Gumbel-ST~\cite{jang2017gumbel,maddison2017concrete} with a tuned temperature solve all seeds in 50--75 steps (150--225 forward-equivalents). Dust solves 2 or 3 of 3 seeds, at 9,100--97,125 forward-equivalents. It beats only REINFORCE~\cite{williams1992reinforce} and its compute-matched leave-one-out variant (RLOO)~\cite{kool2019rloo}.
+
+\textbf{(c) Dust for the SAN.} We wrote a Dust estimator for the full SAN, including engram, hyper-connection and gate sites. With exact site errors it reassembles the backprop gradient of all 116 tensors to a relative error of $2.6{\times}10^{-15}$ in fp64. With estimated errors it is variance-limited: on a tiny SAN, most parameter groups have cosine 0.3--0.6 with backprop at $P{=}1024$. At $P{=}256$ one step costs about 50\x{} a backprop step (9.8\,s vs.\ 0.19\,s). Since none of the three studies showed an advantage at a cost we could afford, we turned to the diffusion question in the main text.
+
+\section{Reproducibility}
+\label{app:repro}
+
+\input{algorithms/alg_decoder}
+\input{algorithms/alg_helpers}
+
+Table~\ref{tab:san} collects the SAN-specific facts of the adaptation and Table~\ref{tab:hparams} the training and decoding settings. Algorithm~\ref{alg:decoder} gives the round-5 diffusion decoder for one row and Algorithm~\ref{alg:helpers} its helper procedures.
+
+{\raggedright
+\textbf{Code and data availability.} \TODO{give the repository URL, or state that code and data are available on request}
+
+\par\smallskip\textbf{Code layout.} \texttt{experiments/san/} holds the PyTorch SAN port and the Dust-on-SAN estimator. \texttt{experiments/diffsan/} holds the diffusion adaptation (\texttt{diffusion.py}), the grammar and decoders (\texttt{constrained.py}, \texttt{r4\_decode.py}, \texttt{r5\_decode.py}), the constrained AR (\texttt{r4\_constrained\_ar.py}), the key-value cache (\texttt{kvcache.py}), training (\texttt{r3/r4/r5\_train.py}), evaluation and statistics (\texttt{evaluate.py}, \texttt{r4e\_stats.py}) and the benchmark (\texttt{r5\_bench.py}). \texttt{experiments/discrete/} holds the bottleneck benchmark. \texttt{PAPER\_NUMBERS.md} lists every number with its source file. \texttt{paper/scripts/make\_figures.py} and \texttt{make\_tables.py} recompute every figure and table from the per-row result files (133 table checks, 0 differences).
+
+The speed benchmark is \texttt{r5\_bench.py}, run on 64 rows per device, one job at a time.
+
+\par\smallskip\textbf{Environment.} Apple M3 Max (16 CPU cores, 48\,GB), Python 3.11.5, PyTorch 2.12.1, fp32. The engine was libneedle 3.3.1 through cactus-needle 3.2.4, with its thread pool fixed by interposing \texttt{hardware\_concurrency}.
+
+\par\smallskip\textbf{Hashes} (SHA-256, first 16 hex digits, as registered; \texttt{r5\_prereg.md} lists all 16):\par}
+\begin{center}\footnotesize
+\begin{tabular}{@{}ll@{}}
+\texttt{heldout\_fresh2.jsonl} & \texttt{332941df81375cb0} \\
+\texttt{ckpt/r5\_diff8\_s4000.pt} & \texttt{c6d4441e129b99be} \\
+\texttt{ckpt/r2\_ar8.pt} & \texttt{6aa660d0d5834f7b} \\
+\texttt{r5\_decode.py} & \texttt{a274aa1b4b29ad08} \\
+\texttt{r4\_decode.py} & \texttt{eeda746b8c52b786} \\
+\texttt{r4\_constrained\_ar.py} & \texttt{8a5fac6092cbd43f} \\
+\texttt{r5\_bench.py} & \texttt{97350f1bf6e00999} \\
+\end{tabular}
+\end{center}
+
+{\raggedright\noindent\textbf{Commands} (round-5 primary, run from \texttt{experiments/diffsan}; Python from the project's \texttt{.venv-torch}):\par}
+{\scriptsize
+\begin{verbatim}
+python r4_constrained_ar.py --ckpt ckpt/r2_ar8.pt \
+  --split heldout_fresh2 --cfg copy_range --threads 1 \
+  --tag r5p_car_fresh2
+python r5e_primary.py --ckpt ckpt/r5_diff8_s4000.pt \
+  --split heldout_fresh2 --threads 4 \
+  --configs S1,S2_rr4-align-l2-smix-fa \
+  --tag r5p_primary_fresh2 \
+  --ar-ref eval_r5p_car_fresh2_copy_range_SNone.json
+python r5e_primary_stats.py --out r5_primary.json \
+  --ar eval_r5p_car_fresh2_copy_range_SNone.json \
+  --diff S1=eval_r5_r5p_primary_fresh2_S1.json \
+  --diff S2=eval_r5_r5p_primary_fresh2_S2_rr4-\
+align-l2-smix-fa.json        # one file name
+# from the project root:
+python3 paper/scripts/make_figures.py
+python3 paper/scripts/make_tables.py
+\end{verbatim}
+}
+
+\section{Additional Results}
+\label{app:extra}
+
+Table~\ref{tab:datasets} describes all data sets and Fig.~\ref{fig:forced} the share of schema-forced tokens. Table~\ref{tab:secondary} gives the secondary sets for the round-3 and round-4 configurations, with the released engine as a reference. Table~\ref{tab:r5cat} breaks the round-5 result down by category, and Table~\ref{tab:r5errors} gives the error stages, stutter and truncation counts for more arms. Table~\ref{tab:ablation} lists the full decoder ablation ladder behind Fig.~\ref{fig:ablation}, together with the round-2 parse-failure rows and the round-4 effect of the value constraints.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/F5_forced_tokens.pdf}
+\caption{Share of gold call tokens on \hfrr{} that the JSON syntax and tool schema fix, by token category (static character-level grammar, without the prompt-derived value constraints), and share of the constrained AR's emitted tokens that were forced during decoding (75\%, 14.23 of 18.95 tokens per row).}
+\label{fig:forced}
+\end{figure}
+\input{tables/tab_secondary}
+\input{tables/tab_r5_categories}
+\input{tables/tab_r5_errors}
+\input{tables/tab_ablation}
+
+% =====================================================================================
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

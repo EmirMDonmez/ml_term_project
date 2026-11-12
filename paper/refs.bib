@@ -1,0 +1,697 @@
+% refs.bib -- verified bibliography for the Diffusion-SAN term paper.
+% Every entry was checked against a primary or authoritative source on 2026-10-17
+% (arXiv abstract page, ACL Anthology, PMLR, NeurIPS/ICLR/ICML/MLSys proceedings or
+% virtual pages, publisher DOI, or the release page itself). See refs_NOTES.md.
+% Style target: IEEEtran.bst (needs \usepackage{url} or hyperref for the url field).
+
+% ---------------------------------------------------------------------------
+% Base model and base paper
+% ---------------------------------------------------------------------------
+
+@misc{needle3,
+  author       = {Henry Ndubuaku and Karen Mosoyan and Jakub Mroz and Noah Cylich and Satyajit Kumar and Parkirat Sandhu and Roman Shemet and Justin H. Lee},
+  title        = {Needle: Automation Foundation Model for Tiny Devices},
+  howpublished = {Cactus Compute, Inc., GitHub repository},
+  year         = {2026},
+  url          = {https://github.com/cactus-compute/needle},
+  note         = {{Needle}~3 ({Laddered Simple Attention Network}); {Apache-2.0} license}
+}
+
+@misc{needle3hf,
+  author       = {{Cactus Compute, Inc.}},
+  title        = {{Needle}~3 Model Card},
+  howpublished = {Hugging Face model repository \texttt{Cactus-Compute/needle3}},
+  year         = {2026},
+  url          = {https://huggingface.co/Cactus-Compute/needle3}
+}
+
+@misc{ndubuaku2026san,
+  author       = {Henry Ndubuaku and Karen Mosoyan and Jakub Mroz and Noah Cylich and Satyajit Kumar and Parkirat Sandhu and Roman Shemet and Justin H. Lee},
+  title        = {A Controlled Study of Attention-Only Transformers},
+  howpublished = {arXiv preprint arXiv:2607.18363},
+  year         = {2026},
+  month        = jul,
+  eprint       = {2607.18363},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.LG},
+  url          = {https://arxiv.org/abs/2607.18363}
+}
+
+% ---------------------------------------------------------------------------
+% Dust and zeroth-order / evolution-strategy training
+% ---------------------------------------------------------------------------
+
+@misc{dahal2026dust,
+  author       = {Samip Dahal and Bishwas Mandal and Serdar G{\"u}lbahar and Akshay Vegesna},
+  title        = {Dust: Pretraining Transformers Without Backpropagation},
+  howpublished = {Q Labs Research},
+  year         = {2026},
+  month        = oct,
+  url          = {https://qlabs.sh/research/dust}
+}
+
+@misc{dustcode,
+  author       = {{Q Labs}},
+  title        = {dust: Pretraining Transformers Without Backpropagation (reference implementation)},
+  howpublished = {GitHub repository},
+  year         = {2026},
+  url          = {https://github.com/qlabs-eng/dust},
+  note         = {{MIT} License}
+}
+
+@inproceedings{sarkar2026eggroll,
+  author       = {Bidipta Sarkar and Mattie Fellows and Juan Agustin Duque and Alistair Letcher and Antonio Le{\'o}n Villares and Anya Sims and Clarisse Wibault and Dmitry Samsonov and Dylan Cope and Jarek Liesen and Kang Li and Lukas Seier and Theo Wolf and Uljad Berdica and Valentin Mohl and Alexander David Goldie and Aaron Courville and Karin Sevegnani and Shimon Whiteson and Jakob Nicolaus Foerster},
+  title        = {Evolution Strategies at the Hyperscale},
+  booktitle    = {Proc. Int. Conf. Mach. Learn. (ICML)},
+  year         = {2026},
+  note         = {arXiv:2511.16652},
+  url          = {https://arxiv.org/abs/2511.16652}
+}
+
+@inproceedings{malladi2023mezo,
+  author       = {Sadhika Malladi and Tianyu Gao and Eshaan Nichani and Alex Damian and Jason D. Lee and Danqi Chen and Sanjeev Arora},
+  title        = {Fine-Tuning Language Models with Just Forward Passes},
+  booktitle    = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume       = {36},
+  year         = {2023},
+  url          = {https://proceedings.neurips.cc/paper_files/paper/2023/hash/a627810151be4d13f907ac898ff7e948-Abstract-Conference.html}
+}
+
+@inproceedings{zhou2025quzo,
+  author       = {Jiajun Zhou and Yifan Yang and Kai Zhen and Ziyue Liu and Yequan Zhao and Ershad Banijamali and Athanasios Mouchtaris and Ngai Wong and Zheng Zhang},
+  title        = {{QuZO}: Quantized Zeroth-Order Fine-Tuning for Large Language Models},
+  booktitle    = {Proc. Conf. Empirical Methods Natural Lang. Process. (EMNLP)},
+  pages        = {5341--5359},
+  year         = {2025},
+  address      = {Suzhou, China},
+  publisher    = {Association for Computational Linguistics},
+  url          = {https://aclanthology.org/2025.emnlp-main.271/}
+}
+
+@inproceedings{werfel2003node,
+  author       = {Justin Werfel and Xiaohui Xie and H. Sebastian Seung},
+  title        = {Learning Curves for Stochastic Gradient Descent in Linear Feedforward Networks},
+  booktitle    = {Advances in Neural Information Processing Systems (NIPS)},
+  volume       = {16},
+  pages        = {1197--1204},
+  year         = {2003},
+  publisher    = {MIT Press},
+  url          = {https://proceedings.neurips.cc/paper_files/paper/2003/file/f8b932c70d0b2e6bf071729a4fa68dfc-Paper.pdf}
+}
+
+% ---------------------------------------------------------------------------
+% Gradient estimators for discrete / non-differentiable units
+% ---------------------------------------------------------------------------
+
+@misc{bengio2013ste,
+  author       = {Yoshua Bengio and Nicholas L{\'e}onard and Aaron Courville},
+  title        = {Estimating or Propagating Gradients Through Stochastic Neurons for Conditional Computation},
+  howpublished = {arXiv preprint arXiv:1308.3432},
+  year         = {2013},
+  eprint       = {1308.3432},
+  archivePrefix= {arXiv},
+  url          = {https://arxiv.org/abs/1308.3432}
+}
+
+@inproceedings{jang2017gumbel,
+  author       = {Eric Jang and Shixiang Gu and Ben Poole},
+  title        = {Categorical Reparameterization with {Gumbel}-Softmax},
+  booktitle    = {Proc. Int. Conf. Learn. Represent. (ICLR)},
+  year         = {2017},
+  url          = {https://arxiv.org/abs/1611.01144}
+}
+
+@inproceedings{maddison2017concrete,
+  author       = {Chris J. Maddison and Andriy Mnih and Yee Whye Teh},
+  title        = {The {Concrete} Distribution: A Continuous Relaxation of Discrete Random Variables},
+  booktitle    = {Proc. Int. Conf. Learn. Represent. (ICLR)},
+  year         = {2017},
+  url          = {https://arxiv.org/abs/1611.00712}
+}
+
+@article{williams1992reinforce,
+  author       = {Ronald J. Williams},
+  title        = {Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning},
+  journal      = {Machine Learning},
+  volume       = {8},
+  number       = {3--4},
+  pages        = {229--256},
+  year         = {1992},
+  doi          = {10.1007/BF00992696}
+}
+
+@inproceedings{berthet2020perturbed,
+  author       = {Quentin Berthet and Mathieu Blondel and Olivier Teboul and Marco Cuturi and Jean-Philippe Vert and Francis Bach},
+  title        = {Learning with Differentiable Perturbed Optimizers},
+  booktitle    = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume       = {33},
+  year         = {2020},
+  url          = {https://proceedings.neurips.cc/paper/2020/hash/6bb56208f672af0dd65451f869fedfd9-Abstract.html}
+}
+
+% ---------------------------------------------------------------------------
+% Quantization
+% ---------------------------------------------------------------------------
+
+@misc{ma2024bitnet,
+  author       = {Shuming Ma and Hongyu Wang and Lingxiao Ma and Lei Wang and Wenhui Wang and Shaohan Huang and Li Dong and Ruiping Wang and Jilong Xue and Furu Wei},
+  title        = {The Era of 1-bit {LLMs}: All Large Language Models are in 1.58 Bits},
+  howpublished = {arXiv preprint arXiv:2402.17764},
+  year         = {2024},
+  eprint       = {2402.17764},
+  archivePrefix= {arXiv},
+  url          = {https://arxiv.org/abs/2402.17764}
+}
+
+% ---------------------------------------------------------------------------
+% SAN building blocks (cited when describing the Needle 3 architecture)
+% ---------------------------------------------------------------------------
+
+@misc{cheng2026engram,
+  author       = {Xin Cheng and Rui Tian and Wangding Zeng and Damai Dai and Qinyu Chen and Bingxuan Wang and Zhenda Xie and Kezhao Huang and Xingkai Yu and Chengqi Deng and Shangyan Zhou and Chenggang Zhao and Zhewen Hao and Yukun Li and Han Zhang and Zhengyan Zhang and Yixu Wei and M. Y. Xu and Huishuai Zhang and Dongyan Zhao and Wenfeng Liang},
+  title        = {Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models},
+  howpublished = {arXiv preprint arXiv:2601.07372},
+  year         = {2026},
+  eprint       = {2601.07372},
+  archivePrefix= {arXiv},
+  url          = {https://arxiv.org/abs/2601.07372}
+}
+
+@inproceedings{zhu2025hyper,
+  author       = {Defa Zhu and Hongzhi Huang and Zihao Huang and Yutao Zeng and Yunyao Mao and Banggu Wu and Qiyang Min and Xun Zhou},
+  title        = {Hyper-Connections},
+  booktitle    = {Proc. Int. Conf. Learn. Represent. (ICLR)},
+  year         = {2025},
+  url          = {https://arxiv.org/abs/2409.19606}
+}
+
+@inproceedings{dao2022monarch,
+  author       = {Tri Dao and Beidi Chen and Nimit S. Sohoni and Arjun Desai and Michael Poli and Jessica Grogan and Alexander Liu and Aniruddh Rao and Atri Rudra and Christopher R{\'e}},
+  title        = {Monarch: Expressive Structured Matrices for Efficient and Accurate Training},
+  booktitle    = {Proc. Int. Conf. Mach. Learn. (ICML)},
+  series       = {Proc. Mach. Learn. Res.},
+  volume       = {162},
+  pages        = {4690--4721},
+  year         = {2022},
+  url          = {https://proceedings.mlr.press/v162/dao22a.html}
+}
+
+% ---------------------------------------------------------------------------
+% Discrete / masked diffusion language models
+% ---------------------------------------------------------------------------
+
+@inproceedings{austin2021d3pm,
+  author       = {Jacob Austin and Daniel D. Johnson and Jonathan Ho and Daniel Tarlow and Rianne van den Berg},
+  title        = {Structured Denoising Diffusion Models in Discrete State-Spaces},
+  booktitle    = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume       = {34},
+  year         = {2021},
+  url          = {https://arxiv.org/abs/2107.03006}
+}
+
+@inproceedings{lou2024sedd,
+  author       = {Aaron Lou and Chenlin Meng and Stefano Ermon},
+  title        = {Discrete Diffusion Modeling by Estimating the Ratios of the Data Distribution},
+  booktitle    = {Proc. Int. Conf. Mach. Learn. (ICML)},
+  year         = {2024},
+  url          = {https://arxiv.org/abs/2310.16834}
+}
+
+@inproceedings{sahoo2024mdlm,
+  author       = {Subham Sekhar Sahoo and Marianne Arriola and Yair Schiff and Aaron Gokaslan and Edgar Marroquin and Justin T. Chiu and Alexander Rush and Volodymyr Kuleshov},
+  title        = {Simple and Effective Masked Diffusion Language Models},
+  booktitle    = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume       = {37},
+  year         = {2024},
+  doi          = {10.52202/079017-4135},
+  url          = {https://arxiv.org/abs/2406.07524}
+}
+
+@inproceedings{nie2025llada,
+  author       = {Shen Nie and Fengqi Zhu and Zebin You and Xiaolu Zhang and Jingyang Ou and Jun Hu and Jun Zhou and Yankai Lin and Ji-Rong Wen and Chongxuan Li},
+  title        = {Large Language Diffusion Models},
+  booktitle    = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume       = {38},
+  pages        = {56354--56392},
+  year         = {2025},
+  doi          = {10.52202/085713-1689},
+  url          = {https://arxiv.org/abs/2502.09992}
+}
+
+@misc{ye2025dream,
+  author       = {Jiacheng Ye and Zhihui Xie and Lin Zheng and Jiahui Gao and Zirui Wu and Xin Jiang and Zhenguo Li and Lingpeng Kong},
+  title        = {Dream {7B}: Diffusion Large Language Models},
+  howpublished = {arXiv preprint arXiv:2508.15487},
+  year         = {2025},
+  eprint       = {2508.15487},
+  archivePrefix= {arXiv},
+  url          = {https://arxiv.org/abs/2508.15487}
+}
+
+@inproceedings{gong2025diffullama,
+  author       = {Shansan Gong and Shivam Agarwal and Yizhe Zhang and Jiacheng Ye and Lin Zheng and Mukai Li and Chenxin An and Peilin Zhao and Wei Bi and Jiawei Han and Hao Peng and Lingpeng Kong},
+  title        = {Scaling Diffusion Language Models via Adaptation from Autoregressive Models},
+  booktitle    = {Proc. Int. Conf. Learn. Represent. (ICLR)},
+  year         = {2025},
+  url          = {https://arxiv.org/abs/2410.17891}
+}
+
+@inproceedings{arriola2025bd3lm,
+  author       = {Marianne Arriola and Aaron Gokaslan and Justin T. Chiu and Zhihan Yang and Zhixuan Qi and Jiaqi Han and Subham Sekhar Sahoo and Volodymyr Kuleshov},
+  title        = {Block Diffusion: Interpolating Between Autoregressive and Diffusion Language Models},
+  booktitle    = {Proc. Int. Conf. Learn. Represent. (ICLR)},
+  year         = {2025},
+  url          = {https://arxiv.org/abs/2503.09573}
+}
+
+@inproceedings{wu2026fastdllm,
+  author       = {Chengyue Wu and Hao Zhang and Shuchen Xue and Zhijian Liu and Shizhe Diao and Ligeng Zhu and Ping Luo and Song Han and Enze Xie},
+  title        = {Fast-{dLLM}: Training-free Acceleration of Diffusion {LLM} by Enabling {KV} Cache and Parallel Decoding},
+  booktitle    = {Proc. Int. Conf. Learn. Represent. (ICLR)},
+  year         = {2026},
+  url          = {https://arxiv.org/abs/2505.22618}
+}
+
+@misc{wang2026npu,
+  author       = {Tuowei Wang and Yanfan Sun and Ju Ren},
+  title        = {Efficient On-Device Diffusion {LLM} Inference with Mobile {NPU}},
+  howpublished = {arXiv preprint arXiv:2606.13740},
+  year         = {2026},
+  month        = jun,
+  eprint       = {2606.13740},
+  archivePrefix= {arXiv},
+  url          = {https://arxiv.org/abs/2606.13740}
+}
+
+% ---------------------------------------------------------------------------
+% Constrained decoding for diffusion LMs
+% ---------------------------------------------------------------------------
+
+@inproceedings{mundler2026cfg,
+  author       = {Niels M{\"u}ndler and Jasper Dekoninck and Martin Vechev},
+  title        = {Constrained Decoding of Diffusion {LLMs} with Context-Free Grammars},
+  booktitle    = {Proc. Int. Conf. Learn. Represent. (ICLR)},
+  year         = {2026},
+  note         = {arXiv:2508.10111},
+  url          = {https://arxiv.org/abs/2508.10111}
+}
+
+@misc{dang2026automata,
+  author       = {Meihua Dang and Stefano Ermon},
+  title        = {Constrained Decoding for Diffusion Language Models via Efficient Inference over Finite Automata},
+  howpublished = {arXiv preprint arXiv:2607.07026},
+  year         = {2026},
+  month        = jul,
+  eprint       = {2607.07026},
+  archivePrefix= {arXiv},
+  url          = {https://arxiv.org/abs/2607.07026}
+}
+
+@misc{zhang2026lave,
+  author       = {Yitong Zhang and Yongmin Li and Yuetong Liu and Jia Li and Xiaoran Jia and Zherui Li and Ge Li},
+  title        = {Lookahead-then-Verify: Reliable Constrained Decoding for Diffusion {LLMs} under Context-Free Grammars},
+  howpublished = {arXiv preprint arXiv:2602.00612},
+  year         = {2026},
+  eprint       = {2602.00612},
+  archivePrefix= {arXiv},
+  url          = {https://arxiv.org/abs/2602.00612}
+}
+
+@inproceedings{suresh2025dingo,
+  author       = {Tarun Suresh and Debangshu Banerjee and Shubham Ugare and Sasa Misailovic and Gagandeep Singh},
+  title        = {{DINGO}: Constrained Inference for Diffusion {LLMs}},
+  booktitle    = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume       = {38},
+  year         = {2025},
+  url          = {https://arxiv.org/abs/2505.23061}
+}
+
+% ---------------------------------------------------------------------------
+% Constrained / structured decoding for autoregressive LMs
+% ---------------------------------------------------------------------------
+
+@inproceedings{scholak2021picard,
+  author       = {Torsten Scholak and Nathan Schucher and Dzmitry Bahdanau},
+  title        = {{PICARD}: Parsing Incrementally for Constrained Auto-Regressive Decoding from Language Models},
+  booktitle    = {Proc. Conf. Empirical Methods Natural Lang. Process. (EMNLP)},
+  pages        = {9895--9901},
+  year         = {2021},
+  publisher    = {Association for Computational Linguistics},
+  doi          = {10.18653/v1/2021.emnlp-main.779}
+}
+
+@misc{willard2023outlines,
+  author       = {Brandon T. Willard and R{\'e}mi Louf},
+  title        = {Efficient Guided Generation for Large Language Models},
+  howpublished = {arXiv preprint arXiv:2307.09702},
+  year         = {2023},
+  eprint       = {2307.09702},
+  archivePrefix= {arXiv},
+  url          = {https://arxiv.org/abs/2307.09702}
+}
+
+@inproceedings{zheng2024sglang,
+  author       = {Lianmin Zheng and Liangsheng Yin and Zhiqiang Xie and Chuyue Sun and Jeff Huang and Cody Hao Yu and Shiyi Cao and Christos Kozyrakis and Ion Stoica and Joseph E. Gonzalez and Clark Barrett and Ying Sheng},
+  title        = {{SGLang}: Efficient Execution of Structured Language Model Programs},
+  booktitle    = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume       = {37},
+  pages        = {62557--62583},
+  year         = {2024},
+  doi          = {10.52202/079017-2000}
+}
+
+@inproceedings{dong2025xgrammar,
+  author       = {Yixin Dong and Charlie F. Ruan and Yaxing Cai and Ziyi Xu and Yilong Zhao and Ruihang Lai and Tianqi Chen},
+  title        = {{XGrammar}: Flexible and Efficient Structured Generation Engine for Large Language Models},
+  booktitle    = {Proc. Mach. Learn. Syst. (MLSys)},
+  year         = {2025},
+  url          = {https://arxiv.org/abs/2411.15100}
+}
+
+@inproceedings{geng2023gcd,
+  author       = {Saibo Geng and Martin Josifoski and Maxime Peyrard and Robert West},
+  title        = {Grammar-Constrained Decoding for Structured {NLP} Tasks without Finetuning},
+  booktitle    = {Proc. Conf. Empirical Methods Natural Lang. Process. (EMNLP)},
+  pages        = {10932--10952},
+  year         = {2023},
+  address      = {Singapore},
+  publisher    = {Association for Computational Linguistics},
+  doi          = {10.18653/v1/2023.emnlp-main.674}
+}
+
+@inproceedings{poesia2022synchromesh,
+  author       = {Gabriel Poesia and Oleksandr Polozov and Vu Le and Ashish Tiwari and Gustavo Soares and Christopher Meek and Sumit Gulwani},
+  title        = {Synchromesh: Reliable Code Generation from Pre-trained Language Models},
+  booktitle    = {Proc. Int. Conf. Learn. Represent. (ICLR)},
+  year         = {2022},
+  url          = {https://arxiv.org/abs/2201.11227}
+}
+
+% ---------------------------------------------------------------------------
+% Copy mechanisms and lexically constrained decoding
+% ---------------------------------------------------------------------------
+
+@inproceedings{vinyals2015pointer,
+  author       = {Oriol Vinyals and Meire Fortunato and Navdeep Jaitly},
+  title        = {Pointer Networks},
+  booktitle    = {Advances in Neural Information Processing Systems (NIPS)},
+  volume       = {28},
+  pages        = {2692--2700},
+  year         = {2015},
+  url          = {https://arxiv.org/abs/1506.03134}
+}
+
+@inproceedings{gu2016copynet,
+  author       = {Jiatao Gu and Zhengdong Lu and Hang Li and Victor O. K. Li},
+  title        = {Incorporating Copying Mechanism in Sequence-to-Sequence Learning},
+  booktitle    = {Proc. 54th Annu. Meeting Assoc. Comput. Linguistics (ACL)},
+  pages        = {1631--1640},
+  year         = {2016},
+  address      = {Berlin, Germany},
+  doi          = {10.18653/v1/P16-1154}
+}
+
+@inproceedings{see2017pointergen,
+  author       = {Abigail See and Peter J. Liu and Christopher D. Manning},
+  title        = {Get To The Point: Summarization with Pointer-Generator Networks},
+  booktitle    = {Proc. 55th Annu. Meeting Assoc. Comput. Linguistics (ACL)},
+  pages        = {1073--1083},
+  year         = {2017},
+  address      = {Vancouver, Canada},
+  doi          = {10.18653/v1/P17-1099}
+}
+
+@inproceedings{wu2019trade,
+  author       = {Chien-Sheng Wu and Andrea Madotto and Ehsan Hosseini-Asl and Caiming Xiong and Richard Socher and Pascale Fung},
+  title        = {Transferable Multi-Domain State Generator for Task-Oriented Dialogue Systems},
+  booktitle    = {Proc. 57th Annu. Meeting Assoc. Comput. Linguistics (ACL)},
+  pages        = {808--819},
+  year         = {2019},
+  address      = {Florence, Italy},
+  doi          = {10.18653/v1/P19-1078}
+}
+
+@inproceedings{hokamp2017gbs,
+  author       = {Chris Hokamp and Qun Liu},
+  title        = {Lexically Constrained Decoding for Sequence Generation Using Grid Beam Search},
+  booktitle    = {Proc. 55th Annu. Meeting Assoc. Comput. Linguistics (ACL)},
+  pages        = {1535--1546},
+  year         = {2017},
+  address      = {Vancouver, Canada},
+  doi          = {10.18653/v1/P17-1141}
+}
+
+@inproceedings{post2018dba,
+  author       = {Matt Post and David Vilar},
+  title        = {Fast Lexically Constrained Decoding with Dynamic Beam Allocation for Neural Machine Translation},
+  booktitle    = {Proc. Conf. North Amer. Chapter Assoc. Comput. Linguistics: Human Lang. Technol. (NAACL-HLT)},
+  pages        = {1314--1324},
+  year         = {2018},
+  address      = {New Orleans, LA, USA},
+  doi          = {10.18653/v1/N18-1119}
+}
+
+% ---------------------------------------------------------------------------
+% Function calling: benchmarks, datasets, small/on-device models
+% ---------------------------------------------------------------------------
+
+@inproceedings{patil2025bfcl,
+  author       = {Shishir G. Patil and Huanzhi Mao and Fanjia Yan and Charlie Cheng-Jie Ji and Vishnu Suresh and Ion Stoica and Joseph E. Gonzalez},
+  title        = {The {Berkeley} Function Calling Leaderboard ({BFCL}): From Tool Use to Agentic Evaluation of Large Language Models},
+  booktitle    = {Proc. 42nd Int. Conf. Mach. Learn. (ICML)},
+  series       = {Proc. Mach. Learn. Res.},
+  volume       = {267},
+  pages        = {48371--48392},
+  year         = {2025},
+  url          = {https://proceedings.mlr.press/v267/patil25a.html}
+}
+
+@inproceedings{xie2025droidcall,
+  author       = {Weikai Xie and Li Zhang and Shihe Wang and Rongjie Yi and Mengwei Xu},
+  title        = {{DroidCall}: A Dataset for {LLM}-powered {Android} Intent Invocation},
+  booktitle    = {Findings Assoc. Comput. Linguistics: EMNLP 2025},
+  pages        = {9116--9134},
+  year         = {2025},
+  url          = {https://arxiv.org/abs/2412.00402}
+}
+
+@misc{functiongemma2025,
+  author       = {{Google DeepMind}},
+  title        = {{FunctionGemma} Model Card},
+  howpublished = {Google AI for Developers},
+  year         = {2025},
+  url          = {https://ai.google.dev/gemma/docs/functiongemma/model_card},
+  note         = {{270M}-parameter function-calling model built on Gemma 3 270M; announced Dec.~18, 2025, \url{https://blog.google/technology/developers/functiongemma/}}
+}
+
+@misc{mobileactions2025,
+  author       = {{Google}},
+  title        = {{Mobile Actions}: Function-Calling Dataset for On-Device {Android} Actions},
+  howpublished = {Hugging Face dataset \texttt{google/mobile-actions}},
+  year         = {2025},
+  url          = {https://huggingface.co/datasets/google/mobile-actions},
+  note         = {{CC-BY-4.0} license}
+}
+
+@inproceedings{erdogan2024tinyagent,
+  author       = {Lutfi Eren Erdogan and Nicholas Lee and Siddharth Jha and Sehoon Kim and Ryan Tabrizi and Suhong Moon and Coleman Hooper and Gopala Anumanchipalli and Kurt Keutzer and Amir Gholami},
+  title        = {{TinyAgent}: Function Calling at the Edge},
+  booktitle    = {Proc. Conf. Empirical Methods Natural Lang. Process.: System Demonstrations (EMNLP)},
+  pages        = {80--88},
+  year         = {2024},
+  doi          = {10.18653/v1/2024.emnlp-demo.9}
+}
+
+@inproceedings{zhang2025xlam,
+  author       = {Jianguo Zhang and Tian Lan and Ming Zhu and Zuxin Liu and Thai Hoang and Shirley Kokane and Weiran Yao and Juntao Tan and Zhiwei Liu and Yihao Feng and Juan Carlos Niebles and Shelby Heinecke and Huan Wang and Silvio Savarese and Caiming Xiong},
+  title        = {{xLAM}: A Family of Large Action Models to Empower {AI} Agent Systems},
+  booktitle    = {Proc. Conf. Nations Americas Chapter Assoc. Comput. Linguistics (NAACL)},
+  pages        = {11583--11597},
+  year         = {2025},
+  address      = {Albuquerque, NM, USA},
+  doi          = {10.18653/v1/2025.naacl-long.578}
+}
+
+% ---------------------------------------------------------------------------
+% Performance modelling of inference
+% ---------------------------------------------------------------------------
+
+@article{williams2009roofline,
+  author       = {Samuel Williams and Andrew Waterman and David Patterson},
+  title        = {Roofline: An Insightful Visual Performance Model for Multicore Architectures},
+  journal      = {Commun. ACM},
+  volume       = {52},
+  number       = {4},
+  pages        = {65--76},
+  year         = {2009},
+  doi          = {10.1145/1498765.1498785}
+}
+
+@inproceedings{pope2023scaling,
+  author       = {Reiner Pope and Sholto Douglas and Aakanksha Chowdhery and Jacob Devlin and James Bradbury and Jonathan Heek and Kefan Xiao and Shivani Agrawal and Jeff Dean},
+  title        = {Efficiently Scaling Transformer Inference},
+  booktitle    = {Proc. Mach. Learn. Syst. (MLSys)},
+  volume       = {5},
+  year         = {2023},
+  url          = {https://proceedings.mlsys.org/paper_files/paper/2023/hash/c4be71ab8d24cdfb45e3d06dbfca2780-Abstract-mlsys2023.html}
+}
+
+% ---------------------------------------------------------------------------
+% Data, tokenization, statistics
+% ---------------------------------------------------------------------------
+
+@inproceedings{penedo2024fineweb,
+  author       = {Guilherme Penedo and Hynek Kydl{\'i}{\v{c}}ek and Loubna Ben Allal and Anton Lozhkov and Margaret Mitchell and Colin Raffel and Leandro {Von Werra} and Thomas Wolf},
+  title        = {The {FineWeb} Datasets: Decanting the Web for the Finest Text Data at Scale},
+  booktitle    = {Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track},
+  volume       = {37},
+  year         = {2024},
+  url          = {https://arxiv.org/abs/2406.17557}
+}
+
+@inproceedings{kudo2018sentencepiece,
+  author       = {Taku Kudo and John Richardson},
+  title        = {{SentencePiece}: A Simple and Language Independent Subword Tokenizer and Detokenizer for Neural Text Processing},
+  booktitle    = {Proc. Conf. Empirical Methods Natural Lang. Process.: System Demonstrations (EMNLP)},
+  pages        = {66--71},
+  year         = {2018},
+  address      = {Brussels, Belgium},
+  doi          = {10.18653/v1/D18-2012}
+}
+
+@article{efron1979bootstrap,
+  author       = {Bradley Efron},
+  title        = {Bootstrap Methods: Another Look at the Jackknife},
+  journal      = {Ann. Statist.},
+  volume       = {7},
+  number       = {1},
+  pages        = {1--26},
+  year         = {1979},
+  doi          = {10.1214/aos/1176344552}
+}
+
+@article{mcnemar1947,
+  author       = {Quinn McNemar},
+  title        = {Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages},
+  journal      = {Psychometrika},
+  volume       = {12},
+  number       = {2},
+  pages        = {153--157},
+  year         = {1947},
+  doi          = {10.1007/BF02295996}
+}
+
+% ---------------------------------------------------------------------------
+% Added in revision 2 (review findings); checked 2026-10-17
+% ---------------------------------------------------------------------------
+
+@inproceedings{ainslie2023gqa,
+  author       = {Joshua Ainslie and James Lee-Thorp and Michiel de Jong and Yury Zemlyanskiy and Federico Lebr{\'o}n and Sumit Sanghai},
+  title        = {{GQA}: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints},
+  booktitle    = {Proc. Conf. Empirical Methods Natural Lang. Process. (EMNLP)},
+  pages        = {4895--4901},
+  year         = {2023}
+}
+
+@inproceedings{so2021primer,
+  author       = {David R. So and Wojciech Ma{\'n}ke and Hanxiao Liu and Zihang Dai and Noam Shazeer and Quoc V. Le},
+  title        = {Primer: Searching for Efficient Transformers for Language Modeling},
+  booktitle    = {Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)},
+  year         = {2021}
+}
+
+@inproceedings{loshchilov2019adamw,
+  author       = {Ilya Loshchilov and Frank Hutter},
+  title        = {Decoupled Weight Decay Regularization},
+  booktitle    = {Proc. Int. Conf. Learn. Represent. (ICLR)},
+  year         = {2019}
+}
+
+@article{holm1979,
+  author       = {Sture Holm},
+  title        = {A Simple Sequentially Rejective Multiple Test Procedure},
+  journal      = {Scandinavian J. Statist.},
+  volume       = {6},
+  number       = {2},
+  pages        = {65--70},
+  year         = {1979}
+}
+
+@book{efron1993bootstrap,
+  author       = {Bradley Efron and Robert J. Tibshirani},
+  title        = {An Introduction to the Bootstrap},
+  publisher    = {Chapman \& Hall},
+  address      = {New York, NY, USA},
+  year         = {1993}
+}
+
+@inproceedings{paszke2019pytorch,
+  author       = {Adam Paszke and Sam Gross and Francisco Massa and Adam Lerer and James Bradbury and Gregory Chanan and Trevor Killeen and Zeming Lin and Natalia Gimelshein and Luca Antiga and Alban Desmaison and Andreas K{\"o}pf and Edward Yang and Zachary DeVito and Martin Raison and Alykhan Tejani and Sasank Chilamkurthy and Benoit Steiner and Lu Fang and Junjie Bai and Soumith Chintala},
+  title        = {{PyTorch}: An Imperative Style, High-Performance Deep Learning Library},
+  booktitle    = {Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)},
+  year         = {2019}
+}
+
+@misc{bradbury2018jax,
+  author       = {James Bradbury and Roy Frostig and Peter Hawkins and Matthew James Johnson and Chris Leary and Dougal Maclaurin and George Necula and Adam Paszke and Jake VanderPlas and Skye Wanderman-Milne and Qiao Zhang},
+  title        = {{JAX}: Composable Transformations of {Python+NumPy} Programs},
+  howpublished = {GitHub repository},
+  year         = {2018},
+  url          = {https://github.com/jax-ml/jax}
+}
+
+@misc{heek2023flax,
+  author       = {Jonathan Heek and Anselm Levskaya and Avital Oliver and Marvin Ritter and Bertrand Rondepierre and Andreas Steiner and Marc van Zee},
+  title        = {{Flax}: A Neural Network Library and Ecosystem for {JAX}},
+  howpublished = {GitHub repository},
+  year         = {2023},
+  url          = {https://github.com/google/flax}
+}
+
+@article{viterbi1967,
+  author       = {Andrew J. Viterbi},
+  title        = {Error Bounds for Convolutional Codes and an Asymptotically Optimum Decoding Algorithm},
+  journal      = {IEEE Trans. Inf. Theory},
+  volume       = {13},
+  number       = {2},
+  pages        = {260--269},
+  year         = {1967}
+}
+
+@inproceedings{kool2019rloo,
+  author       = {Wouter Kool and Herke van Hoof and Max Welling},
+  title        = {Buy 4 {REINFORCE} Samples, Get a Baseline for Free!},
+  booktitle    = {Proc. ICLR Workshop Deep Reinforcement Learning Meets Structured Prediction},
+  year         = {2019}
+}
+
+@inproceedings{decao2021genre,
+  author       = {Nicola {De Cao} and Gautier Izacard and Sebastian Riedel and Fabio Petroni},
+  title        = {Autoregressive Entity Retrieval},
+  booktitle    = {Proc. Int. Conf. Learn. Represent. (ICLR)},
+  year         = {2021}
+}
+
+@misc{li2025daedal,
+  author       = {Jinsong Li and Xiaoyi Dong and Yuhang Zang and Yuhang Cao and Jiaqi Wang and Dahua Lin},
+  title        = {Beyond Fixed: Training-Free Variable-Length Denoising for Diffusion Large Language Models},
+  howpublished = {arXiv preprint arXiv:2508.00819},
+  year         = {2025},
+  url          = {https://arxiv.org/abs/2508.00819}
+}
+
+@misc{khanna2025mercury,
+  author       = {{Inception Labs} and Samar Khanna and Siddhant Kharbanda and Shufan Li and Harshit Varma and Eric Wang and Sawyer Birnbaum and Ziyang Luo and Yanis Miraoui and Akash Palrecha and Stefano Ermon and Aditya Grover and Volodymyr Kuleshov},
+  title        = {Mercury: Ultra-Fast Language Models Based on Diffusion},
+  howpublished = {arXiv preprint arXiv:2506.17298},
+  year         = {2025},
+  url          = {https://arxiv.org/abs/2506.17298}
+}
+
+@inproceedings{leviathan2023speculative,
+  author       = {Yaniv Leviathan and Matan Kalman and Yossi Matias},
+  title        = {Fast Inference from Transformers via Speculative Decoding},
+  booktitle    = {Proc. Int. Conf. Mach. Learn. (ICML)},
+  pages        = {19274--19286},
+  year         = {2023}
+}
