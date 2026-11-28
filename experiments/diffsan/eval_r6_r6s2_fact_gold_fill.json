@@ -1,0 +1,6515 @@
+{
+ "summary": {
+  "kind": "r6_eval",
+  "tag": "r6s2",
+  "arm": "fact_gold_fill",
+  "cell": [
+   "gold",
+   "fill"
+  ],
+  "split": "heldout_fresh2",
+  "n": 178,
+  "m1_ckpt": "ckpt/r5_diff8_s4000.pt",
+  "m2_heads": "ckpt/r6_m2_heads_s1000.pt",
+  "m2ptr_heads": "ckpt/r6_m2ptr_s1000.pt",
+  "m3_ckpt": "ckpt/r6_m3_s4000.pt",
+  "ar_ckpt": null,
+  "tail": 0,
+  "len_q": 0.9,
+  "exact": 0.4438202247191011,
+  "names": 1.0,
+  "parse_fail": 0.0,
+  "by_category": {
+   "parallel": [
+    0.3333333333333333,
+    18
+   ],
+   "positive": [
+    0.45625,
+    160
+   ]
+  },
+  "forwards_row": 0.7921348314606742,
+  "positions_row": 22.1123595505618,
+  "zero_forward_rows": 37,
+  "struct_acc": 1.0,
+  "stages": {
+   "structure right, a value wrong": 99,
+   "exact": 79
+  },
+  "refusal_decision": [
+   178,
+   0,
+   0
+  ],
+  "str_anatomy": {
+   "str_other": 72,
+   "num_or_other": 23,
+   "str_longer": 25,
+   "str_trunc": 24
+  },
+  "violation_rows": 0
+ },
+ "rows": [
+  {
+   "id": "heldout_fresh2_0000",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "study",
+      "action": "on"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 23,
+   "L_b": 23,
+   "structure": [
+    [
+     "control_lights",
+     [
+      "room",
+      "action"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_lights.room": 3,
+    "control_lights.action": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0001",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"off\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "off"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 21,
+   "L_b": 21,
+   "structure": [
+    [
+     "control_lights",
+     [
+      "room",
+      "action"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_lights.room": 1,
+    "control_lights.action": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0002",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"off\",\"brightness_percent\":10}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "living_room",
+      "action": "dim",
+      "brightness_percent": 10
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 29,
+   "L_b": 29,
+   "structure": [
+    [
+     "control_lights",
+     [
+      "room",
+      "action",
+      "brightness_percent"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_lights.room": 3,
+    "control_lights.action": 1,
+    "control_lights.brightness_percent": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0003",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\",\"brightness_percent\":70}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "kitchen",
+      "action": "dim",
+      "brightness_percent": 70
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 27,
+   "L_b": 27,
+   "structure": [
+    [
+     "control_lights",
+     [
+      "room",
+      "action",
+      "brightness_percent"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_lights.room": 1,
+    "control_lights.action": 1,
+    "control_lights.brightness_percent": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0004",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\",\"color\":\"green\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "living_room",
+      "action": "on",
+      "color": "green"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 28,
+   "L_b": 28,
+   "structure": [
+    [
+     "control_lights",
+     [
+      "room",
+      "action",
+      "color"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_lights.room": 3,
+    "control_lights.action": 1,
+    "control_lights.color": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0005",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\",\"color\":\"cool white\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "on",
+      "color": "cool white"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 26,
+   "L_b": 26,
+   "structure": [
+    [
+     "control_lights",
+     [
+      "room",
+      "action",
+      "color"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_lights.room": 1,
+    "control_lights.action": 1,
+    "control_lights.color": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0006",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"on\",\"color\":\"red\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "kitchen",
+      "action": "on",
+      "color": "red"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 25,
+   "L_b": 25,
+   "structure": [
+    [
+     "control_lights",
+     [
+      "room",
+      "action",
+      "color"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_lights.room": 1,
+    "control_lights.action": 1,
+    "control_lights.color": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0007",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "living_room",
+      "action": "off"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 23,
+   "L_b": 23,
+   "structure": [
+    [
+     "control_lights",
+     [
+      "room",
+      "action"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_lights.room": 3,
+    "control_lights.action": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0008",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"dim\",\"brightness_percent\":30}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "study",
+      "action": "dim",
+      "brightness_percent": 30
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 28,
+   "L_b": 28,
+   "structure": [
+    [
+     "control_lights",
+     [
+      "room",
+      "action",
+      "brightness_percent"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_lights.room": 2,
+    "control_lights.action": 1,
+    "control_lights.brightness_percent": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0009",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":23}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 23
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 18,
+   "L_b": 18,
+   "structure": [
+    [
+     "set_thermostat",
+     [
+      "temperature"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_thermostat.temperature": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0010",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":20}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 20
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 18,
+   "L_b": 18,
+   "structure": [
+    [
+     "set_thermostat",
+     [
+      "temperature"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_thermostat.temperature": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0011",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":20}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 17
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 18,
+   "L_b": 18,
+   "structure": [
+    [
+     "set_thermostat",
+     [
+      "temperature"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_thermostat.temperature": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0012",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":19}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 25
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 18,
+   "L_b": 18,
+   "structure": [
+    [
+     "set_thermostat",
+     [
+      "temperature"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_thermostat.temperature": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0013",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":21}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 21
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 18,
+   "L_b": 18,
+   "structure": [
+    [
+     "set_thermostat",
+     [
+      "temperature"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_thermostat.temperature": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0014",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\",\"speed\":\"medium\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "bedroom",
+      "action": "on",
+      "speed": "medium"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 26,
+   "L_b": 26,
+   "structure": [
+    [
+     "control_fan",
+     [
+      "room",
+      "action",
+      "speed"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_fan.room": 1,
+    "control_fan.action": 1,
+    "control_fan.speed": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0015",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"study\",\"action\":\"on\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "study",
+      "action": "off"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 23,
+   "L_b": 23,
+   "structure": [
+    [
+     "control_fan",
+     [
+      "room",
+      "action"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_fan.room": 2,
+    "control_fan.action": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0016",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"living_room\",\"action\":\"off\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "living_room",
+      "action": "off"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 24,
+   "L_b": 24,
+   "structure": [
+    [
+     "control_fan",
+     [
+      "room",
+      "action"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_fan.room": 3,
+    "control_fan.action": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0017",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "bedroom",
+      "action": "on"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 22,
+   "L_b": 22,
+   "structure": [
+    [
+     "control_fan",
+     [
+      "room",
+      "action"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_fan.room": 1,
+    "control_fan.action": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0018",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"study\",\"action\":\"on\",\"speed\":\"low\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "study",
+      "action": "on",
+      "speed": "low"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 27,
+   "L_b": 27,
+   "structure": [
+    [
+     "control_fan",
+     [
+      "room",
+      "action",
+      "speed"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_fan.room": 2,
+    "control_fan.action": 1,
+    "control_fan.speed": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0019",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"close\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "bedroom",
+      "action": "close"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 22,
+   "L_b": 22,
+   "structure": [
+    [
+     "control_blinds",
+     [
+      "room",
+      "action"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_blinds.room": 1,
+    "control_blinds.action": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0020",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"study\",\"action\":\"open\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "study",
+      "action": "open"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 23,
+   "L_b": 23,
+   "structure": [
+    [
+     "control_blinds",
+     [
+      "room",
+      "action"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_blinds.room": 2,
+    "control_blinds.action": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0021",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"living_room\",\"action\":\"close\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "kitchen",
+      "action": "close"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 24,
+   "L_b": 24,
+   "structure": [
+    [
+     "control_blinds",
+     [
+      "room",
+      "action"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_blinds.room": 3,
+    "control_blinds.action": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0022",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"living_room\",\"action\":\"close\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "living_room",
+      "action": "open"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 24,
+   "L_b": 24,
+   "structure": [
+    [
+     "control_blinds",
+     [
+      "room",
+      "action"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_blinds.room": 3,
+    "control_blinds.action": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0023",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"dock\",\"room\":\"kitchen\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start",
+      "room": "kitchen"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 25,
+   "L_b": 25,
+   "structure": [
+    [
+     "start_robot_vacuum",
+     [
+      "action",
+      "room"
+     ]
+    ]
+   ],
+   "widths": {
+    "start_robot_vacuum.action": 2,
+    "start_robot_vacuum.room": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0024",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"dock\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "stop"
+     }
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 21,
+   "structure": [
+    [
+     "start_robot_vacuum",
+     [
+      "action"
+     ]
+    ]
+   ],
+   "widths": {
+    "start_robot_vacuum.action": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0025",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"dock\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "dock"
+     }
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 21,
+   "structure": [
+    [
+     "start_robot_vacuum",
+     [
+      "action"
+     ]
+    ]
+   ],
+   "widths": {
+    "start_robot_vacuum.action": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0026",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"dock\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start"
+     }
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 21,
+   "structure": [
+    [
+     "start_robot_vacuum",
+     [
+      "action"
+     ]
+    ]
+   ],
+   "widths": {
+    "start_robot_vacuum.action": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0027",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"start\",\"room\":\"living_room\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start",
+      "room": "living_room"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 26,
+   "L_b": 26,
+   "structure": [
+    [
+     "start_robot_vacuum",
+     [
+      "action",
+      "room"
+     ]
+    ]
+   ],
+   "widths": {
+    "start_robot_vacuum.action": 1,
+    "start_robot_vacuum.room": 3
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0028",
+   "cat": "parallel",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"study\",\"action\":\"off\"}},{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"study\",\"action\":\"close\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "study",
+      "action": "off"
+     }
+    },
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "study",
+      "action": "close"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 41,
+   "L_b": 41,
+   "structure": [
+    [
+     "control_fan",
+     [
+      "room",
+      "action"
+     ]
+    ],
+    [
+     "control_blinds",
+     [
+      "room",
+      "action"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_fan.room": 2,
+    "control_fan.action": 1,
+    "control_blinds.room": 2,
+    "control_blinds.action": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0029",
+   "cat": "parallel",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"dim\",\"brightness_percent\":60}},{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":22}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "kitchen",
+      "action": "dim",
+      "brightness_percent": 60
+     }
+    },
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 22
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 40,
+   "L_b": 40,
+   "structure": [
+    [
+     "control_lights",
+     [
+      "room",
+      "action",
+      "brightness_percent"
+     ]
+    ],
+    [
+     "set_thermostat",
+     [
+      "temperature"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_lights.room": 1,
+    "control_lights.action": 1,
+    "control_lights.brightness_percent": 1,
+    "set_thermostat.temperature": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0030",
+   "cat": "parallel",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\",\"speed\":\"high\"}},{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"start\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "dock"
+     }
+    },
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "living_room",
+      "action": "on",
+      "speed": "high"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 43,
+   "L_b": 43,
+   "structure": [
+    [
+     "control_fan",
+     [
+      "room",
+      "action",
+      "speed"
+     ]
+    ],
+    [
+     "start_robot_vacuum",
+     [
+      "action"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_fan.room": 3,
+    "control_fan.action": 1,
+    "control_fan.speed": 1,
+    "start_robot_vacuum.action": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0050",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"s wedding playlist needs September by Earth\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "September by Earth, Wind & Fire"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 27,
+   "L_b": 27,
+   "structure": [
+    [
+     "play_music",
+     [
+      "query"
+     ]
+    ]
+   ],
+   "widths": {
+    "play_music.query": 11
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0051",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"the garage, play some grunge\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "grunge"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 25,
+   "L_b": 25,
+   "structure": [
+    [
+     "play_music",
+     [
+      "query"
+     ]
+    ]
+   ],
+   "widths": {
+    "play_music.query": 9
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0052",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"A Love Supreme while I cook?\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "A Love Supreme"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 27,
+   "L_b": 27,
+   "structure": [
+    [
+     "play_music",
+     [
+      "query"
+     ]
+    ]
+   ],
+   "widths": {
+    "play_music.query": 11
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0053",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"the twins are begging for Let It\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Let It Go"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 25,
+   "L_b": 25,
+   "structure": [
+    [
+     "play_music",
+     [
+      "query"
+     ]
+    ]
+   ],
+   "widths": {
+    "play_music.query": 9
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0054",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"Talking Heads, it's that kind\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Talking Heads"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 27,
+   "L_b": 27,
+   "structure": [
+    [
+     "play_music",
+     [
+      "query"
+     ]
+    ]
+   ],
+   "widths": {
+    "play_music.query": 11
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0055",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"cramming for finals, I need\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Max Richter"
+     }
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 25,
+   "structure": [
+    [
+     "play_music",
+     [
+      "query"
+     ]
+    ]
+   ],
+   "widths": {
+    "play_music.query": 9
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0056",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"Paranoid Android by Radiohead from\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Paranoid Android by Radiohead"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 27,
+   "L_b": 27,
+   "structure": [
+    [
+     "play_music",
+     [
+      "query"
+     ]
+    ]
+   ],
+   "widths": {
+    "play_music.query": 11
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0057",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"works better with Gregorian chant, play\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Gregorian chant"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 27,
+   "L_b": 27,
+   "structure": [
+    [
+     "play_music",
+     [
+      "query"
+     ]
+    ]
+   ],
+   "widths": {
+    "play_music.query": 11
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0058",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"t heard Rumours in ages, put it\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Rumours"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 27,
+   "L_b": 27,
+   "structure": [
+    [
+     "play_music",
+     [
+      "query"
+     ]
+    ]
+   ],
+   "widths": {
+    "play_music.query": 11
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0059",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"salsa night at our place, play some\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "salsa"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 26,
+   "L_b": 26,
+   "structure": [
+    [
+     "play_music",
+     [
+      "query"
+     ]
+    ]
+   ],
+   "widths": {
+    "play_music.query": 10
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0060",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"Ain't No Sunshine by Bill\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Ain't No Sunshine by Bill Withers"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 27,
+   "L_b": 27,
+   "structure": [
+    [
+     "play_music",
+     [
+      "query"
+     ]
+    ]
+   ],
+   "widths": {
+    "play_music.query": 11
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0061",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"Hozier while I\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Hozier"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 22,
+   "L_b": 22,
+   "structure": [
+    [
+     "play_music",
+     [
+      "query"
+     ]
+    ]
+   ],
+   "widths": {
+    "play_music.query": 6
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0062",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":25}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 25
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 17,
+   "L_b": 17,
+   "structure": [
+    [
+     "set_volume",
+     [
+      "level"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_volume.level": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0063",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":63}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 65
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 18,
+   "L_b": 18,
+   "structure": [
+    [
+     "set_volume",
+     [
+      "level"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_volume.level": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0064",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":86}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 85
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 18,
+   "L_b": 18,
+   "structure": [
+    [
+     "set_volume",
+     [
+      "level"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_volume.level": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0065",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":25}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 30
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 17,
+   "L_b": 17,
+   "structure": [
+    [
+     "set_volume",
+     [
+      "level"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_volume.level": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0066",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":5}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 5
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 17,
+   "L_b": 17,
+   "structure": [
+    [
+     "set_volume",
+     [
+      "level"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_volume.level": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0067",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":0}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 0
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 17,
+   "L_b": 17,
+   "structure": [
+    [
+     "set_volume",
+     [
+      "level"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_volume.level": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0068",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"pause_media\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "pause_media",
+     "arguments": {}
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 13,
+   "structure": [
+    [
+     "pause_media",
+     []
+    ]
+   ],
+   "widths": {},
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0069",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"pause_media\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "pause_media",
+     "arguments": {}
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 13,
+   "structure": [
+    [
+     "pause_media",
+     []
+    ]
+   ],
+   "widths": {},
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0070",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"pause_media\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "pause_media",
+     "arguments": {}
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 13,
+   "structure": [
+    [
+     "pause_media",
+     []
+    ]
+   ],
+   "widths": {},
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0071",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"resume_media\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "resume_media",
+     "arguments": {}
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 13,
+   "structure": [
+    [
+     "resume_media",
+     []
+    ]
+   ],
+   "widths": {},
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0072",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"resume_media\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "resume_media",
+     "arguments": {}
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 13,
+   "structure": [
+    [
+     "resume_media",
+     []
+    ]
+   ],
+   "widths": {},
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0073",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"resume_media\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "resume_media",
+     "arguments": {}
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 13,
+   "structure": [
+    [
+     "resume_media",
+     []
+    ]
+   ],
+   "widths": {},
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0074",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"skip_track\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "skip_track",
+     "arguments": {}
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 14,
+   "structure": [
+    [
+     "skip_track",
+     []
+    ]
+   ],
+   "widths": {},
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0075",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"skip_track\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "skip_track",
+     "arguments": {}
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 14,
+   "structure": [
+    [
+     "skip_track",
+     []
+    ]
+   ],
+   "widths": {},
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0076",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"skip_track\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "skip_track",
+     "arguments": {}
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 14,
+   "structure": [
+    [
+     "skip_track",
+     []
+    ]
+   ],
+   "widths": {},
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0077",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"skip_track\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "skip_track",
+     "arguments": {}
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 14,
+   "structure": [
+    [
+     "skip_track",
+     []
+    ]
+   ],
+   "widths": {},
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0078",
+   "cat": "parallel",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"to the Moon by Frank Sinatra\"}},{\"name\":\"set_volume\",\"arguments\":{\"level\":45}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Fly Me to the Moon by Frank Sinatra"
+     }
+    },
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 45
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 39,
+   "L_b": 39,
+   "structure": [
+    [
+     "play_music",
+     [
+      "query"
+     ]
+    ],
+    [
+     "set_volume",
+     [
+      "level"
+     ]
+    ]
+   ],
+   "widths": {
+    "play_music.query": 11,
+    "set_volume.level": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0079",
+   "cat": "parallel",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"pause_media\",\"arguments\":{}},{\"name\":\"set_volume\",\"arguments\":{\"level\":50}}]</tool_call>",
+   "gold": [
+    {
+     "name": "pause_media",
+     "arguments": {}
+    },
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 50
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 25,
+   "L_b": 25,
+   "structure": [
+    [
+     "pause_media",
+     []
+    ],
+    [
+     "set_volume",
+     [
+      "level"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_volume.level": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0080",
+   "cat": "parallel",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"skip_track\",\"arguments\":{}},{\"name\":\"set_volume\",\"arguments\":{\"level\":80}}]</tool_call>",
+   "gold": [
+    {
+     "name": "skip_track",
+     "arguments": {}
+    },
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 80
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 26,
+   "L_b": 26,
+   "structure": [
+    [
+     "skip_track",
+     []
+    ],
+    [
+     "set_volume",
+     [
+      "level"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_volume.level": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0100",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"for four and\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "four and a half minutes"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 21,
+   "L_b": 21,
+   "structure": [
+    [
+     "set_timer",
+     [
+      "time_human"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_timer.time_human": 3
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0101",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"fifty-two minutes\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "fifty-two minutes"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 25,
+   "L_b": 25,
+   "structure": [
+    [
+     "set_timer",
+     [
+      "time_human"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_timer.time_human": 7
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0102",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"an hour\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "an hour and 5 minutes"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 20,
+   "L_b": 20,
+   "structure": [
+    [
+     "set_timer",
+     [
+      "time_human"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_timer.time_human": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0103",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"two hours\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "two hours and ten minutes"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 21,
+   "L_b": 21,
+   "structure": [
+    [
+     "set_timer",
+     [
+      "time_human"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_timer.time_human": 3
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0104",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"five minutes\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "thirty-five minutes"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 21,
+   "L_b": 21,
+   "structure": [
+    [
+     "set_timer",
+     [
+      "time_human"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_timer.time_human": 3
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0105",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"on Wednesday\",\"date_time_human\":\"on Wednesday at\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "water the orchids",
+      "date_time_human": "Wednesday at 8am"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 30,
+   "L_b": 30,
+   "structure": [
+    [
+     "create_reminder",
+     [
+      "message",
+      "date_time_human"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_reminder.message": 3,
+    "create_reminder.date_time_human": 4
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0106",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"send the mileage log\",\"date_time_human\":\"the mileage log to\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "send the mileage log to payroll",
+      "date_time_human": "next Monday morning"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 33,
+   "L_b": 33,
+   "structure": [
+    [
+     "create_reminder",
+     [
+      "message",
+      "date_time_human"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_reminder.message": 5,
+    "create_reminder.date_time_human": 5
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0107",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"charge the drone\",\"date_time_human\":\"tonight at 9\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "charge the drone batteries",
+      "date_time_human": "tonight at 9:40"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 31,
+   "L_b": 31,
+   "structure": [
+    [
+     "create_reminder",
+     [
+      "message",
+      "date_time_human"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_reminder.message": 4,
+    "create_reminder.date_time_human": 4
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0108",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"move the car\",\"date_time_human\":\"two hours\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "move the car for street cleaning",
+      "date_time_human": "in two hours"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 29,
+   "L_b": 29,
+   "structure": [
+    [
+     "create_reminder",
+     [
+      "message",
+      "date_time_human"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_reminder.message": 3,
+    "create_reminder.date_time_human": 3
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0109",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"me to pick up the\",\"date_time_human\":\"at noon\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "pick up the passport",
+      "date_time_human": "July 14th at noon"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 31,
+   "L_b": 31,
+   "structure": [
+    [
+     "create_reminder",
+     [
+      "message",
+      "date_time_human"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_reminder.message": 5,
+    "create_reminder.date_time_human": 3
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0110",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"before the lake trip, remind me the\",\"date_time_human\":\"tomorrow to\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "renew the fishing license",
+      "date_time_human": "the day after tomorrow"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 35,
+   "L_b": 35,
+   "structure": [
+    [
+     "create_reminder",
+     [
+      "message",
+      "date_time_human"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_reminder.message": 10,
+    "create_reminder.date_time_human": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0111",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"nudge me at\",\"date_time_human\":\"6:15pm\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "call grandpa",
+      "date_time_human": "6:15pm"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 31,
+   "L_b": 31,
+   "structure": [
+    [
+     "create_reminder",
+     [
+      "message",
+      "date_time_human"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_reminder.message": 5,
+    "create_reminder.date_time_human": 3
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0112",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_calendar_event\",\"arguments\":{\"title\":\"class to\",\"start_time_human\":\"on Thursday\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "Pottery class",
+      "start_time_human": "Thursday at 6:30pm"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 30,
+   "L_b": 30,
+   "structure": [
+    [
+     "create_calendar_event",
+     [
+      "title",
+      "start_time_human"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_calendar_event.title": 2,
+    "create_calendar_event.start_time_human": 3
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0113",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_calendar_event\",\"arguments\":{\"title\":\"teacher conference goes in\",\"start_time_human\":\"October\",\"location\":\"3:45pm, held at\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "Parent-teacher conference",
+      "start_time_human": "October 30th at 3:45pm",
+      "location": "Lincoln Elementary"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 44,
+   "L_b": 44,
+   "structure": [
+    [
+     "create_calendar_event",
+     [
+      "title",
+      "start_time_human",
+      "location"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_calendar_event.title": 7,
+    "create_calendar_event.start_time_human": 3,
+    "create_calendar_event.location": 6
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0114",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_calendar_event\",\"arguments\":{\"title\":\"Dentist cleaning next Tuesday\",\"start_time_human\":\"Tuesday at 8:20am\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "Dentist cleaning",
+      "start_time_human": "next Tuesday at 8:20am"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 38,
+   "L_b": 38,
+   "structure": [
+    [
+     "create_calendar_event",
+     [
+      "title",
+      "start_time_human"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_calendar_event.title": 6,
+    "create_calendar_event.start_time_human": 7
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0115",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_calendar_event\",\"arguments\":{\"title\":\"Budget retro for\",\"start_time_human\":\"for Friday at 1\",\"location\":\"in Conference Room B\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "Budget retro",
+      "start_time_human": "Friday at 1:15pm",
+      "location": "Conference Room B"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 43,
+   "L_b": 43,
+   "structure": [
+    [
+     "create_calendar_event",
+     [
+      "title",
+      "start_time_human",
+      "location"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_calendar_event.title": 5,
+    "create_calendar_event.start_time_human": 4,
+    "create_calendar_event.location": 6
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0116",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_calendar_event\",\"arguments\":{\"title\":\"Book launch party is\",\"start_time_human\":\"on December\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "Book launch party",
+      "start_time_human": "December 2nd at 7pm"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 33,
+   "L_b": 33,
+   "structure": [
+    [
+     "create_calendar_event",
+     [
+      "title",
+      "start_time_human"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_calendar_event.title": 5,
+    "create_calendar_event.start_time_human": 3
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0117",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_calendar_event\",\"arguments\":{\"title\":\"Flu shot\",\"start_time_human\":\"shot appointment, tomorrow at 11\",\"location\":\"Greenway Pharmacy\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "Flu shot appointment",
+      "start_time_human": "tomorrow at 11:40am",
+      "location": "Greenway Pharmacy"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 45,
+   "L_b": 45,
+   "structure": [
+    [
+     "create_calendar_event",
+     [
+      "title",
+      "start_time_human",
+      "location"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_calendar_event.title": 4,
+    "create_calendar_event.start_time_human": 7,
+    "create_calendar_event.location": 6
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0118",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"add_task\",\"arguments\":{\"title\":\"do list, defrost the chest freezer\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "defrost the chest freezer"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 27,
+   "L_b": 27,
+   "structure": [
+    [
+     "add_task",
+     [
+      "title"
+     ]
+    ]
+   ],
+   "widths": {
+    "add_task.title": 10
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0119",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"add_task\",\"arguments\":{\"title\":\"dispute the roaming\",\"priority\":\"high\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "dispute the roaming charges",
+      "priority": "high"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 27,
+   "L_b": 27,
+   "structure": [
+    [
+     "add_task",
+     [
+      "title",
+      "priority"
+     ]
+    ]
+   ],
+   "widths": {
+    "add_task.title": 6,
+    "add_task.priority": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0120",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"add_task\",\"arguments\":{\"title\":\"the squeaky hinge on\",\"priority\":\"low\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "fix the squeaky hinge",
+      "priority": "low"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 30,
+   "L_b": 30,
+   "structure": [
+    [
+     "add_task",
+     [
+      "title",
+      "priority"
+     ]
+    ]
+   ],
+   "widths": {
+    "add_task.title": 9,
+    "add_task.priority": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0121",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"add_task\",\"arguments\":{\"title\":\"research summer camps\",\"priority\":\"medium\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "research summer camps",
+      "priority": "medium"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 26,
+   "L_b": 26,
+   "structure": [
+    [
+     "add_task",
+     [
+      "title",
+      "priority"
+     ]
+    ]
+   ],
+   "widths": {
+    "add_task.title": 5,
+    "add_task.priority": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0122",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"add_task\",\"arguments\":{\"title\":\"throw swap the furnace filter\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "swap the furnace filter"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 26,
+   "L_b": 26,
+   "structure": [
+    [
+     "add_task",
+     [
+      "title"
+     ]
+    ]
+   ],
+   "widths": {
+    "add_task.title": 9
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0123",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"the spare key is taped behind the mailbox\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_note",
+     "arguments": {
+      "text": "the spare key is taped behind the mailbox"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 28,
+   "L_b": 28,
+   "structure": [
+    [
+     "create_note",
+     [
+      "text"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_note.text": 12
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0124",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"Shed padlock with the text combination 18 24\",\"title\":\"padlock\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_note",
+     "arguments": {
+      "text": "combination 18 24 6",
+      "title": "Shed padlock"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 34,
+   "L_b": 34,
+   "structure": [
+    [
+     "create_note",
+     [
+      "text",
+      "title"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_note.text": 12,
+    "create_note.title": 3
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0125",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"that the landlord prefers texts over\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_note",
+     "arguments": {
+      "text": "the landlord prefers texts over calls"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 28,
+   "L_b": 28,
+   "structure": [
+    [
+     "create_note",
+     [
+      "text"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_note.text": 12
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0126",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"colors: hallway is\",\"title\":\"Paint\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_note",
+     "arguments": {
+      "text": "hallway is Sage Mist",
+      "title": "Paint colors"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 29,
+   "L_b": 29,
+   "structure": [
+    [
+     "create_note",
+     [
+      "text",
+      "title"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_note.text": 7,
+    "create_note.title": 3
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0127",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"the car was last serviced at 48,200 km\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_note",
+     "arguments": {
+      "text": "the car was last serviced at 48,200 km"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 28,
+   "L_b": 28,
+   "structure": [
+    [
+     "create_note",
+     [
+      "text"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_note.text": 12
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0128",
+   "cat": "parallel",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"eleven\"}},{\"name\":\"add_task\",\"arguments\":{\"title\":\"add order toner\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "eleven minutes"
+     }
+    },
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "order toner cartridges"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 36,
+   "L_b": 36,
+   "structure": [
+    [
+     "set_timer",
+     [
+      "time_human"
+     ]
+    ],
+    [
+     "add_task",
+     [
+      "title"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_timer.time_human": 2,
+    "add_task.title": 4
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0129",
+   "cat": "parallel",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_calendar_event\",\"arguments\":{\"title\":\"Lunch with\",\"start_time_human\":\"for Friday at\"}},{\"name\":\"add_task\",\"arguments\":{\"title\":\"confirm the restaurant to my tasks\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "Lunch with Omar",
+      "start_time_human": "Friday at 12:30pm"
+     }
+    },
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "confirm the restaurant"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 50,
+   "L_b": 50,
+   "structure": [
+    [
+     "create_calendar_event",
+     [
+      "title",
+      "start_time_human"
+     ]
+    ],
+    [
+     "add_task",
+     [
+      "title"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_calendar_event.title": 3,
+    "create_calendar_event.start_time_human": 3,
+    "add_task.title": 7
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0130",
+   "cat": "parallel",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"add_task\",\"arguments\":{\"title\":\"boiler\",\"priority\":\"high\"}},{\"name\":\"create_note\",\"arguments\":{\"text\":\"buy a\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_note",
+     "arguments": {
+      "text": "the boiler pressure should be 1.5 bar"
+     }
+    },
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "buy a pressure gauge",
+      "priority": "low"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 38,
+   "L_b": 38,
+   "structure": [
+    [
+     "add_task",
+     [
+      "title",
+      "priority"
+     ]
+    ],
+    [
+     "create_note",
+     [
+      "text"
+     ]
+    ]
+   ],
+   "widths": {
+    "add_task.title": 3,
+    "add_task.priority": 1,
+    "create_note.text": 3
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0150",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":190}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 190
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 18,
+   "L_b": 18,
+   "structure": [
+    [
+     "set_oven",
+     [
+      "temperature"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_oven.temperature": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0151",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":226}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 230
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 18,
+   "L_b": 18,
+   "structure": [
+    [
+     "set_oven",
+     [
+      "temperature"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_oven.temperature": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0152",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":140}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 140
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 18,
+   "L_b": 18,
+   "structure": [
+    [
+     "set_oven",
+     [
+      "temperature"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_oven.temperature": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0153",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":100}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 175
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 18,
+   "L_b": 18,
+   "structure": [
+    [
+     "set_oven",
+     [
+      "temperature"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_oven.temperature": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": false,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0154",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":210}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 210
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 18,
+   "L_b": 18,
+   "structure": [
+    [
+     "set_oven",
+     [
+      "temperature"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_oven.temperature": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0155",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":65}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 65
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 18,
+   "L_b": 18,
+   "structure": [
+    [
+     "set_oven",
+     [
+      "temperature"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_oven.temperature": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0156",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_coffee_maker\",\"arguments\":{\"action\":\"brew\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "brew"
+     }
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 21,
+   "structure": [
+    [
+     "control_coffee_maker",
+     [
+      "action"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_coffee_maker.action": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0157",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_coffee_maker\",\"arguments\":{\"action\":\"brew\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "brew"
+     }
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 21,
+   "structure": [
+    [
+     "control_coffee_maker",
+     [
+      "action"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_coffee_maker.action": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0158",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_coffee_maker\",\"arguments\":{\"action\":\"brew\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "stop"
+     }
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 21,
+   "structure": [
+    [
+     "control_coffee_maker",
+     [
+      "action"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_coffee_maker.action": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0159",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_coffee_maker\",\"arguments\":{\"action\":\"warm\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "warm"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 20,
+   "L_b": 20,
+   "structure": [
+    [
+     "control_coffee_maker",
+     [
+      "action"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_coffee_maker.action": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0160",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_coffee_maker\",\"arguments\":{\"action\":\"warm\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "warm"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 20,
+   "L_b": 20,
+   "structure": [
+    [
+     "control_coffee_maker",
+     [
+      "action"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_coffee_maker.action": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0161",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_dishwasher\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_dishwasher",
+     "arguments": {}
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 15,
+   "structure": [
+    [
+     "start_dishwasher",
+     []
+    ]
+   ],
+   "widths": {},
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0162",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_dishwasher\",\"arguments\":{\"cycle\":\"heavy\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_dishwasher",
+     "arguments": {
+      "cycle": "heavy"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 19,
+   "L_b": 19,
+   "structure": [
+    [
+     "start_dishwasher",
+     [
+      "cycle"
+     ]
+    ]
+   ],
+   "widths": {
+    "start_dishwasher.cycle": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0163",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_dishwasher\",\"arguments\":{\"cycle\":\"quick\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_dishwasher",
+     "arguments": {
+      "cycle": "quick"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 19,
+   "L_b": 19,
+   "structure": [
+    [
+     "start_dishwasher",
+     [
+      "cycle"
+     ]
+    ]
+   ],
+   "widths": {
+    "start_dishwasher.cycle": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0164",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_dishwasher\",\"arguments\":{\"cycle\":\"eco\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_dishwasher",
+     "arguments": {
+      "cycle": "eco"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 19,
+   "L_b": 19,
+   "structure": [
+    [
+     "start_dishwasher",
+     [
+      "cycle"
+     ]
+    ]
+   ],
+   "widths": {
+    "start_dishwasher.cycle": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0165",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_dishwasher\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_dishwasher",
+     "arguments": {}
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 15,
+   "structure": [
+    [
+     "start_dishwasher",
+     []
+    ]
+   ],
+   "widths": {},
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0166",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"paella needs 18\",\"minutes\":18}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "paella",
+      "minutes": 18
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 27,
+   "L_b": 27,
+   "structure": [
+    [
+     "set_cooking_timer",
+     [
+      "label",
+      "minutes"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_cooking_timer.label": 5,
+    "set_cooking_timer.minutes": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0167",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"blondies come out after 28 minutes\",\"minutes\":28}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "blondies",
+      "minutes": 28
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 32,
+   "L_b": 32,
+   "structure": [
+    [
+     "set_cooking_timer",
+     [
+      "label",
+      "minutes"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_cooking_timer.label": 9,
+    "set_cooking_timer.minutes": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0168",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"poached\",\"minutes\":22}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "poached pears",
+      "minutes": 22
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 24,
+   "L_b": 24,
+   "structure": [
+    [
+     "set_cooking_timer",
+     [
+      "label",
+      "minutes"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_cooking_timer.label": 2,
+    "set_cooking_timer.minutes": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0169",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"the short ribs braise for two\",\"minutes\":60}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "short ribs",
+      "minutes": 120
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 30,
+   "L_b": 30,
+   "structure": [
+    [
+     "set_cooking_timer",
+     [
+      "label",
+      "minutes"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_cooking_timer.label": 8,
+    "set_cooking_timer.minutes": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": false,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0170",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"pierogi are bobbing in the pot\",\"minutes\":9}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "pierogi",
+      "minutes": 9
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 33,
+   "L_b": 33,
+   "structure": [
+    [
+     "set_cooking_timer",
+     [
+      "label",
+      "minutes"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_cooking_timer.label": 11,
+    "set_cooking_timer.minutes": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0171",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"cook fast\",\"minutes\":3}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "gnocchi",
+      "minutes": 3
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 25,
+   "L_b": 25,
+   "structure": [
+    [
+     "set_cooking_timer",
+     [
+      "label",
+      "minutes"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_cooking_timer.label": 3,
+    "set_cooking_timer.minutes": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0172",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"set it for\",\"minutes\":8}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "chickpeas",
+      "minutes": 45
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 25,
+   "L_b": 25,
+   "structure": [
+    [
+     "set_cooking_timer",
+     [
+      "label",
+      "minutes"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_cooking_timer.label": 3,
+    "set_cooking_timer.minutes": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0173",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"focaccia bakes for 35\",\"minutes\":5}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "focaccia",
+      "minutes": 35
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 31,
+   "L_b": 31,
+   "structure": [
+    [
+     "set_cooking_timer",
+     [
+      "label",
+      "minutes"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_cooking_timer.label": 9,
+    "set_cooking_timer.minutes": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0174",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"get_appliance_status\",\"arguments\":{\"appliance\":\"oven\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "get_appliance_status",
+     "arguments": {
+      "appliance": "oven"
+     }
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 21,
+   "structure": [
+    [
+     "get_appliance_status",
+     [
+      "appliance"
+     ]
+    ]
+   ],
+   "widths": {
+    "get_appliance_status.appliance": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0175",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"get_appliance_status\",\"arguments\":{\"appliance\":\"coffee_maker\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "get_appliance_status",
+     "arguments": {
+      "appliance": "coffee_maker"
+     }
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 24,
+   "structure": [
+    [
+     "get_appliance_status",
+     [
+      "appliance"
+     ]
+    ]
+   ],
+   "widths": {
+    "get_appliance_status.appliance": 4
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0176",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"get_appliance_status\",\"arguments\":{\"appliance\":\"dishwasher\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "get_appliance_status",
+     "arguments": {
+      "appliance": "dishwasher"
+     }
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 23,
+   "structure": [
+    [
+     "get_appliance_status",
+     [
+      "appliance"
+     ]
+    ]
+   ],
+   "widths": {
+    "get_appliance_status.appliance": 3
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0177",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"get_appliance_status\",\"arguments\":{\"appliance\":\"oven\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "get_appliance_status",
+     "arguments": {
+      "appliance": "oven"
+     }
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 21,
+   "structure": [
+    [
+     "get_appliance_status",
+     [
+      "appliance"
+     ]
+    ]
+   ],
+   "widths": {
+    "get_appliance_status.appliance": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0178",
+   "cat": "parallel",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":250}},{\"name\":\"start_dishwasher\",\"arguments\":{\"cycle\":\"eco\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 200
+     }
+    },
+    {
+     "name": "start_dishwasher",
+     "arguments": {
+      "cycle": "eco"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 32,
+   "L_b": 32,
+   "structure": [
+    [
+     "set_oven",
+     [
+      "temperature"
+     ]
+    ],
+    [
+     "start_dishwasher",
+     [
+      "cycle"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_oven.temperature": 2,
+    "start_dishwasher.cycle": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0179",
+   "cat": "parallel",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_coffee_maker\",\"arguments\":{\"action\":\"brew\"}},{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"brew\",\"minutes\":7}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "brew"
+     }
+    },
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "bagels",
+      "minutes": 7
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 40,
+   "L_b": 40,
+   "structure": [
+    [
+     "control_coffee_maker",
+     [
+      "action"
+     ]
+    ],
+    [
+     "set_cooking_timer",
+     [
+      "label",
+      "minutes"
+     ]
+    ]
+   ],
+   "widths": {
+    "control_coffee_maker.action": 2,
+    "set_cooking_timer.label": 2,
+    "set_cooking_timer.minutes": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0180",
+   "cat": "parallel",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":86}},{\"name\":\"get_appliance_status\",\"arguments\":{\"appliance\":\"coffee_maker\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "get_appliance_status",
+     "arguments": {
+      "appliance": "coffee_maker"
+     }
+    },
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 150
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 37,
+   "L_b": 37,
+   "structure": [
+    [
+     "set_oven",
+     [
+      "temperature"
+     ]
+    ],
+    [
+     "get_appliance_status",
+     [
+      "appliance"
+     ]
+    ]
+   ],
+   "widths": {
+    "set_oven.temperature": 2,
+    "get_appliance_status.appliance": 4
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0200",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Maya\",\"text\":\"dinner, reply with Tacos sound great\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Maya",
+      "text": "Tacos sound great"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 35,
+   "L_b": 35,
+   "structure": [
+    [
+     "reply_to_notification",
+     [
+      "notification_match",
+      "text"
+     ]
+    ]
+   ],
+   "widths": {
+    "reply_to_notification.notification_match": 3,
+    "reply_to_notification.text": 9
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0201",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"reply: Meet you at the north\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Leo",
+      "text": "Meet you at the north entrance"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 34,
+   "L_b": 34,
+   "structure": [
+    [
+     "reply_to_notification",
+     [
+      "notification_match",
+      "text"
+     ]
+    ]
+   ],
+   "widths": {
+    "reply_to_notification.notification_match": 2,
+    "reply_to_notification.text": 9
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0202",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Cactus Team\",\"text\":\"with Pushed the fix, please review\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Cactus Team",
+      "text": "Pushed the fix, please review"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 37,
+   "L_b": 37,
+   "structure": [
+    [
+     "reply_to_notification",
+     [
+      "notification_match",
+      "text"
+     ]
+    ]
+   ],
+   "widths": {
+    "reply_to_notification.notification_match": 5,
+    "reply_to_notification.text": 9
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0203",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Dr. Patel\",\"text\":\"me: I'll bring my test results\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Dr. Patel",
+      "text": "I'll bring my test results"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 36,
+   "L_b": 36,
+   "structure": [
+    [
+     "reply_to_notification",
+     [
+      "notification_match",
+      "text"
+     ]
+    ]
+   ],
+   "widths": {
+    "reply_to_notification.notification_match": 4,
+    "reply_to_notification.text": 9
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0204",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Maya\",\"text\":\"my drill, reply No problem, swing by\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Leo",
+      "text": "No problem, swing by tonight"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 37,
+   "L_b": 37,
+   "structure": [
+    [
+     "reply_to_notification",
+     [
+      "notification_match",
+      "text"
+     ]
+    ]
+   ],
+   "widths": {
+    "reply_to_notification.notification_match": 3,
+    "reply_to_notification.text": 11
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0205",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Maya\",\"text\":\"reply Happy birthday\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Maya",
+      "text": "Happy birthday, sis!"
+     }
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 32,
+   "structure": [
+    [
+     "reply_to_notification",
+     [
+      "notification_match",
+      "text"
+     ]
+    ]
+   ],
+   "widths": {
+    "reply_to_notification.notification_match": 3,
+    "reply_to_notification.text": 6
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0206",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Cactus Team\",\"text\":\"Out sick today\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Cactus Team",
+      "text": "Out sick today"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 33,
+   "L_b": 33,
+   "structure": [
+    [
+     "reply_to_notification",
+     [
+      "notification_match",
+      "text"
+     ]
+    ]
+   ],
+   "widths": {
+    "reply_to_notification.notification_match": 5,
+    "reply_to_notification.text": 5
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0207",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Dr. Patel\",\"text\":\"Patel with Can I get the first\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Dr. Patel",
+      "text": "Can I get the first slot?"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 36,
+   "L_b": 36,
+   "structure": [
+    [
+     "reply_to_notification",
+     [
+      "notification_match",
+      "text"
+     ]
+    ]
+   ],
+   "widths": {
+    "reply_to_notification.notification_match": 4,
+    "reply_to_notification.text": 9
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0208",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"says the movie starts at 8, reply Keep\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Maya",
+      "text": "Keep a seat warm for me"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 36,
+   "L_b": 36,
+   "structure": [
+    [
+     "reply_to_notification",
+     [
+      "notification_match",
+      "text"
+     ]
+    ]
+   ],
+   "widths": {
+    "reply_to_notification.notification_match": 2,
+    "reply_to_notification.text": 11
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0209",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Maya\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Maya"
+     }
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 22,
+   "structure": [
+    [
+     "dismiss_notification",
+     [
+      "notification_match"
+     ]
+    ]
+   ],
+   "widths": {
+    "dismiss_notification.notification_match": 3
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0210",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Cactus Team\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Cactus Team"
+     }
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 24,
+   "structure": [
+    [
+     "dismiss_notification",
+     [
+      "notification_match"
+     ]
+    ]
+   ],
+   "widths": {
+    "dismiss_notification.notification_match": 5
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0211",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Dr. Patel\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Dr. Patel"
+     }
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 23,
+   "structure": [
+    [
+     "dismiss_notification",
+     [
+      "notification_match"
+     ]
+    ]
+   ],
+   "widths": {
+    "dismiss_notification.notification_match": 4
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0212",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Leo\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Leo"
+     }
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 21,
+   "structure": [
+    [
+     "dismiss_notification",
+     [
+      "notification_match"
+     ]
+    ]
+   ],
+   "widths": {
+    "dismiss_notification.notification_match": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0213",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Cactus Team\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Cactus Team"
+     }
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 24,
+   "structure": [
+    [
+     "dismiss_notification",
+     [
+      "notification_match"
+     ]
+    ]
+   ],
+   "widths": {
+    "dismiss_notification.notification_match": 5
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0214",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"swimming\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "swimming"
+     }
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 22,
+   "structure": [
+    [
+     "start_workout",
+     [
+      "workout_type"
+     ]
+    ]
+   ],
+   "widths": {
+    "start_workout.workout_type": 4
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0215",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"cycling\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "cycling"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 19,
+   "L_b": 19,
+   "structure": [
+    [
+     "start_workout",
+     [
+      "workout_type"
+     ]
+    ]
+   ],
+   "widths": {
+    "start_workout.workout_type": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0216",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "running"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 19,
+   "L_b": 19,
+   "structure": [
+    [
+     "start_workout",
+     [
+      "workout_type"
+     ]
+    ]
+   ],
+   "widths": {
+    "start_workout.workout_type": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0217",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"yoga\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "yoga"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 20,
+   "L_b": 20,
+   "structure": [
+    [
+     "start_workout",
+     [
+      "workout_type"
+     ]
+    ]
+   ],
+   "widths": {
+    "start_workout.workout_type": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0218",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"strength\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "strength"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 20,
+   "L_b": 20,
+   "structure": [
+    [
+     "start_workout",
+     [
+      "workout_type"
+     ]
+    ]
+   ],
+   "widths": {
+    "start_workout.workout_type": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0219",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"walking\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "walking"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 19,
+   "L_b": 19,
+   "structure": [
+    [
+     "start_workout",
+     [
+      "workout_type"
+     ]
+    ]
+   ],
+   "widths": {
+    "start_workout.workout_type": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0220",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"cycling\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "cycling"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 19,
+   "L_b": 19,
+   "structure": [
+    [
+     "start_workout",
+     [
+      "workout_type"
+     ]
+    ]
+   ],
+   "widths": {
+    "start_workout.workout_type": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0221",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "running"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 19,
+   "L_b": 19,
+   "structure": [
+    [
+     "start_workout",
+     [
+      "workout_type"
+     ]
+    ]
+   ],
+   "widths": {
+    "start_workout.workout_type": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0222",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"end_workout\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "end_workout",
+     "arguments": {}
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 13,
+   "structure": [
+    [
+     "end_workout",
+     []
+    ]
+   ],
+   "widths": {},
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0223",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"end_workout\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "end_workout",
+     "arguments": {}
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 13,
+   "structure": [
+    [
+     "end_workout",
+     []
+    ]
+   ],
+   "widths": {},
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0224",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"end_workout\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "end_workout",
+     "arguments": {}
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 13,
+   "structure": [
+    [
+     "end_workout",
+     []
+    ]
+   ],
+   "widths": {},
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0225",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"find_my_phone\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "find_my_phone",
+     "arguments": {}
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 15,
+   "structure": [
+    [
+     "find_my_phone",
+     []
+    ]
+   ],
+   "widths": {},
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0226",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"find_my_phone\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "find_my_phone",
+     "arguments": {}
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 15,
+   "structure": [
+    [
+     "find_my_phone",
+     []
+    ]
+   ],
+   "widths": {},
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0227",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"find_my_phone\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "find_my_phone",
+     "arguments": {}
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 15,
+   "structure": [
+    [
+     "find_my_phone",
+     []
+    ]
+   ],
+   "widths": {},
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0228",
+   "cat": "parallel",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Maya\",\"text\":\"Five minutes\"}},{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Maya\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Leo",
+      "text": "Five minutes out"
+     }
+    },
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Maya"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 46,
+   "L_b": 46,
+   "structure": [
+    [
+     "reply_to_notification",
+     [
+      "notification_match",
+      "text"
+     ]
+    ],
+    [
+     "dismiss_notification",
+     [
+      "notification_match"
+     ]
+    ]
+   ],
+   "widths": {
+    "reply_to_notification.notification_match": 3,
+    "reply_to_notification.text": 3,
+    "dismiss_notification.notification_match": 3
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0229",
+   "cat": "parallel",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"end_workout\",\"arguments\":{}},{\"name\":\"find_my_phone\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "end_workout",
+     "arguments": {}
+    },
+    {
+     "name": "find_my_phone",
+     "arguments": {}
+    }
+   ],
+   "forwards": 0,
+   "positions": 0,
+   "L_b": 23,
+   "structure": [
+    [
+     "end_workout",
+     []
+    ],
+    [
+     "find_my_phone",
+     []
+    ]
+   ],
+   "widths": {},
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0230",
+   "cat": "parallel",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Dr. Patel\"}},{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"yoga\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "yoga"
+     }
+    },
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Dr. Patel"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 38,
+   "L_b": 38,
+   "structure": [
+    [
+     "dismiss_notification",
+     [
+      "notification_match"
+     ]
+    ],
+    [
+     "start_workout",
+     [
+      "workout_type"
+     ]
+    ]
+   ],
+   "widths": {
+    "dismiss_notification.notification_match": 4,
+    "start_workout.workout_type": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0250",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Adeyemi to contacts\",\"email\":\"lulufemiiiiiototot\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Olufemi Adeyemi",
+      "email": "olufemi@adeyemi.ng"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 38,
+   "L_b": 38,
+   "structure": [
+    [
+     "create_contact",
+     [
+      "name",
+      "email"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_contact.name": 7,
+    "create_contact.email": 12
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": false,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0255",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"email beatrix dot\",\"email\":\"beatx d lotown\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Beatrix Lindqvist",
+      "email": "beatrix.lind@nordmail.se"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 33,
+   "L_b": 33,
+   "structure": [
+    [
+     "create_contact",
+     [
+      "name",
+      "email"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_contact.name": 7,
+    "create_contact.email": 7
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": false,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0257",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Sanjay\",\"phone\":\"with phone 020 7946\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Sanjay Mehta",
+      "phone": "020 7946 0381"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 32,
+   "L_b": 32,
+   "structure": [
+    [
+     "create_contact",
+     [
+      "name",
+      "phone"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_contact.name": 4,
+    "create_contact.phone": 9
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0259",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"poczta dot\",\"email\":\"tomaszunoreoreronototototot\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Tomasz Wrona",
+      "email": "tomasz_wrona@poczta.pl"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 37,
+   "L_b": 37,
+   "structure": [
+    [
+     "create_contact",
+     [
+      "name",
+      "email"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_contact.name": 6,
+    "create_contact.email": 12
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": false,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0262",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"aiko.m@\",\"email\":\"aikom...\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Aiko Matsuda",
+      "email": "aiko.m@kumo.jp"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 32,
+   "L_b": 32,
+   "structure": [
+    [
+     "create_contact",
+     [
+      "name",
+      "email"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_contact.name": 6,
+    "create_contact.email": 7
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0263",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Fergus MacLeod\",\"email\":\"fergusfododotttttt\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Fergus MacLeod",
+      "email": "fergus@macleodtax.co"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 37,
+   "L_b": 37,
+   "structure": [
+    [
+     "create_contact",
+     [
+      "name",
+      "email"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_contact.name": 6,
+    "create_contact.email": 12
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": false,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0264",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":422.75,\"category\":\"transport\",\"merchant\":\"Chevron for\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 42.75,
+      "category": "transport",
+      "merchant": "Chevron"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 31,
+   "L_b": 31,
+   "structure": [
+    [
+     "log_expense",
+     [
+      "amount",
+      "category",
+      "merchant"
+     ]
+    ]
+   ],
+   "widths": {
+    "log_expense.amount": 3,
+    "log_expense.category": 1,
+    "log_expense.merchant": 4
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0265",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":966,\"category\":\"utilities\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 96.2,
+      "category": "utilities"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 25,
+   "L_b": 25,
+   "structure": [
+    [
+     "log_expense",
+     [
+      "amount",
+      "category"
+     ]
+    ]
+   ],
+   "widths": {
+    "log_expense.amount": 3,
+    "log_expense.category": 3
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0266",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":31111,\"category\":\"groceries\",\"merchant\":\"groceries\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 31,
+      "category": "groceries",
+      "merchant": "Wegmans"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 34,
+   "L_b": 34,
+   "structure": [
+    [
+     "log_expense",
+     [
+      "amount",
+      "category",
+      "merchant"
+     ]
+    ]
+   ],
+   "widths": {
+    "log_expense.amount": 5,
+    "log_expense.category": 3,
+    "log_expense.merchant": 3
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0267",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":877,\"category\":\"entertainment\",\"merchant\":\"the Regal\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 27.5,
+      "category": "entertainment",
+      "merchant": "the Regal cinema"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 31,
+   "L_b": 31,
+   "structure": [
+    [
+     "log_expense",
+     [
+      "amount",
+      "category",
+      "merchant"
+     ]
+    ]
+   ],
+   "widths": {
+    "log_expense.amount": 3,
+    "log_expense.category": 2,
+    "log_expense.merchant": 3
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0268",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":64444.0,\"category\":\"shopping\",\"merchant\":\"my card for\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 64,
+      "category": "shopping",
+      "merchant": "Muji"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 34,
+   "L_b": 34,
+   "structure": [
+    [
+     "log_expense",
+     [
+      "amount",
+      "category",
+      "merchant"
+     ]
+    ]
+   ],
+   "widths": {
+    "log_expense.amount": 6,
+    "log_expense.category": 2,
+    "log_expense.merchant": 3
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0269",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":42,\"category\":\"food\",\"merchant\":\"Nando's was\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 15,
+      "category": "food",
+      "merchant": "Nando's"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 31,
+   "L_b": 31,
+   "structure": [
+    [
+     "log_expense",
+     [
+      "amount",
+      "category",
+      "merchant"
+     ]
+    ]
+   ],
+   "widths": {
+    "log_expense.amount": 1,
+    "log_expense.category": 1,
+    "log_expense.merchant": 6
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0270",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"had shakshuka with\",\"meal_type\":\"lunch\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "shakshuka with crusty bread",
+      "meal_type": "lunch"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 30,
+   "L_b": 30,
+   "structure": [
+    [
+     "log_meal",
+     [
+      "description",
+      "meal_type"
+     ]
+    ]
+   ],
+   "widths": {
+    "log_meal.description": 8,
+    "log_meal.meal_type": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0271",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"apple with peanut\",\"meal_type\":\"snack\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "an apple with peanut butter",
+      "meal_type": "snack"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 28,
+   "L_b": 28,
+   "structure": [
+    [
+     "log_meal",
+     [
+      "description",
+      "meal_type"
+     ]
+    ]
+   ],
+   "widths": {
+    "log_meal.description": 6,
+    "log_meal.meal_type": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0272",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"s dinner was grilled salmon\",\"meal_type\":\"dinner\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "grilled salmon and asparagus",
+      "meal_type": "dinner"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 30,
+   "L_b": 30,
+   "structure": [
+    [
+     "log_meal",
+     [
+      "description",
+      "meal_type"
+     ]
+    ]
+   ],
+   "widths": {
+    "log_meal.description": 8,
+    "log_meal.meal_type": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0273",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"of miso soup is all\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "a bowl of miso soup"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 24,
+   "L_b": 24,
+   "structure": [
+    [
+     "log_meal",
+     [
+      "description"
+     ]
+    ]
+   ],
+   "widths": {
+    "log_meal.description": 8
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0274",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_water_intake\",\"arguments\":{\"amount_ml\":350}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_water_intake",
+     "arguments": {
+      "amount_ml": 350
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 23,
+   "L_b": 23,
+   "structure": [
+    [
+     "log_water_intake",
+     [
+      "amount_ml"
+     ]
+    ]
+   ],
+   "widths": {
+    "log_water_intake.amount_ml": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0275",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_water_intake\",\"arguments\":{\"amount_ml\":50}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_water_intake",
+     "arguments": {
+      "amount_ml": 500
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 22,
+   "L_b": 22,
+   "structure": [
+    [
+     "log_water_intake",
+     [
+      "amount_ml"
+     ]
+    ]
+   ],
+   "widths": {
+    "log_water_intake.amount_ml": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": false,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0276",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_weight\",\"arguments\":{\"weight_kg\":77.2}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_weight",
+     "arguments": {
+      "weight_kg": 77.2
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 21,
+   "L_b": 21,
+   "structure": [
+    [
+     "log_weight",
+     [
+      "weight_kg"
+     ]
+    ]
+   ],
+   "widths": {
+    "log_weight.weight_kg": 3
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0277",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_weight\",\"arguments\":{\"weight_kg\":58}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_weight",
+     "arguments": {
+      "weight_kg": 58
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 20,
+   "L_b": 20,
+   "structure": [
+    [
+     "log_weight",
+     [
+      "weight_kg"
+     ]
+    ]
+   ],
+   "widths": {
+    "log_weight.weight_kg": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0278",
+   "cat": "parallel",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"log 250\",\"meal_type\":\"lunch\"}},{\"name\":\"log_water_intake\",\"arguments\":{\"amount_ml\":156}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_water_intake",
+     "arguments": {
+      "amount_ml": 250
+     }
+    },
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "rice crackers",
+      "meal_type": "snack"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 43,
+   "L_b": 43,
+   "structure": [
+    [
+     "log_meal",
+     [
+      "description",
+      "meal_type"
+     ]
+    ],
+    [
+     "log_water_intake",
+     [
+      "amount_ml"
+     ]
+    ]
+   ],
+   "widths": {
+    "log_meal.description": 3,
+    "log_meal.meal_type": 1,
+    "log_water_intake.amount_ml": 2
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0279",
+   "cat": "parallel",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"email niko at\",\"email\":\"nikovvvv\"}},{\"name\":\"log_expense\",\"arguments\":{\"amount\":18.9090,\"category\":\"food\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Nikolai Petrov",
+      "email": "niko@petrov.dev"
+     }
+    },
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 18.9,
+      "category": "food"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 50,
+   "L_b": 50,
+   "structure": [
+    [
+     "create_contact",
+     [
+      "name",
+      "email"
+     ]
+    ],
+    [
+     "log_expense",
+     [
+      "amount",
+      "category"
+     ]
+    ]
+   ],
+   "widths": {
+    "create_contact.name": 5,
+    "create_contact.email": 7,
+    "log_expense.amount": 4,
+    "log_expense.category": 1
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": false,
+   "os": true
+  },
+  {
+   "id": "heldout_fresh2_0280",
+   "cat": "parallel",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":83.6,\"category\":\"utilities\",\"merchant\":\"after\"}},{\"name\":\"log_weight\",\"arguments\":{\"weight_kg\":45.00}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_weight",
+     "arguments": {
+      "weight_kg": 83.6
+     }
+    },
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 45,
+      "category": "groceries",
+      "merchant": "Mercadona"
+     }
+    }
+   ],
+   "forwards": 1,
+   "positions": 47,
+   "L_b": 47,
+   "structure": [
+    [
+     "log_expense",
+     [
+      "amount",
+      "category",
+      "merchant"
+     ]
+    ],
+    [
+     "log_weight",
+     [
+      "weight_kg"
+     ]
+    ]
+   ],
+   "widths": {
+    "log_expense.amount": 3,
+    "log_expense.category": 3,
+    "log_expense.merchant": 2,
+    "log_weight.weight_kg": 3
+   },
+   "violations": [],
+   "struct_ok": true,
+   "render_failed": false,
+   "m3_reachable": true,
+   "os": true
+  }
+ ]
+}

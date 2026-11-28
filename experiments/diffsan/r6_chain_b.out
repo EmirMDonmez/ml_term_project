@@ -1,0 +1,202 @@
+
+=== 2026-11-26 01:15:15 11.1 ARs
+2026-11-26 01:15:18 [r6:eval] [r6p] r6 eval split=heldout_fresh3 rows=300 arms=['ar'] m1=ckpt/r5_diff8_s4000.pt m2= m2ptr= m3= ar=ckpt/r6_ar6_s2000.pt tail=0 threads=1 device=cpu
+  50/300 rows, 18s
+  100/300 rows, 27s
+  150/300 rows, 49s
+  200/300 rows, 60s
+  250/300 rows, 72s
+  300/300 rows, 91s
+2026-11-26 01:16:56 [r6:eval] [r6p] ar6: n 300 exact 0.517 struct 0.637 viol 1 pf 0.003 fwd 5.46
+2026-11-26 01:16:56 [r6:eval] [r6p] done: 300 rows x 1 arms, wall 98s
+2026-11-26 01:16:59 [r6:eval] [r6p] r6 eval split=heldout_fresh3 rows=300 arms=['ar'] m1=ckpt/r5_diff8_s4000.pt m2= m2ptr= m3= ar=ckpt/r2_ar8.pt tail=0 threads=1 device=cpu
+  50/300 rows, 19s
+  100/300 rows, 27s
+  150/300 rows, 51s
+  200/300 rows, 64s
+  250/300 rows, 76s
+  300/300 rows, 97s
+2026-11-26 01:18:43 [r6:eval] [r6p] r2_ar8: n 300 exact 0.533 struct 0.633 viol 2 pf 0.007 fwd 5.24
+2026-11-26 01:18:43 [r6:eval] [r6p] done: 300 rows x 1 arms, wall 103s
+AR=eval_r6_r6p_r2_ar8.json OTHER=eval_r6_r6p_ar6.json
+
+=== 2026-11-26 01:18:43 11.3 M1
+2026-11-26 01:18:46 [r6:eval] [r6p] r6 eval split=heldout_fresh3 rows=300 arms=['m1'] m1=ckpt/r5_diff8_s4000.pt m2= m2ptr= m3= ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu
+  50/300 rows, 19s
+  100/300 rows, 30s
+  150/300 rows, 52s
+  200/300 rows, 66s
+  250/300 rows, 79s
+  300/300 rows, 103s
+2026-11-26 01:20:33 [r6:eval] [r6p] m1_S1: n 300 exact 0.327 struct 0.547 viol 0 pf 0.000 fwd 0.75 ratio vs AR 0.613
+2026-11-26 01:20:34 [r6:eval] [r6p] m1_S2_rr4-align-l2-smix-fa: n 300 exact 0.363 struct 0.550 viol 0 pf 0.000 fwd 1.51 ratio vs AR 0.681
+2026-11-26 01:20:34 [r6:eval] [r6p] done: 300 rows x 2 arms, wall 107s
+
+=== 2026-11-26 01:20:34 11.4 M2 M3
+2026-11-26 01:20:39 [r6:eval] [r6p] r6 eval split=heldout_fresh3 rows=300 arms=['m2', 'm3'] m1=ckpt/r5_diff8_s4000.pt m2=ckpt/r6_m2_heads_s1000.pt m2ptr= m3=ckpt/r6_m3_s4000.pt ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu
+  50/300 rows, 24s
+  100/300 rows, 36s
+  150/300 rows, 60s
+  200/300 rows, 75s
+  250/300 rows, 91s
+  300/300 rows, 114s
+2026-11-26 01:22:38 [r6:eval] [r6p] m2: n 300 exact 0.353 struct 0.577 viol 0 pf 0.000 fwd 0.61 ratio vs AR 0.662
+2026-11-26 01:22:38 [r6:eval] [r6p] m3: n 300 exact 0.487 struct 0.683 viol 15 pf 0.050 fwd 0.00 ratio vs AR 0.913
+2026-11-26 01:22:38 [r6:eval] [r6p] done: 300 rows x 2 arms, wall 119s
+
+=== 2026-11-26 01:22:38 11.5 stats
+M2: diff 0.353 [0.3, 0.41] AR 0.533 ratio 0.662 [0.5730977725211907, 0.7567567567567568] paired -0.180 [-0.2366666666666667, -0.12333333333333335] (15/69) noninf p 1.0000 holm 1.0000 McNemar 9.69e-10 -> FAIL
+M3: diff 0.487 [0.43, 0.5433333333333333] AR 0.533 ratio 0.913 [0.8125, 1.0208333333333333] paired -0.047 [-0.10333333333333339, 0.010000000000000009] (32/46) noninf p 0.4085 holm 0.8170 McNemar 7.03e-02 -> PASS
+M2: diff 0.353 [0.3, 0.41] AR 0.517 ratio 0.684 [0.5894010170293285, 0.7847222222222222] paired -0.163 [-0.22000000000000003, -0.10666666666666663] (19/68) noninf p 0.9999 holm 0.9999 McNemar 6.18e-08 -> FAIL
+M3: diff 0.487 [0.43, 0.5433333333333333] AR 0.517 ratio 0.942 [0.8407643312101911, 1.0522961816305467] paired -0.030 [-0.08666666666666667, 0.026666666666666616] (33/42) noninf p 0.2183 holm 0.4366 McNemar 1.78e-01 -> PASS
+M1_S1: diff 0.327 [0.27666666666666667, 0.38] AR 0.533 ratio 0.613 [0.52, 0.7105263157894736] paired -0.207 [-0.2666666666666667, -0.14666666666666667] (19/81) noninf p 1.0000 holm 1.0000 McNemar 1.35e-10 -> FAIL
+M1_S2: diff 0.363 [0.31, 0.42] AR 0.533 ratio 0.681 [0.5900577500174471, 0.7763975155279504] paired -0.170 [-0.22666666666666668, -0.11333333333333334] (17/68) noninf p 1.0000 holm 1.0000 McNemar 1.09e-08 -> FAIL
+
+=== 2026-11-26 01:22:41 12 secondaries
+2026-11-26 01:22:46 [r6:eval] [r6p] r6 eval split=heldout_fresh3 rows=300 arms=['m2p', 'm2ptr', 'm2lang', 'm3pruned', 'cross', 'os_m2', 'osw_m2', 'os_m2p', 'os_m3', 'os_m1', 'osw_m1', 'fact_m1_fill', 'fact_m1_m2ptr', 'fact_m1_m3', 'fact_m2_fill', 'fact_m2_m2ptr', 'fact_m2_m3', 'fact_m2ptr_fill', 'fact_m2ptr_m2ptr', 'fact_m2ptr_m3', 'fact_m3_fill', 'fact_m3_m2ptr', 'fact_m3_m3', 'fact_gold_fill', 'fact_gold_m2ptr', 'fact_gold_m3'] m1=ckpt/r5_diff8_s4000.pt m2=ckpt/r6_m2_heads_s1000.pt m2ptr=ckpt/r6_m2ptr_s1000.pt m3=ckpt/r6_m3_s4000.pt ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu
+  50/300 rows, 28s
+  100/300 rows, 43s
+  150/300 rows, 74s
+  200/300 rows, 94s
+  250/300 rows, 112s
+  300/300 rows, 146s
+2026-11-26 01:25:17 [r6:eval] [r6p] m2p: n 300 exact 0.417 struct 0.577 viol 22 pf 0.073 fwd 0.00
+2026-11-26 01:25:17 [r6:eval] [r6p] m2ptr: n 300 exact 0.417 struct 0.583 viol 21 pf 0.070 fwd 0.00
+2026-11-26 01:25:18 [r6:eval] [r6p] m2lang: n 300 exact 0.360 struct 0.577 viol 22 pf 0.073 fwd 0.50
+2026-11-26 01:25:18 [r6:eval] [r6p] m3pruned: n 300 exact 0.517 struct 0.713 viol 0 pf 0.000 fwd 0.00
+2026-11-26 01:25:18 [r6:eval] [r6p] cross: n 300 exact 0.420 struct 0.683 viol 0 pf 0.000 fwd 0.58
+2026-11-26 01:25:18 [r6:eval] [r6p] os_m2: n 178 exact 0.444 struct 1.000 viol 0 pf 0.000 fwd 0.81
+2026-11-26 01:25:19 [r6:eval] [r6p] osw_m2: n 178 exact 0.719 struct 1.000 viol 0 pf 0.000 fwd 0.82
+2026-11-26 01:25:19 [r6:eval] [r6p] os_m2p: n 178 exact 0.573 struct 1.000 viol 3 pf 0.017 fwd 0.00
+2026-11-26 01:25:19 [r6:eval] [r6p] os_m3: n 178 exact 0.567 struct 1.000 viol 3 pf 0.017 fwd 0.00
+2026-11-26 01:25:19 [r6:eval] [r6p] os_m1: n 178 exact 0.242 struct 1.000 viol 30 pf 0.169 fwd 0.83
+2026-11-26 01:25:19 [r6:eval] [r6p] osw_m1: n 178 exact 0.551 struct 1.000 viol 0 pf 0.000 fwd 1.00
+2026-11-26 01:25:20 [r6:eval] [r6p] fact_m1_fill: n 300 exact 0.357 struct 0.547 viol 0 pf 0.000 fwd 0.62
+2026-11-26 01:25:20 [r6:eval] [r6p] fact_m1_m2ptr: n 300 exact 0.403 struct 0.547 viol 25 pf 0.083 fwd 0.00
+2026-11-26 01:25:20 [r6:eval] [r6p] fact_m1_m3: n 300 exact 0.393 struct 0.547 viol 25 pf 0.083 fwd 0.00
+2026-11-26 01:25:21 [r6:eval] [r6p] fact_m2_fill: n 300 exact 0.353 struct 0.577 viol 0 pf 0.000 fwd 0.61
+2026-11-26 01:25:21 [r6:eval] [r6p] fact_m2_m2ptr: n 300 exact 0.417 struct 0.577 viol 22 pf 0.073 fwd 0.00
+2026-11-26 01:25:21 [r6:eval] [r6p] fact_m2_m3: n 300 exact 0.413 struct 0.577 viol 22 pf 0.073 fwd 0.00
+2026-11-26 01:25:21 [r6:eval] [r6p] fact_m2ptr_fill: n 300 exact 0.353 struct 0.583 viol 0 pf 0.000 fwd 0.61
+2026-11-26 01:25:22 [r6:eval] [r6p] fact_m2ptr_m2ptr: n 300 exact 0.417 struct 0.583 viol 21 pf 0.070 fwd 0.00
+2026-11-26 01:25:22 [r6:eval] [r6p] fact_m2ptr_m3: n 300 exact 0.413 struct 0.583 viol 21 pf 0.070 fwd 0.00
+2026-11-26 01:25:22 [r6:eval] [r6p] fact_m3_fill: n 300 exact 0.420 struct 0.683 viol 0 pf 0.000 fwd 0.58
+2026-11-26 01:25:22 [r6:eval] [r6p] fact_m3_m2ptr: n 300 exact 0.473 struct 0.683 viol 15 pf 0.050 fwd 0.00
+2026-11-26 01:25:23 [r6:eval] [r6p] fact_m3_m3: n 300 exact 0.487 struct 0.683 viol 15 pf 0.050 fwd 0.00
+2026-11-26 01:25:23 [r6:eval] [r6p] fact_gold_fill: n 178 exact 0.444 struct 1.000 viol 0 pf 0.000 fwd 0.81
+2026-11-26 01:25:23 [r6:eval] [r6p] fact_gold_m2ptr: n 178 exact 0.573 struct 1.000 viol 3 pf 0.017 fwd 0.00
+2026-11-26 01:25:23 [r6:eval] [r6p] fact_gold_m3: n 178 exact 0.567 struct 1.000 viol 3 pf 0.017 fwd 0.00
+2026-11-26 01:25:23 [r6:eval] [r6p] done: 300 rows x 26 arms, wall 153s
+2026-11-26 01:25:27 [r6:eval] [r6p] r6 eval split=heldout_fresh3 rows=300 arms=['os_ar'] m1=ckpt/r5_diff8_s4000.pt m2= m2ptr= m3= ar=ckpt/r6_ar6_s2000.pt tail=0 threads=1 device=cpu
+  50/300 rows, 10s
+  100/300 rows, 14s
+  150/300 rows, 27s
+  200/300 rows, 33s
+  250/300 rows, 38s
+  300/300 rows, 47s
+2026-11-26 01:26:21 [r6:eval] [r6p] os_ar6: n 178 exact 0.747 struct 1.000 viol 0 pf 0.000 fwd 3.62
+2026-11-26 01:26:21 [r6:eval] [r6p] done: 300 rows x 1 arms, wall 48s
+2026-11-26 01:26:24 [r6:eval] [r6p] r6 eval split=heldout_fresh3 rows=300 arms=['os_ar'] m1=ckpt/r5_diff8_s4000.pt m2= m2ptr= m3= ar=ckpt/r2_ar8.pt tail=0 threads=1 device=cpu
+  50/300 rows, 10s
+  100/300 rows, 14s
+  150/300 rows, 27s
+  200/300 rows, 33s
+  250/300 rows, 38s
+  300/300 rows, 47s
+2026-11-26 01:27:17 [r6:eval] [r6p] os_r2_ar8: n 178 exact 0.753 struct 1.000 viol 0 pf 0.000 fwd 3.32
+2026-11-26 01:27:17 [r6:eval] [r6p] done: 300 rows x 1 arms, wall 47s
+2026-11-26 01:27:21 [r6:eval] [r6p] r6 eval split=heldout_fresh3 rows=300 arms=['ar'] m1=ckpt/r5_diff8_s4000.pt m2= m2ptr= m3= ar=ckpt/r6_ar6_s2000.pt tail=0 threads=1 device=cpu
+  50/300 rows, 19s
+  100/300 rows, 28s
+  150/300 rows, 51s
+  200/300 rows, 63s
+  250/300 rows, 74s
+  300/300 rows, 96s
+2026-11-26 01:29:03 [r6:eval] [r6p] ar6_copy_appear: n 300 exact 0.513 struct 0.630 viol 1 pf 0.003 fwd 5.32
+2026-11-26 01:29:03 [r6:eval] [r6p] done: 300 rows x 1 arms, wall 103s
+2026-11-26 01:29:07 [r4:taskB] [r6p_ar6_fresh3] r4 constrained-AR ckpt=ckpt/r6_ar6_s2000.pt split=heldout_fresh3 rows=300 cfgs=['copy_range+vr'] max_new=56 max_calls=2 m_str=16 m_num=6 merges=True cpu threads=1
+2026-11-26 01:30:45 [r4:taskB] [r6p_ar6_fresh3_copy_range+vr] r4 car cfg=copy_range+vr (copy=True num=range vr=True): exact 0.533 names 0.673 parse_fail 0.003 fwd/row 6.46 (decode 5.46) forced/row 15.09 value errors 42 in 36 rows; empty-slot rows 0; vr refusals 7; A-validator violations {'parse': 1}; cpu fwd 324 ms/row grammar 1.7 ms/row wall 96s cats {invalid:0.500, irrelevant:0.700, missing:0.333, negation:0.833, parallel:0.500, positive:0.500}
+
+=== 2026-11-26 01:30:46 13 report
+
+=== 2026-11-26 01:30:48 14 fresh2 SEEN
+2026-11-26 01:30:51 [r4:taskB] [r6s2_ar6_fresh2] r4 constrained-AR ckpt=ckpt/r6_ar6_s2000.pt split=heldout_fresh2 rows=300 cfgs=['copy_range', 'copy_appear', 'copy_range+vr'] max_new=56 max_calls=2 m_str=16 m_num=6 merges=True cpu threads=1
+2026-11-26 01:32:28 [r4:taskB] [r6s2_ar6_fresh2_copy_range] r4 car cfg=copy_range (copy=True num=range vr=False): exact 0.603 names 0.720 parse_fail 0.000 fwd/row 6.07 (decode 5.07) forced/row 14.33 value errors 33 in 31 rows; empty-slot rows 0; vr refusals 0; A-validator violations 0; cpu fwd 322 ms/row grammar 1.0 ms/row wall 95s cats {invalid:0.111, irrelevant:0.733, missing:0.500, negation:0.967, parallel:0.833, positive:0.565}
+2026-11-26 01:34:05 [r4:taskB] [r6s2_ar6_fresh2_copy_appear] r4 car cfg=copy_appear (copy=True num=appear vr=False): exact 0.600 names 0.717 parse_fail 0.000 fwd/row 5.93 (decode 4.93) forced/row 14.60 value errors 32 in 30 rows; empty-slot rows 163; vr refusals 0; A-validator violations 0; cpu fwd 323 ms/row grammar 1.0 ms/row wall 95s cats {invalid:0.111, irrelevant:0.733, missing:0.500, negation:0.967, parallel:0.833, positive:0.560}
+2026-11-26 01:35:38 [r4:taskB] [r6s2_ar6_fresh2_copy_range+vr] r4 car cfg=copy_range+vr (copy=True num=range vr=True): exact 0.623 names 0.737 parse_fail 0.000 fwd/row 6.06 (decode 5.06) forced/row 14.25 value errors 32 in 30 rows; empty-slot rows 0; vr refusals 7; A-validator violations 0; cpu fwd 312 ms/row grammar 1.6 ms/row wall 92s cats {invalid:0.444, irrelevant:0.733, missing:0.500, negation:0.967, parallel:0.833, positive:0.565}
+2026-11-26 01:35:44 [r6:eval] [r6s2] r6 eval split=heldout_fresh2 rows=300 arms=['m2', 'm3', 'm2p', 'm2ptr', 'm2lang', 'm3pruned', 'cross', 'os_m2', 'osw_m2', 'os_m2p', 'os_m3', 'os_m1', 'osw_m1', 'fact_m1_fill', 'fact_m1_m2ptr', 'fact_m1_m3', 'fact_m2_fill', 'fact_m2_m2ptr', 'fact_m2_m3', 'fact_m2ptr_fill', 'fact_m2ptr_m2ptr', 'fact_m2ptr_m3', 'fact_m3_fill', 'fact_m3_m2ptr', 'fact_m3_m3', 'fact_gold_fill', 'fact_gold_m2ptr', 'fact_gold_m3'] m1=ckpt/r5_diff8_s4000.pt m2=ckpt/r6_m2_heads_s1000.pt m2ptr=ckpt/r6_m2ptr_s1000.pt m3=ckpt/r6_m3_s4000.pt ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu
+  50/300 rows, 27s
+  100/300 rows, 42s
+  150/300 rows, 72s
+  200/300 rows, 90s
+  250/300 rows, 109s
+  300/300 rows, 141s
+2026-11-26 01:38:10 [r6:eval] [r6s2] m2: n 300 exact 0.397 struct 0.640 viol 0 pf 0.000 fwd 0.61
+2026-11-26 01:38:10 [r6:eval] [r6s2] m3: n 300 exact 0.560 struct 0.743 viol 10 pf 0.033 fwd 0.00
+2026-11-26 01:38:10 [r6:eval] [r6s2] m2p: n 300 exact 0.443 struct 0.640 viol 12 pf 0.040 fwd 0.00
+2026-11-26 01:38:10 [r6:eval] [r6s2] m2ptr: n 300 exact 0.460 struct 0.657 viol 13 pf 0.043 fwd 0.00
+2026-11-26 01:38:11 [r6:eval] [r6s2] m2lang: n 300 exact 0.403 struct 0.640 viol 12 pf 0.040 fwd 0.52
+2026-11-26 01:38:11 [r6:eval] [r6s2] m3pruned: n 300 exact 0.577 struct 0.763 viol 0 pf 0.000 fwd 0.00
+2026-11-26 01:38:11 [r6:eval] [r6s2] cross: n 300 exact 0.483 struct 0.743 viol 0 pf 0.000 fwd 0.51
+2026-11-26 01:38:11 [r6:eval] [r6s2] os_m2: n 178 exact 0.444 struct 1.000 viol 0 pf 0.000 fwd 0.79
+2026-11-26 01:38:12 [r6:eval] [r6s2] osw_m2: n 178 exact 0.730 struct 1.000 viol 0 pf 0.000 fwd 0.82
+2026-11-26 01:38:12 [r6:eval] [r6s2] os_m2p: n 178 exact 0.539 struct 1.000 viol 1 pf 0.006 fwd 0.00
+2026-11-26 01:38:12 [r6:eval] [r6s2] os_m3: n 178 exact 0.590 struct 1.000 viol 1 pf 0.006 fwd 0.00
+2026-11-26 01:38:12 [r6:eval] [r6s2] os_m1: n 178 exact 0.270 struct 1.000 viol 28 pf 0.157 fwd 0.84
+2026-11-26 01:38:13 [r6:eval] [r6s2] osw_m1: n 178 exact 0.579 struct 1.000 viol 0 pf 0.000 fwd 1.00
+2026-11-26 01:38:13 [r6:eval] [r6s2] fact_m1_fill: n 300 exact 0.383 struct 0.557 viol 0 pf 0.000 fwd 0.57
+2026-11-26 01:38:13 [r6:eval] [r6s2] fact_m1_m2ptr: n 300 exact 0.420 struct 0.557 viol 9 pf 0.030 fwd 0.00
+2026-11-26 01:38:13 [r6:eval] [r6s2] fact_m1_m3: n 300 exact 0.433 struct 0.557 viol 9 pf 0.030 fwd 0.00
+2026-11-26 01:38:14 [r6:eval] [r6s2] fact_m2_fill: n 300 exact 0.397 struct 0.640 viol 0 pf 0.000 fwd 0.61
+2026-11-26 01:38:14 [r6:eval] [r6s2] fact_m2_m2ptr: n 300 exact 0.443 struct 0.640 viol 12 pf 0.040 fwd 0.00
+2026-11-26 01:38:14 [r6:eval] [r6s2] fact_m2_m3: n 300 exact 0.457 struct 0.640 viol 12 pf 0.040 fwd 0.00
+2026-11-26 01:38:15 [r6:eval] [r6s2] fact_m2ptr_fill: n 300 exact 0.413 struct 0.657 viol 0 pf 0.000 fwd 0.60
+2026-11-26 01:38:15 [r6:eval] [r6s2] fact_m2ptr_m2ptr: n 300 exact 0.460 struct 0.657 viol 13 pf 0.043 fwd 0.00
+2026-11-26 01:38:15 [r6:eval] [r6s2] fact_m2ptr_m3: n 300 exact 0.487 struct 0.657 viol 13 pf 0.043 fwd 0.00
+2026-11-26 01:38:15 [r6:eval] [r6s2] fact_m3_fill: n 300 exact 0.483 struct 0.743 viol 0 pf 0.000 fwd 0.51
+2026-11-26 01:38:16 [r6:eval] [r6s2] fact_m3_m2ptr: n 300 exact 0.520 struct 0.743 viol 10 pf 0.033 fwd 0.00
+2026-11-26 01:38:16 [r6:eval] [r6s2] fact_m3_m3: n 300 exact 0.560 struct 0.743 viol 10 pf 0.033 fwd 0.00
+2026-11-26 01:38:16 [r6:eval] [r6s2] fact_gold_fill: n 178 exact 0.444 struct 1.000 viol 0 pf 0.000 fwd 0.79
+2026-11-26 01:38:16 [r6:eval] [r6s2] fact_gold_m2ptr: n 178 exact 0.539 struct 1.000 viol 1 pf 0.006 fwd 0.00
+2026-11-26 01:38:17 [r6:eval] [r6s2] fact_gold_m3: n 178 exact 0.590 struct 1.000 viol 1 pf 0.006 fwd 0.00
+2026-11-26 01:38:17 [r6:eval] [r6s2] done: 300 rows x 28 arms, wall 148s
+2026-11-26 01:38:20 [r6:eval] [r6s2] r6 eval split=heldout_fresh2 rows=300 arms=['os_ar'] m1=ckpt/r5_diff8_s4000.pt m2= m2ptr= m3= ar=ckpt/r6_ar6_s2000.pt tail=0 threads=1 device=cpu
+  50/300 rows, 10s
+  100/300 rows, 14s
+  150/300 rows, 27s
+  200/300 rows, 33s
+  250/300 rows, 38s
+  300/300 rows, 48s
+2026-11-26 01:39:15 [r6:eval] [r6s2] os_ar6: n 178 exact 0.764 struct 1.000 viol 0 pf 0.000 fwd 3.62
+2026-11-26 01:39:15 [r6:eval] [r6s2] done: 300 rows x 1 arms, wall 49s
+2026-11-26 01:39:18 [r6:eval] [r6s2] r6 eval split=heldout_fresh2 rows=300 arms=['os_ar'] m1=ckpt/r5_diff8_s4000.pt m2= m2ptr= m3= ar=ckpt/r2_ar8.pt tail=0 threads=1 device=cpu
+  50/300 rows, 10s
+  100/300 rows, 13s
+  150/300 rows, 26s
+  200/300 rows, 31s
+  250/300 rows, 37s
+  300/300 rows, 45s
+2026-11-26 01:40:10 [r6:eval] [r6s2] os_r2_ar8: n 178 exact 0.764 struct 1.000 viol 0 pf 0.000 fwd 3.23
+2026-11-26 01:40:10 [r6:eval] [r6s2] done: 300 rows x 1 arms, wall 46s
+
+=== 2026-11-26 01:40:12 15 speed
+2026-11-26 01:40:17 [r5:D-bench] [r6b_m2_cpu1] r5 bench device=cpu threads=1 compile=False rows=64 of heldout_fresh3.jsonl reps=5 warmup_pass=1 arms=['car_copy_range', 'm2_S1'] ar=/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_ar6_s2000.pt diff=/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r5_diff8_s4000.pt decoder=r6_bench:m2_factory cfg={"heads": "ckpt/r6_m2_heads_s1000.pt", "tail": 0} depth=8 fp32 loadavg (4.0, 4.8, 5.0)
+2026-11-26 01:43:40 [r5:D-bench] [r6b_m2_cpu1] car_copy_range: exact 0.531 fwd/row 6.33 pos/row 17.3 decode 80.9 ms/row (p50 70.2 p90 162.3; cpu 80.8) = fwd 79.6 (12.6/fwd) + grammar 1.0 + expand 0.0 + other 0.2; build 3.7; prefill 202.3 ms; engine t1b/cpu 22.8 ms/row; rep-mismatch 0
+2026-11-26 01:43:40 [r5:D-bench] [r6b_m2_cpu1] m2_S1: exact 0.375 fwd/row 0.61 pos/row 17.7 decode 23.0 ms/row (p50 26.2 p90 46.8; cpu 23.4) = fwd 13.7 (22.5/fwd) + grammar 8.9 + expand 0.0 + other 0.1; build 5.5; prefill 202.8 ms; engine t1b/cpu 20.6 ms/row; rep-mismatch 0
+2026-11-26 01:43:40 [r5:D-bench] [r6b_m2_cpu1] m2_S1 vs car_copy_range: measured decode 3.52x [3.04, 4.10] (cpu-time 3.46x, forward-only 5.81x, incl build 2.97x); engine t1b/cpu 1.10x [0.96, 1.31] (fl 1.03/0.94), t2/wall_p10 1.15x [1.00, 1.37] (fl 1.08/0.99), t4native/wall 1.55x [1.34, 1.85] (fl 1.46/1.34)
+2026-11-26 01:43:40 [r5:D-bench] [r6b_m2_cpu1] verify car_copy_range vs eval_r6_r6p_ar6.json: text 64/64 forwards 64/64 chunks 64/64
+2026-11-26 01:43:40 [r5:D-bench] [r6b_m2_cpu1] verify m2_S1 vs eval_r6_r6p_m2.json: text 64/64 forwards 64/64
+2026-11-26 01:43:40 [r5:D-bench] [r6b_m2_cpu1] wrote r5_bench_r6b_m2_cpu1.json; timed 167s warm-up 35s loadavg (4.0, 4.8, 5.0) -> (3.6, 4.2, 4.7)
+2026-11-26 01:43:45 [r5:D-bench] [r6b_m3_cpu1] r5 bench device=cpu threads=1 compile=False rows=64 of heldout_fresh3.jsonl reps=5 warmup_pass=1 arms=['car_copy_range', 'm3_S1'] ar=/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_ar6_s2000.pt diff=/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_m3_s4000.pt decoder=r6_bench:m3_factory cfg={"ckpt": "ckpt/r6_m3_s4000.pt"} depth=8 fp32 loadavg (3.5, 4.2, 4.7)
+2026-11-26 01:46:58 [r5:D-bench] [r6b_m3_cpu1] car_copy_range: exact 0.531 fwd/row 6.33 pos/row 17.3 decode 80.5 ms/row (p50 69.3 p90 162.3; cpu 80.5) = fwd 79.2 (12.5/fwd) + grammar 1.0 + expand 0.0 + other 0.4; build 3.6; prefill 201.1 ms; engine t1b/cpu 22.8 ms/row; rep-mismatch 0
+2026-11-26 01:46:58 [r5:D-bench] [r6b_m3_cpu1] m3_S1: exact 0.484 fwd/row 0.00 pos/row 0.0 decode 4.4 ms/row (p50 4.5 p90 5.6; cpu 4.4) = fwd 0.0 (0.0/fwd) + grammar 4.3 + expand 0.0 + other 0.1; build 0.0; prefill 200.5 ms; engine t1b/cpu 0.0 ms/row; rep-mismatch 0
+Traceback (most recent call last):
+  File "/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/r6_bench.py", line 111, in <module>
+    main(sys.argv[1:])
+  File "/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/r6_bench.py", line 107, in main
+    return B.main()
+           ^^^^^^^^
+  File "/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/r5_bench.py", line 706, in main
+    log(f"[{a.tag}] {arm.name} vs {ars[0].name}: measured decode {sp['decode_ms']['ratio']:.2f}x "
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported format string passed to NoneType.__format__

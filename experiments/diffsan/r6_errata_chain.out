@@ -1,0 +1,86 @@
+
+=== 2026-11-26 03:02:23 heldout_fresh3 head / fill arms (r6fix)
+2026-11-26 03:02:27 [r6:eval] [r6fix] r6 eval split=heldout_fresh3 rows=300 arms=['os_m2', 'osw_m2', 'os_m1', 'osw_m1', 'fact_gold_fill', 'fact_m1_fill', 'osws_m2', 'osw_m2p'] m1=ckpt/r5_diff8_s4000.pt m2=ckpt/r6_m2_heads_s1000.pt m2ptr=ckpt/r6_m2ptr_s1000.pt m3=ckpt/r6_m3_s4000.pt ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu os_order=gold oracle_call_order=False
+  50/300 rows, 19s
+  100/300 rows, 30s
+  150/300 rows, 54s
+  200/300 rows, 67s
+  250/300 rows, 81s
+  300/300 rows, 104s
+2026-11-26 03:04:15 [r6:eval] [r6fix] os_m2: n 178 exact 0.449 struct 1.000 viol 0 pf 0.000 fwd 0.81
+2026-11-26 03:04:16 [r6:eval] [r6fix] osw_m2: n 178 exact 0.725 struct 1.000 viol 0 pf 0.000 fwd 0.82
+2026-11-26 03:04:16 [r6:eval] [r6fix] os_m1: n 178 exact 0.253 struct 1.000 viol 30 pf 0.169 fwd 0.83
+2026-11-26 03:04:16 [r6:eval] [r6fix] osw_m1: n 178 exact 0.562 struct 1.000 viol 0 pf 0.000 fwd 1.00
+2026-11-26 03:04:16 [r6:eval] [r6fix] fact_gold_fill: n 178 exact 0.449 struct 1.000 viol 0 pf 0.000 fwd 0.81
+2026-11-26 03:04:17 [r6:eval] [r6fix] fact_m1_fill: n 300 exact 0.357 struct 0.547 viol 0 pf 0.000 fwd 0.62
+2026-11-26 03:04:17 [r6:eval] [r6fix] osws_m2: n 178 exact 0.646 struct 1.000 viol 0 pf 0.000 fwd 0.81
+2026-11-26 03:04:17 [r6:eval] [r6fix] osw_m2p: n 178 exact 0.781 struct 1.000 viol 3 pf 0.017 fwd 0.00
+2026-11-26 03:04:17 [r6:eval] [r6fix] done: 300 rows x 8 arms, wall 107s
+
+=== 2026-11-26 03:04:18 heldout_fresh3 AR|OS, AR|OSW (r6fix)
+2026-11-26 03:04:21 [r6:eval] [r6fix] r6 eval split=heldout_fresh3 rows=300 arms=['os_ar', 'osw_ar'] m1=ckpt/r5_diff8_s4000.pt m2= m2ptr= m3= ar=ckpt/r6_ar6_s2000.pt tail=0 threads=1 device=cpu os_order=gold oracle_call_order=False
+  50/300 rows, 23s
+  100/300 rows, 31s
+  150/300 rows, 56s
+  200/300 rows, 68s
+  250/300 rows, 79s
+  300/300 rows, 97s
+2026-11-26 03:06:05 [r6:eval] [r6fix] os_ar6: n 178 exact 0.747 struct 1.000 viol 0 pf 0.000 fwd 3.62
+2026-11-26 03:06:05 [r6:eval] [r6fix] osw_ar6: n 178 exact 0.831 struct 1.000 viol 0 pf 0.000 fwd 1.56
+2026-11-26 03:06:05 [r6:eval] [r6fix] done: 300 rows x 2 arms, wall 97s
+
+=== 2026-11-26 03:06:05 heldout_fresh3 oracle call order, diagnostic (r6fixoo)
+2026-11-26 03:06:11 [r6:eval] [r6fixoo] r6 eval split=heldout_fresh3 rows=300 arms=['m2', 'cross'] m1=ckpt/r5_diff8_s4000.pt m2=ckpt/r6_m2_heads_s1000.pt m2ptr=ckpt/r6_m2ptr_s1000.pt m3=ckpt/r6_m3_s4000.pt ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu os_order=gold oracle_call_order=True
+  50/300 rows, 26s
+  100/300 rows, 41s
+  150/300 rows, 70s
+  200/300 rows, 89s
+  250/300 rows, 109s
+  300/300 rows, 139s
+2026-11-26 03:08:34 [r6:eval] [r6fixoo] m2: n 300 exact 0.357 struct 0.577 viol 0 pf 0.000 fwd 0.61
+2026-11-26 03:08:35 [r6:eval] [r6fixoo] cross: n 300 exact 0.420 struct 0.683 viol 0 pf 0.000 fwd 0.58
+2026-11-26 03:08:35 [r6:eval] [r6fixoo] done: 300 rows x 2 arms, wall 144s
+
+=== 2026-11-26 03:08:35 heldout_fresh2 head / fill arms (r6fix2)
+2026-11-26 03:08:38 [r6:eval] [r6fix2] r6 eval split=heldout_fresh2 rows=300 arms=['os_m2', 'osw_m2', 'os_m1', 'osw_m1', 'fact_gold_fill', 'fact_m1_fill', 'osws_m2', 'osw_m2p'] m1=ckpt/r5_diff8_s4000.pt m2=ckpt/r6_m2_heads_s1000.pt m2ptr=ckpt/r6_m2ptr_s1000.pt m3=ckpt/r6_m3_s4000.pt ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu os_order=gold oracle_call_order=False
+  50/300 rows, 19s
+  100/300 rows, 30s
+  150/300 rows, 52s
+  200/300 rows, 64s
+  250/300 rows, 77s
+  300/300 rows, 100s
+2026-11-26 03:10:24 [r6:eval] [r6fix2] os_m2: n 178 exact 0.449 struct 1.000 viol 0 pf 0.000 fwd 0.79
+2026-11-26 03:10:24 [r6:eval] [r6fix2] osw_m2: n 178 exact 0.753 struct 1.000 viol 0 pf 0.000 fwd 0.82
+2026-11-26 03:10:24 [r6:eval] [r6fix2] os_m1: n 178 exact 0.270 struct 1.000 viol 28 pf 0.157 fwd 0.84
+2026-11-26 03:10:24 [r6:eval] [r6fix2] osw_m1: n 178 exact 0.584 struct 1.000 viol 0 pf 0.000 fwd 1.00
+2026-11-26 03:10:25 [r6:eval] [r6fix2] fact_gold_fill: n 178 exact 0.449 struct 1.000 viol 0 pf 0.000 fwd 0.79
+2026-11-26 03:10:25 [r6:eval] [r6fix2] fact_m1_fill: n 300 exact 0.387 struct 0.557 viol 0 pf 0.000 fwd 0.57
+2026-11-26 03:10:25 [r6:eval] [r6fix2] osws_m2: n 178 exact 0.685 struct 1.000 viol 0 pf 0.000 fwd 0.80
+2026-11-26 03:10:26 [r6:eval] [r6fix2] osw_m2p: n 178 exact 0.781 struct 1.000 viol 1 pf 0.006 fwd 0.00
+2026-11-26 03:10:26 [r6:eval] [r6fix2] done: 300 rows x 8 arms, wall 103s
+
+=== 2026-11-26 03:10:26 heldout_fresh2 AR|OS, AR|OSW (r6fix2)
+2026-11-26 03:10:29 [r6:eval] [r6fix2] r6 eval split=heldout_fresh2 rows=300 arms=['os_ar', 'osw_ar'] m1=ckpt/r5_diff8_s4000.pt m2= m2ptr= m3= ar=ckpt/r6_ar6_s2000.pt tail=0 threads=1 device=cpu os_order=gold oracle_call_order=False
+  50/300 rows, 23s
+  100/300 rows, 31s
+  150/300 rows, 59s
+  200/300 rows, 73s
+  250/300 rows, 86s
+  300/300 rows, 106s
+2026-11-26 03:12:23 [r6:eval] [r6fix2] os_ar6: n 178 exact 0.764 struct 1.000 viol 0 pf 0.000 fwd 3.62
+2026-11-26 03:12:23 [r6:eval] [r6fix2] osw_ar6: n 178 exact 0.848 struct 1.000 viol 0 pf 0.000 fwd 1.52
+2026-11-26 03:12:23 [r6:eval] [r6fix2] done: 300 rows x 2 arms, wall 107s
+
+=== 2026-11-26 03:12:24 heldout_fresh2 oracle call order, diagnostic (r6fix2oo)
+2026-11-26 03:12:30 [r6:eval] [r6fix2oo] r6 eval split=heldout_fresh2 rows=300 arms=['m2', 'cross'] m1=ckpt/r5_diff8_s4000.pt m2=ckpt/r6_m2_heads_s1000.pt m2ptr=ckpt/r6_m2ptr_s1000.pt m3=ckpt/r6_m3_s4000.pt ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu os_order=gold oracle_call_order=True
+  50/300 rows, 26s
+  100/300 rows, 38s
+  150/300 rows, 61s
+  200/300 rows, 77s
+  250/300 rows, 92s
+  300/300 rows, 115s
+2026-11-26 03:14:29 [r6:eval] [r6fix2oo] m2: n 300 exact 0.400 struct 0.640 viol 0 pf 0.000 fwd 0.61
+2026-11-26 03:14:29 [r6:eval] [r6fix2oo] cross: n 300 exact 0.487 struct 0.743 viol 0 pf 0.000 fwd 0.51
+2026-11-26 03:14:29 [r6:eval] [r6fix2oo] done: 300 rows x 2 arms, wall 120s
+
+=== 2026-11-26 03:14:30 done

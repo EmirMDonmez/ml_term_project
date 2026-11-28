@@ -1,0 +1,428 @@
+
+=== 2026-11-25 18:13:10 1 feats
+2026-11-25 18:13:29 [r6:feats] ckpt=ckpt/r5_diff8_s4000.pt sha8=c6d4441e splits={'train_r3': 8728, 'r5_aug': 8447, 'dev': 256, 'heldout_clean': 300, 'heldout_fresh': 300} rows=18031 device=mps batch=8 -> /Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/cache/r6_feats_c6d4441e.pt
+2026-11-25 18:14:09 [r6:feats] 8/18031 rows 0s
+2026-11-25 18:14:40 [r6:feats] 1608/18031 rows 31s
+2026-11-25 18:15:13 [r6:feats] 3208/18031 rows 64s
+2026-11-25 18:15:52 [r6:feats] 4808/18031 rows 103s
+2026-11-25 18:16:33 [r6:feats] 6408/18031 rows 145s
+2026-11-25 18:17:16 [r6:feats] 8008/18031 rows 187s
+2026-11-25 18:18:04 [r6:feats] 9608/18031 rows 235s
+2026-11-25 18:18:59 [r6:feats] 11208/18031 rows 291s
+2026-11-25 18:20:02 [r6:feats] 12808/18031 rows 353s
+2026-11-25 18:20:59 [r6:feats] 14408/18031 rows 411s
+2026-11-25 18:21:55 [r6:feats] 16008/18031 rows 466s
+2026-11-25 18:22:51 [r6:feats] 17608/18031 rows 522s
+2026-11-25 18:23:17 [r6:feats] done 18031 rows in 588s, q tokens 276934, anchor_maxdev 4.92e-07, envs 6 -> /Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/cache/r6_feats_c6d4441e.pt
+./r6_chain_a.sh: line 7: syntax error near unexpected token `('
+
+=== 2026-11-25 18:23:34 1 feats: already built, skipped
+
+=== 2026-11-25 18:23:34 2 heads in background, CPU
+
+=== 2026-11-25 18:23:34 3 pilots
+2026-11-25 18:23:51 [r6:m3:pilot] arm=m3 init=ckpt/r2_ar8.pt params trunk 52,154,848 + head 856,579 = 53,011,427 (+1.64% vs AR) train=8728 aug=8447 eval={'heldout_clean': 300, 'heldout_fresh': 300} steps=300 (pilot of the 4000-step schedule) B=8 lr=0.0001 head_mult=10.0 warmup=200 cosine->10% over 4000 clip 1.0 wd 0 device=mps threads=4 seed=0 saves=[]
+2026-11-25 18:24:02 [r6:m3:pilot] eval step 0 heldout_clean: n 300 loss 4.9470 keys 0.7599 ncalls 1.1875 tools 0.8736 value 2.1260 struct 0.0767 exact 0.0300 failed 103 violations 0
+2026-11-25 18:24:12 [r6:m3:pilot] eval step 0 heldout_fresh: n 300 loss 5.1171 keys 0.7809 ncalls 1.1870 tools 0.8738 value 2.2754 struct 0.0800 exact 0.0367 failed 105 violations 0
+2026-11-25 18:25:44 [r6:m3:pilot] step 100/300 gn 67.8007 keys 0.8410 loss 3.9587 ncalls 1.0483 tools 0.5324 value 1.5371 lr 5.00e-05 unreachable slots 1/1133 0.92s/step(incl eval) elapsed 2.1min mps_drv 10.5GB
+2026-11-25 18:25:53 [r6:m3:pilot] eval step 100 heldout_clean: n 300 loss 3.7421 keys 1.0146 ncalls 0.9887 tools 0.3749 value 1.3639 struct 0.3333 exact 0.3000 failed 68 violations 0
+2026-11-25 18:26:03 [r6:m3:pilot] eval step 100 heldout_fresh: n 300 loss 3.6807 keys 0.9623 ncalls 0.9948 tools 0.3731 value 1.3506 struct 0.3267 exact 0.2733 failed 73 violations 0
+2026-11-25 18:27:37 [r6:m3:pilot] step 200/300 gn 141.4096 keys 1.6692 loss 4.2202 ncalls 0.8412 tools 0.5622 value 1.1476 lr 1.00e-04 unreachable slots 6/2261 1.02s/step(incl eval) elapsed 4.0min mps_drv 10.5GB
+2026-11-25 18:27:46 [r6:m3:pilot] eval step 200 heldout_clean: n 300 loss 3.6848 keys 1.0483 ncalls 0.9029 tools 0.4630 value 1.2705 struct 0.3900 exact 0.3833 failed 2 violations 0
+2026-11-25 18:27:56 [r6:m3:pilot] eval step 200 heldout_fresh: n 300 loss 3.9173 keys 1.1771 ncalls 0.9255 tools 0.4512 value 1.3635 struct 0.3867 exact 0.3800 failed 5 violations 0
+2026-11-25 18:36:55 [r6:m3:pilot] step 300/300 gn 125.2582 keys 1.0806 loss 3.0336 ncalls 0.4824 tools 0.4962 value 0.9744 lr 9.98e-05 unreachable slots 10/3442 2.54s/step(incl eval) elapsed 13.3min mps_drv 11.5GB
+2026-11-25 18:37:05 [r6:m3:pilot] eval step 300 heldout_clean: n 300 loss 3.0046 keys 0.7558 ncalls 0.5919 tools 0.3923 value 1.2646 struct 0.3700 exact 0.3267 failed 59 violations 0
+2026-11-25 18:37:24 [r6:m3:pilot] eval step 300 heldout_fresh: n 300 loss 2.9664 keys 0.6983 ncalls 0.6556 tools 0.4039 value 1.2086 struct 0.3867 exact 0.3167 failed 54 violations 0
+2026-11-25 18:37:24 [r6:m3:pilot] PILOT m3 lr 0.0001: hc+hf loss [5.032, 3.7114, 3.801, 2.9855] -> stable: run with --lr 0.0001
+2026-11-25 18:39:45 [r6:ar6:pilot] arm=ar6 init=ckpt/r2_ar8.pt params trunk 52,154,848 + head 0 = 52,154,848 (+0.00% vs AR) train=8728 aug=8447 eval={'heldout_clean': 300, 'heldout_fresh': 300} steps=300 (pilot of the 4000-step schedule) B=8 lr=0.0001 head_mult=- warmup=200 cosine->10% over 4000 clip 1.0 wd 0 device=mps threads=4 seed=0 saves=[]
+2026-11-25 18:39:55 [r6:ar6:pilot] eval step 0 heldout_clean: n 300 loss 0.1679
+2026-11-25 18:40:05 [r6:ar6:pilot] eval step 0 heldout_fresh: n 300 loss 0.2354
+2026-11-25 18:51:19 [r6:ar6:pilot] step 100/300 gn 1.1331 loss 0.0194 tok_acc 0.9976 lr 5.00e-05 truncated targets 11 6.74s/step(incl eval) elapsed 13.9min mps_drv 12.2GB
+2026-11-25 18:54:05 [r6:ar6:pilot] eval step 100 heldout_clean: n 300 loss 0.1475
+2026-11-25 18:54:15 [r6:ar6:pilot] eval step 100 heldout_fresh: n 300 loss 0.2050
+2026-11-25 19:00:07 [r6:ar6:pilot] step 200/300 gn 1.2053 loss 0.0162 tok_acc 0.9979 lr 1.00e-04 truncated targets 26 6.01s/step(incl eval) elapsed 22.7min mps_drv 12.2GB
+2026-11-25 19:01:43 [r6:ar6:pilot] eval step 200 heldout_clean: n 300 loss 0.1311
+2026-11-25 19:16:51 [r6:ar6:pilot] eval step 200 heldout_fresh: n 300 loss 0.1714
+2026-11-25 19:33:23 [r6:ar6:pilot] step 300/300 gn 0.7674 loss 0.0138 tok_acc 0.9974 lr 9.98e-05 truncated targets 48 10.66s/step(incl eval) elapsed 56.0min mps_drv 12.2GB
+2026-11-25 19:33:32 [r6:ar6:pilot] eval step 300 heldout_clean: n 300 loss 0.1269
+2026-11-25 19:33:42 [r6:ar6:pilot] eval step 300 heldout_fresh: n 300 loss 0.1623
+2026-11-25 19:33:42 [r6:ar6:pilot] PILOT ar6 lr 0.0001: hc+hf loss [0.2017, 0.1762, 0.1513, 0.1446] -> stable: run with --lr 0.0001
+lr m3=0.0001 ar6=0.0001
+
+=== 2026-11-25 19:33:43 4 M3
+2026-11-25 19:54:11 [r6:m3:train] arm=m3 init=ckpt/r2_ar8.pt params trunk 52,154,848 + head 856,579 = 53,011,427 (+1.64% vs AR) train=8728 aug=8447 eval={'dev': 256, 'heldout_clean': 300, 'heldout_fresh': 300} steps=4000 B=8 lr=0.0001 head_mult=10.0 warmup=200 cosine->10% over 4000 clip 1.0 wd 0 device=mps threads=4 seed=0 saves=[2000, 3000, 4000]
+2026-11-25 19:54:21 [r6:m3:train] eval step 0 dev: n 256 loss 4.8275 keys 0.7023 ncalls 0.9706 tools 0.8452 value 2.3094 struct 0.0938 exact 0.0312 failed 82 violations 0
+2026-11-25 19:54:32 [r6:m3:train] eval step 0 heldout_clean: n 300 loss 4.9470 keys 0.7599 ncalls 1.1875 tools 0.8736 value 2.1260 struct 0.0767 exact 0.0300 failed 103 violations 0
+2026-11-25 19:54:43 [r6:m3:train] eval step 0 heldout_fresh: n 300 loss 5.1171 keys 0.7809 ncalls 1.1870 tools 0.8738 value 2.2754 struct 0.0800 exact 0.0367 failed 105 violations 0
+2026-11-25 19:56:34 [r6:m3:train] step 100/4000 gn 67.8009 keys 0.8410 loss 3.9587 ncalls 1.0483 tools 0.5324 value 1.5371 lr 5.00e-05 unreachable slots 1/1133 1.11s/step(incl eval) elapsed 22.8min mps_drv 10.5GB
+2026-11-25 20:13:22 [r6:m3:train] step 200/4000 gn 141.6965 keys 1.6710 loss 4.2212 ncalls 0.8411 tools 0.5616 value 1.1476 lr 1.00e-04 unreachable slots 6/2261 5.60s/step(incl eval) elapsed 39.6min mps_drv 10.5GB
+2026-11-25 20:37:34 [r6:m3:train] step 300/4000 gn 153.4417 keys 1.0340 loss 2.9855 ncalls 0.4846 tools 0.5108 value 0.9561 lr 9.98e-05 unreachable slots 10/3442 8.57s/step(incl eval) elapsed 63.8min mps_drv 10.5GB
+2026-11-25 20:54:09 [r6:m3:train] step 400/4000 gn 122.4078 keys 0.6575 loss 2.2465 ncalls 0.2412 tools 0.4489 value 0.8990 lr 9.94e-05 unreachable slots 16/4581 8.91s/step(incl eval) elapsed 80.4min mps_drv 10.5GB
+2026-11-25 21:14:44 [r6:m3:train] step 500/4000 gn 88.4775 keys 0.6629 loss 2.0857 ncalls 0.1632 tools 0.3736 value 0.8860 lr 9.86e-05 unreachable slots 23/5646 9.60s/step(incl eval) elapsed 101.0min mps_drv 10.5GB
+2026-11-25 21:14:53 [r6:m3:train] eval step 500 dev: n 256 loss 2.2916 keys 1.0147 ncalls 0.1470 tools 0.4123 value 0.7177 struct 0.4609 exact 0.3711 failed 24 violations 0
+2026-11-25 21:15:02 [r6:m3:train] eval step 500 heldout_clean: n 300 loss 3.7434 keys 1.5229 ncalls 0.5763 tools 0.3051 value 1.3391 struct 0.4867 exact 0.3800 failed 21 violations 0
+2026-11-25 21:15:11 [r6:m3:train] eval step 500 heldout_fresh: n 300 loss 3.9925 keys 1.5603 ncalls 0.6706 tools 0.3042 value 1.4574 struct 0.4933 exact 0.3767 failed 18 violations 0
+2026-11-25 21:37:39 [r6:m3:train] step 600/4000 gn 197.1945 keys 0.5334 loss 1.8258 ncalls 0.1191 tools 0.3562 value 0.8171 lr 9.76e-05 unreachable slots 23/6823 10.29s/step(incl eval) elapsed 123.9min mps_drv 10.5GB
+2026-11-25 21:47:31 [r6:m3:train] step 700/4000 gn 59.8686 keys 0.4344 loss 1.5880 ncalls 0.1079 tools 0.3191 value 0.7267 lr 9.62e-05 unreachable slots 25/7921 9.67s/step(incl eval) elapsed 133.8min mps_drv 10.5GB
+2026-11-25 22:04:04 [r6:m3:train] step 800/4000 gn 67.9243 keys 0.3160 loss 1.4649 ncalls 0.1033 tools 0.3114 value 0.7342 lr 9.46e-05 unreachable slots 31/9080 9.70s/step(incl eval) elapsed 150.3min mps_drv 10.5GB
+2026-11-25 22:20:37 [r6:m3:train] step 900/4000 gn 77.2146 keys 0.2947 loss 1.3243 ncalls 0.0764 tools 0.2739 value 0.6793 lr 9.27e-05 unreachable slots 34/10205 9.73s/step(incl eval) elapsed 166.9min mps_drv 10.5GB
+2026-11-25 22:22:15 [r6:m3:train] step 1000/4000 gn 63.9079 keys 0.2646 loss 1.2689 ncalls 0.0590 tools 0.2508 value 0.6945 lr 9.05e-05 unreachable slots 36/11330 8.85s/step(incl eval) elapsed 168.5min mps_drv 10.5GB
+2026-11-25 22:37:26 [r6:m3:train] eval step 1000 dev: n 256 loss 0.9992 keys 0.1927 ncalls 0.0772 tools 0.2174 value 0.5120 struct 0.7695 exact 0.5586 failed 6 violations 0
+2026-11-25 22:37:35 [r6:m3:train] eval step 1000 heldout_clean: n 300 loss 2.8722 keys 0.4564 ncalls 0.7531 tools 0.2249 value 1.4379 struct 0.6500 exact 0.4833 failed 9 violations 0
+2026-11-25 22:37:44 [r6:m3:train] eval step 1000 heldout_fresh: n 300 loss 2.7602 keys 0.3800 ncalls 0.8563 tools 0.2454 value 1.2786 struct 0.6433 exact 0.4400 failed 8 violations 0
+2026-11-25 22:44:45 [r6:m3:train] step 1100/4000 gn 111.7660 keys 0.2552 loss 1.1786 ncalls 0.0649 tools 0.2287 value 0.6298 lr 8.81e-05 unreachable slots 38/12464 9.27s/step(incl eval) elapsed 191.0min mps_drv 10.5GB
+2026-11-25 22:49:14 [r6:m3:train] step 1200/4000 gn 288.7093 keys 0.2050 loss 1.1210 ncalls 0.0640 tools 0.2163 value 0.6357 lr 8.55e-05 unreachable slots 41/13659 8.73s/step(incl eval) elapsed 195.5min mps_drv 10.5GB
+2026-11-25 22:50:48 [r6:m3:train] step 1300/4000 gn 62.1735 keys 0.1772 loss 1.0166 ncalls 0.0573 tools 0.1852 value 0.5969 lr 8.27e-05 unreachable slots 42/14782 8.13s/step(incl eval) elapsed 197.1min mps_drv 10.5GB
+2026-11-25 22:52:19 [r6:m3:train] step 1400/4000 gn 64.2079 keys 0.2409 loss 1.0342 ncalls 0.0604 tools 0.1971 value 0.5358 lr 7.96e-05 unreachable slots 50/15953 7.61s/step(incl eval) elapsed 198.6min mps_drv 10.5GB
+2026-11-25 22:53:49 [r6:m3:train] step 1500/4000 gn 187.7479 keys 0.1442 loss 0.8579 ncalls 0.0301 tools 0.1425 value 0.5411 lr 7.65e-05 unreachable slots 50/17111 7.16s/step(incl eval) elapsed 200.1min mps_drv 10.5GB
+2026-11-25 22:53:58 [r6:m3:train] eval step 1500 dev: n 256 loss 0.8834 keys 0.2612 ncalls 0.0650 tools 0.1379 value 0.4193 struct 0.8281 exact 0.6406 failed 5 violations 0
+2026-11-25 22:54:07 [r6:m3:train] eval step 1500 heldout_clean: n 300 loss 2.9997 keys 0.4865 ncalls 0.8605 tools 0.2291 value 1.4235 struct 0.6933 exact 0.4733 failed 10 violations 0
+2026-11-25 22:54:16 [r6:m3:train] eval step 1500 heldout_fresh: n 300 loss 3.3175 keys 0.5839 ncalls 1.0909 tools 0.2818 value 1.3609 struct 0.6767 exact 0.4900 failed 12 violations 0
+2026-11-25 22:55:46 [r6:m3:train] step 1600/4000 gn 121.9261 keys 0.2140 loss 1.0010 ncalls 0.0500 tools 0.1455 value 0.5915 lr 7.31e-05 unreachable slots 56/18279 6.79s/step(incl eval) elapsed 202.0min mps_drv 10.5GB
+2026-11-25 22:57:15 [r6:m3:train] step 1700/4000 gn 114.5780 keys 0.1872 loss 0.7596 ncalls 0.0429 tools 0.1359 value 0.3936 lr 6.96e-05 unreachable slots 57/19431 6.44s/step(incl eval) elapsed 203.5min mps_drv 10.5GB
+2026-11-25 22:58:45 [r6:m3:train] step 1800/4000 gn 109.7701 keys 0.1910 loss 0.7645 ncalls 0.0330 tools 0.1201 value 0.4205 lr 6.61e-05 unreachable slots 58/20622 6.13s/step(incl eval) elapsed 205.0min mps_drv 10.5GB
+2026-11-25 23:00:15 [r6:m3:train] step 1900/4000 gn 181.5832 keys 0.1570 loss 0.6475 ncalls 0.0298 tools 0.1061 value 0.3546 lr 6.24e-05 unreachable slots 63/21790 5.86s/step(incl eval) elapsed 206.5min mps_drv 10.5GB
+2026-11-25 23:01:46 [r6:m3:train] step 2000/4000 gn 129.1550 keys 0.1631 loss 0.6965 ncalls 0.0477 tools 0.1229 value 0.3627 lr 5.88e-05 unreachable slots 68/22954 5.61s/step(incl eval) elapsed 208.0min mps_drv 10.6GB
+2026-11-25 23:01:55 [r6:m3:train] eval step 2000 dev: n 256 loss 0.4844 keys 0.1623 ncalls 0.0292 tools 0.0780 value 0.2149 struct 0.9258 exact 0.8008 failed 3 violations 0
+2026-11-25 23:02:04 [r6:m3:train] eval step 2000 heldout_clean: n 300 loss 3.0940 keys 0.4997 ncalls 0.9952 tools 0.2673 value 1.3318 struct 0.7400 exact 0.5400 failed 8 violations 0
+2026-11-25 23:02:13 [r6:m3:train] eval step 2000 heldout_fresh: n 300 loss 3.3219 keys 0.5971 ncalls 1.2322 tools 0.3406 value 1.1520 struct 0.6800 exact 0.5367 failed 13 violations 0
+2026-11-25 23:02:13 [r6:m3:train] saved step 2000 -> /Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_m3_s2000.pt
+2026-11-25 23:03:43 [r6:m3:train] step 2100/4000 gn 171.7354 keys 0.0960 loss 0.5741 ncalls 0.0569 tools 0.1017 value 0.3195 lr 5.50e-05 unreachable slots 75/24082 5.40s/step(incl eval) elapsed 210.0min mps_drv 10.6GB
+2026-11-25 23:05:12 [r6:m3:train] step 2200/4000 gn 105.3447 keys 0.1411 loss 0.5449 ncalls 0.0358 tools 0.0837 value 0.2843 lr 5.13e-05 unreachable slots 81/25204 5.19s/step(incl eval) elapsed 211.5min mps_drv 10.6GB
+2026-11-25 23:06:40 [r6:m3:train] step 2300/4000 gn 162.8481 keys 0.1098 loss 0.5226 ncalls 0.0373 tools 0.0824 value 0.2931 lr 4.76e-05 unreachable slots 85/26393 5.01s/step(incl eval) elapsed 212.9min mps_drv 10.6GB
+2026-11-25 23:08:09 [r6:m3:train] step 2400/4000 gn 160.0949 keys 0.0839 loss 0.4681 ncalls 0.0260 tools 0.0714 value 0.2868 lr 4.40e-05 unreachable slots 87/27473 4.84s/step(incl eval) elapsed 214.4min mps_drv 10.6GB
+2026-11-25 23:09:38 [r6:m3:train] step 2500/4000 gn 153.8144 keys 0.0933 loss 0.4613 ncalls 0.0378 tools 0.0794 value 0.2508 lr 4.04e-05 unreachable slots 92/28645 4.68s/step(incl eval) elapsed 215.9min mps_drv 10.5GB
+2026-11-25 23:09:47 [r6:m3:train] eval step 2500 dev: n 256 loss 0.2916 keys 0.0738 ncalls 0.0189 tools 0.0531 value 0.1458 struct 0.9336 exact 0.8281 failed 4 violations 0
+2026-11-25 23:09:56 [r6:m3:train] eval step 2500 heldout_clean: n 300 loss 4.0976 keys 0.6830 ncalls 1.1320 tools 0.3492 value 1.9334 struct 0.7700 exact 0.5733 failed 11 violations 0
+2026-11-25 23:10:05 [r6:m3:train] eval step 2500 heldout_fresh: n 300 loss 3.9227 keys 0.4434 ncalls 1.3245 tools 0.3946 value 1.7601 struct 0.7267 exact 0.5667 failed 13 violations 0
+2026-11-25 23:11:33 [r6:m3:train] step 2600/4000 gn 232.0518 keys 0.0828 loss 0.4670 ncalls 0.0406 tools 0.0761 value 0.2675 lr 3.70e-05 unreachable slots 94/29803 4.54s/step(incl eval) elapsed 217.8min mps_drv 10.5GB
+2026-11-25 23:13:02 [r6:m3:train] step 2700/4000 gn 155.0677 keys 0.0586 loss 0.3989 ncalls 0.0174 tools 0.0611 value 0.2617 lr 3.36e-05 unreachable slots 97/30952 4.41s/step(incl eval) elapsed 219.3min mps_drv 10.5GB
+2026-11-25 23:14:31 [r6:m3:train] step 2800/4000 gn 193.2008 keys 0.1017 loss 0.3272 ncalls 0.0121 tools 0.0442 value 0.1691 lr 3.04e-05 unreachable slots 99/32103 4.28s/step(incl eval) elapsed 220.8min mps_drv 10.6GB
+2026-11-25 23:16:00 [r6:m3:train] step 2900/4000 gn 162.7364 keys 0.0560 loss 0.3533 ncalls 0.0395 tools 0.0548 value 0.2030 lr 2.74e-05 unreachable slots 101/33219 4.16s/step(incl eval) elapsed 222.3min mps_drv 10.6GB
+2026-11-25 23:17:29 [r6:m3:train] step 3000/4000 gn 164.3209 keys 0.1015 loss 0.4005 ncalls 0.0165 tools 0.0463 value 0.2363 lr 2.45e-05 unreachable slots 104/34424 4.06s/step(incl eval) elapsed 223.8min mps_drv 10.5GB
+2026-11-25 23:17:37 [r6:m3:train] eval step 3000 dev: n 256 loss 0.2375 keys 0.0592 ncalls 0.0229 tools 0.0447 value 0.1107 struct 0.9688 exact 0.8828 failed 2 violations 0
+2026-11-25 23:17:46 [r6:m3:train] eval step 3000 heldout_clean: n 300 loss 4.2206 keys 0.6177 ncalls 1.2908 tools 0.3349 value 1.9772 struct 0.7800 exact 0.5967 failed 8 violations 0
+2026-11-25 23:17:55 [r6:m3:train] eval step 3000 heldout_fresh: n 300 loss 4.3959 keys 0.5148 ncalls 1.5011 tools 0.4168 value 1.9630 struct 0.7100 exact 0.5867 failed 11 violations 0
+2026-11-25 23:17:55 [r6:m3:train] saved step 3000 -> /Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_m3_s3000.pt
+2026-11-25 23:19:24 [r6:m3:train] step 3100/4000 gn 448.9640 keys 0.0763 loss 0.3169 ncalls 0.0191 tools 0.0410 value 0.1805 lr 2.19e-05 unreachable slots 106/35586 3.96s/step(incl eval) elapsed 225.7min mps_drv 10.5GB
+2026-11-25 23:20:53 [r6:m3:train] step 3200/4000 gn 285.8921 keys 0.0459 loss 0.2698 ncalls 0.0182 tools 0.0408 value 0.1648 lr 1.95e-05 unreachable slots 111/36764 3.87s/step(incl eval) elapsed 227.2min mps_drv 10.5GB
+2026-11-25 23:22:22 [r6:m3:train] step 3300/4000 gn 321.7925 keys 0.0680 loss 0.3434 ncalls 0.0253 tools 0.0411 value 0.2091 lr 1.73e-05 unreachable slots 114/37954 3.78s/step(incl eval) elapsed 228.6min mps_drv 10.5GB
+2026-11-25 23:23:50 [r6:m3:train] step 3400/4000 gn 342.7551 keys 0.0508 loss 0.2691 ncalls 0.0284 tools 0.0355 value 0.1543 lr 1.54e-05 unreachable slots 117/39098 3.69s/step(incl eval) elapsed 230.1min mps_drv 10.5GB
+2026-11-25 23:25:19 [r6:m3:train] step 3500/4000 gn 258.0097 keys 0.0910 loss 0.3103 ncalls 0.0400 tools 0.0325 value 0.1467 lr 1.38e-05 unreachable slots 120/40257 3.61s/step(incl eval) elapsed 231.6min mps_drv 10.5GB
+2026-11-25 23:25:27 [r6:m3:train] eval step 3500 dev: n 256 loss 0.1986 keys 0.0542 ncalls 0.0236 tools 0.0269 value 0.0939 struct 0.9766 exact 0.9102 failed 1 violations 0
+2026-11-25 23:25:36 [r6:m3:train] eval step 3500 heldout_clean: n 300 loss 4.5234 keys 0.6543 ncalls 1.4843 tools 0.4147 value 1.9701 struct 0.7633 exact 0.5967 failed 10 violations 0
+2026-11-25 23:25:45 [r6:m3:train] eval step 3500 heldout_fresh: n 300 loss 4.6245 keys 0.4902 ncalls 1.7171 tools 0.5050 value 1.9123 struct 0.7433 exact 0.6133 failed 12 violations 0
+2026-11-25 23:27:13 [r6:m3:train] step 3600/4000 gn 322.6300 keys 0.0184 loss 0.2215 ncalls 0.0126 tools 0.0372 value 0.1533 lr 1.25e-05 unreachable slots 125/41434 3.54s/step(incl eval) elapsed 233.5min mps_drv 10.5GB
+2026-11-25 23:28:42 [r6:m3:train] step 3700/4000 gn 534.9926 keys 0.0862 loss 0.2967 ncalls 0.0109 tools 0.0212 value 0.1784 lr 1.14e-05 unreachable slots 129/42593 3.47s/step(incl eval) elapsed 235.0min mps_drv 10.5GB
+2026-11-25 23:30:10 [r6:m3:train] step 3800/4000 gn 284.5494 keys 0.0331 loss 0.2176 ncalls 0.0221 tools 0.0259 value 0.1365 lr 1.06e-05 unreachable slots 132/43814 3.40s/step(incl eval) elapsed 236.4min mps_drv 10.5GB
+2026-11-25 23:31:38 [r6:m3:train] step 3900/4000 gn 477.1813 keys 0.1270 loss 0.3055 ncalls 0.0289 tools 0.0344 value 0.1152 lr 1.02e-05 unreachable slots 137/44971 3.34s/step(incl eval) elapsed 237.9min mps_drv 10.5GB
+2026-11-25 23:33:07 [r6:m3:train] step 4000/4000 gn 497.0178 keys 0.0689 loss 0.2624 ncalls 0.0177 tools 0.0312 value 0.1446 lr 1.00e-05 unreachable slots 144/46119 3.28s/step(incl eval) elapsed 239.4min mps_drv 10.5GB
+2026-11-25 23:33:15 [r6:m3:train] eval step 4000 dev: n 256 loss 0.1969 keys 0.0545 ncalls 0.0327 tools 0.0302 value 0.0796 struct 0.9766 exact 0.9258 failed 1 violations 0
+2026-11-25 23:33:24 [r6:m3:train] eval step 4000 heldout_clean: n 300 loss 5.3818 keys 0.8317 ncalls 1.6659 tools 0.4906 value 2.3936 struct 0.7600 exact 0.6033 failed 7 violations 0
+2026-11-25 23:33:33 [r6:m3:train] eval step 4000 heldout_fresh: n 300 loss 5.5139 keys 0.6061 ncalls 1.9355 tools 0.5630 value 2.4094 struct 0.7333 exact 0.6067 failed 11 violations 0
+2026-11-25 23:33:33 [r6:m3:train] saved step 4000 -> /Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_m3_s4000.pt
+2026-11-25 23:33:33 [r6:m3:train] DONE 4000 steps in 239.8 min; ckpts ['/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_m3_s2000.pt', '/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_m3_s3000.pt', '/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_m3_s4000.pt']
+
+=== 2026-11-25 23:33:34 5 AR6
+2026-11-25 23:33:53 [r6:ar6:train] arm=ar6 init=ckpt/r2_ar8.pt params trunk 52,154,848 + head 0 = 52,154,848 (+0.00% vs AR) train=8728 aug=8447 eval={'dev': 256} steps=4000 B=8 lr=0.0001 head_mult=- warmup=200 cosine->10% over 4000 clip 1.0 wd 0 device=mps threads=4 seed=0 saves=[2000, 3000, 4000]
+2026-11-25 23:34:03 [r6:ar6:train] eval step 0 dev: n 256 loss 0.0004
+2026-11-25 23:35:37 [r6:ar6:train] step 100/4000 gn 1.1331 loss 0.0194 tok_acc 0.9976 lr 5.00e-05 truncated targets 11 0.94s/step(incl eval) elapsed 2.0min mps_drv 12.2GB
+2026-11-25 23:37:11 [r6:ar6:train] step 200/4000 gn 1.2053 loss 0.0162 tok_acc 0.9979 lr 1.00e-04 truncated targets 26 0.94s/step(incl eval) elapsed 3.6min mps_drv 12.2GB
+2026-11-25 23:38:44 [r6:ar6:train] step 300/4000 gn 0.7674 loss 0.0138 tok_acc 0.9974 lr 9.98e-05 truncated targets 48 0.94s/step(incl eval) elapsed 5.2min mps_drv 12.2GB
+2026-11-25 23:40:18 [r6:ar6:train] step 400/4000 gn 0.6930 loss 0.0089 tok_acc 0.9981 lr 9.94e-05 truncated targets 65 0.94s/step(incl eval) elapsed 6.7min mps_drv 12.2GB
+2026-11-25 23:41:52 [r6:ar6:train] step 500/4000 gn 0.4987 loss 0.0066 tok_acc 0.9980 lr 9.86e-05 truncated targets 80 0.94s/step(incl eval) elapsed 8.3min mps_drv 12.2GB
+2026-11-25 23:42:01 [r6:ar6:train] eval step 500 dev: n 256 loss 0.0014
+2026-11-25 23:43:35 [r6:ar6:train] step 600/4000 gn 0.6384 loss 0.0088 tok_acc 0.9979 lr 9.76e-05 truncated targets 99 0.95s/step(incl eval) elapsed 10.0min mps_drv 12.2GB
+2026-11-25 23:45:09 [r6:ar6:train] step 700/4000 gn 0.6034 loss 0.0063 tok_acc 0.9984 lr 9.62e-05 truncated targets 115 0.95s/step(incl eval) elapsed 11.6min mps_drv 12.2GB
+2026-11-25 23:46:42 [r6:ar6:train] step 800/4000 gn 0.4599 loss 0.0050 tok_acc 0.9988 lr 9.46e-05 truncated targets 138 0.95s/step(incl eval) elapsed 13.1min mps_drv 13.2GB
+2026-11-25 23:48:16 [r6:ar6:train] step 900/4000 gn 0.5111 loss 0.0057 tok_acc 0.9986 lr 9.27e-05 truncated targets 152 0.95s/step(incl eval) elapsed 14.7min mps_drv 13.2GB
+2026-11-25 23:49:50 [r6:ar6:train] step 1000/4000 gn 0.3922 loss 0.0043 tok_acc 0.9988 lr 9.05e-05 truncated targets 172 0.95s/step(incl eval) elapsed 16.3min mps_drv 12.2GB
+2026-11-25 23:49:59 [r6:ar6:train] eval step 1000 dev: n 256 loss 0.0055
+2026-11-25 23:51:33 [r6:ar6:train] step 1100/4000 gn 0.3746 loss 0.0027 tok_acc 0.9989 lr 8.81e-05 truncated targets 191 0.95s/step(incl eval) elapsed 18.0min mps_drv 12.2GB
+2026-11-25 23:53:07 [r6:ar6:train] step 1200/4000 gn 0.5386 loss 0.0048 tok_acc 0.9985 lr 8.55e-05 truncated targets 217 0.95s/step(incl eval) elapsed 19.5min mps_drv 12.3GB
+2026-11-25 23:54:40 [r6:ar6:train] step 1300/4000 gn 0.3272 loss 0.0022 tok_acc 0.9992 lr 8.27e-05 truncated targets 230 0.95s/step(incl eval) elapsed 21.1min mps_drv 12.3GB
+2026-11-25 23:56:14 [r6:ar6:train] step 1400/4000 gn 0.3600 loss 0.0041 tok_acc 0.9988 lr 7.96e-05 truncated targets 252 0.95s/step(incl eval) elapsed 22.7min mps_drv 12.3GB
+2026-11-25 23:57:47 [r6:ar6:train] step 1500/4000 gn 0.5653 loss 0.0068 tok_acc 0.9984 lr 7.65e-05 truncated targets 268 0.95s/step(incl eval) elapsed 24.2min mps_drv 12.3GB
+2026-11-25 23:57:57 [r6:ar6:train] eval step 1500 dev: n 256 loss 0.0005
+2026-11-25 23:59:31 [r6:ar6:train] step 1600/4000 gn 0.3024 loss 0.0032 tok_acc 0.9993 lr 7.31e-05 truncated targets 292 0.95s/step(incl eval) elapsed 25.9min mps_drv 12.3GB
+2026-11-26 00:01:04 [r6:ar6:train] step 1700/4000 gn 0.1998 loss 0.0019 tok_acc 0.9995 lr 6.96e-05 truncated targets 307 0.95s/step(incl eval) elapsed 27.5min mps_drv 12.3GB
+2026-11-26 00:02:38 [r6:ar6:train] step 1800/4000 gn 0.2294 loss 0.0018 tok_acc 0.9992 lr 6.61e-05 truncated targets 322 0.95s/step(incl eval) elapsed 29.1min mps_drv 12.3GB
+2026-11-26 00:04:12 [r6:ar6:train] step 1900/4000 gn 0.2347 loss 0.0014 tok_acc 0.9996 lr 6.24e-05 truncated targets 346 0.95s/step(incl eval) elapsed 30.6min mps_drv 12.3GB
+2026-11-26 00:05:46 [r6:ar6:train] step 2000/4000 gn 0.4176 loss 0.0039 tok_acc 0.9989 lr 5.88e-05 truncated targets 362 0.95s/step(incl eval) elapsed 32.2min mps_drv 12.3GB
+2026-11-26 00:05:55 [r6:ar6:train] eval step 2000 dev: n 256 loss 0.0004
+2026-11-26 00:05:55 [r6:ar6:train] saved step 2000 -> /Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_ar6_s2000.pt
+2026-11-26 00:07:29 [r6:ar6:train] step 2100/4000 gn 0.3749 loss 0.0039 tok_acc 0.9993 lr 5.50e-05 truncated targets 375 0.96s/step(incl eval) elapsed 33.9min mps_drv 13.3GB
+2026-11-26 00:09:03 [r6:ar6:train] step 2200/4000 gn 0.3287 loss 0.0016 tok_acc 0.9994 lr 5.13e-05 truncated targets 398 0.95s/step(incl eval) elapsed 35.5min mps_drv 13.3GB
+2026-11-26 00:10:37 [r6:ar6:train] step 2300/4000 gn 0.4600 loss 0.0042 tok_acc 0.9988 lr 4.76e-05 truncated targets 415 0.95s/step(incl eval) elapsed 37.0min mps_drv 13.3GB
+2026-11-26 00:12:10 [r6:ar6:train] step 2400/4000 gn 0.2205 loss 0.0027 tok_acc 0.9995 lr 4.40e-05 truncated targets 434 0.95s/step(incl eval) elapsed 38.6min mps_drv 12.3GB
+2026-11-26 00:13:44 [r6:ar6:train] step 2500/4000 gn 0.3078 loss 0.0039 tok_acc 0.9992 lr 4.04e-05 truncated targets 448 0.95s/step(incl eval) elapsed 40.2min mps_drv 12.3GB
+2026-11-26 00:13:53 [r6:ar6:train] eval step 2500 dev: n 256 loss 0.0004
+2026-11-26 00:15:27 [r6:ar6:train] step 2600/4000 gn 0.3508 loss 0.0026 tok_acc 0.9991 lr 3.70e-05 truncated targets 470 0.96s/step(incl eval) elapsed 41.9min mps_drv 12.3GB
+2026-11-26 00:17:01 [r6:ar6:train] step 2700/4000 gn 0.3593 loss 0.0041 tok_acc 0.9993 lr 3.36e-05 truncated targets 491 0.95s/step(incl eval) elapsed 43.4min mps_drv 12.3GB
+2026-11-26 00:18:35 [r6:ar6:train] step 2800/4000 gn 0.2768 loss 0.0025 tok_acc 0.9994 lr 3.04e-05 truncated targets 506 0.95s/step(incl eval) elapsed 45.0min mps_drv 12.5GB
+2026-11-26 00:20:08 [r6:ar6:train] step 2900/4000 gn 0.1986 loss 0.0011 tok_acc 0.9996 lr 2.74e-05 truncated targets 525 0.95s/step(incl eval) elapsed 46.6min mps_drv 12.5GB
+2026-11-26 00:21:42 [r6:ar6:train] step 3000/4000 gn 0.2633 loss 0.0033 tok_acc 0.9995 lr 2.45e-05 truncated targets 540 0.95s/step(incl eval) elapsed 48.1min mps_drv 12.5GB
+2026-11-26 00:21:51 [r6:ar6:train] eval step 3000 dev: n 256 loss 0.0003
+2026-11-26 00:21:52 [r6:ar6:train] saved step 3000 -> /Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_ar6_s3000.pt
+2026-11-26 00:23:26 [r6:ar6:train] step 3100/4000 gn 0.2941 loss 0.0024 tok_acc 0.9994 lr 2.19e-05 truncated targets 565 0.96s/step(incl eval) elapsed 49.9min mps_drv 12.5GB
+2026-11-26 00:24:59 [r6:ar6:train] step 3200/4000 gn 0.2168 loss 0.0026 tok_acc 0.9995 lr 1.95e-05 truncated targets 585 0.96s/step(incl eval) elapsed 51.4min mps_drv 12.5GB
+2026-11-26 00:26:33 [r6:ar6:train] step 3300/4000 gn 0.2780 loss 0.0015 tok_acc 0.9994 lr 1.73e-05 truncated targets 603 0.95s/step(incl eval) elapsed 53.0min mps_drv 12.5GB
+2026-11-26 00:28:07 [r6:ar6:train] step 3400/4000 gn 0.2143 loss 0.0037 tok_acc 0.9994 lr 1.54e-05 truncated targets 620 0.95s/step(incl eval) elapsed 54.5min mps_drv 12.5GB
+2026-11-26 00:29:40 [r6:ar6:train] step 3500/4000 gn 0.2335 loss 0.0022 tok_acc 0.9993 lr 1.38e-05 truncated targets 641 0.95s/step(incl eval) elapsed 56.1min mps_drv 12.5GB
+2026-11-26 00:29:50 [r6:ar6:train] eval step 3500 dev: n 256 loss 0.0002
+2026-11-26 00:31:23 [r6:ar6:train] step 3600/4000 gn 0.1568 loss 0.0017 tok_acc 0.9996 lr 1.25e-05 truncated targets 663 0.96s/step(incl eval) elapsed 57.8min mps_drv 12.5GB
+2026-11-26 00:32:57 [r6:ar6:train] step 3700/4000 gn 0.2405 loss 0.0024 tok_acc 0.9995 lr 1.14e-05 truncated targets 683 0.96s/step(incl eval) elapsed 59.4min mps_drv 12.5GB
+2026-11-26 00:34:30 [r6:ar6:train] step 3800/4000 gn 0.2001 loss 0.0018 tok_acc 0.9997 lr 1.06e-05 truncated targets 709 0.95s/step(incl eval) elapsed 60.9min mps_drv 12.6GB
+2026-11-26 00:36:04 [r6:ar6:train] step 3900/4000 gn 0.1752 loss 0.0010 tok_acc 0.9997 lr 1.02e-05 truncated targets 720 0.95s/step(incl eval) elapsed 62.5min mps_drv 12.5GB
+2026-11-26 00:37:38 [r6:ar6:train] step 4000/4000 gn 0.2881 loss 0.0024 tok_acc 0.9995 lr 1.00e-05 truncated targets 737 0.95s/step(incl eval) elapsed 64.1min mps_drv 12.5GB
+2026-11-26 00:37:47 [r6:ar6:train] eval step 4000 dev: n 256 loss 0.0002
+2026-11-26 00:37:48 [r6:ar6:train] saved step 4000 -> /Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_ar6_s4000.pt
+2026-11-26 00:37:48 [r6:ar6:train] DONE 4000 steps in 64.2 min; ckpts ['/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_ar6_s2000.pt', '/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_ar6_s3000.pt', '/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_ar6_s4000.pt']
+
+=== 2026-11-26 00:37:48 2b wait heads
+2026-11-25 22:51:50 [r6:heads:m2ptr] eval step 3000 dev: n 256 loss 0.2789 keys 0.1604 ncalls 0.0018 tools 0.0321 value 0.0846 struct 0.9648 exact 0.9180 failed 1 violations 0
+2026-11-25 22:51:50 [r6:heads:m2ptr] eval step 3000 heldout_clean: n 300 loss 6.9986 keys 0.9459 ncalls 2.2704 tools 0.5085 value 3.2738 struct 0.7600 exact 0.5833 failed 13 violations 0
+2026-11-25 22:51:51 [r6:heads:m2ptr] eval step 3000 heldout_fresh: n 300 loss 8.6789 keys 2.3473 ncalls 2.5476 tools 0.6977 value 3.0864 struct 0.6800 exact 0.5100 failed 15 violations 0
+2026-11-25 22:51:51 [r6:heads:m2ptr] saved step 3000 -> /Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_m2ptr_s3000.pt
+2026-11-25 22:51:51 [r6:heads:m2ptr] DONE 3000 steps in 159.2 min; ckpts ['/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_m2ptr_s1000.pt', '/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_m2ptr_s2000.pt', '/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_m2ptr_s3000.pt']
+[check 12] MPS-batched fp32 feats vs CPU prefill_states on 32 train rows: max abs diff {'h_last': 9.685754776000977e-07, 'q': 1.7881393432617188e-07, 'anchors': 6.198883056640625e-06}, anchor_maxdev 3.8e-06 (9s)
+[check 12] part 2: ckpt/r6_m2_heads_s3000.pt: decoded structure and widths identical from both sources on 32 rows (39 widths)
+[check 12] OK
+[check 12] 18s
+ALL REQUESTED CHECKS PASSED (12) in 18s
+
+=== 2026-11-26 00:38:07 6 dev evals
+2026-11-26 00:38:10 [r6:eval] [r6d_m2_s1000_t0_heldout_clean] r6 eval split=heldout_clean rows=300 arms=['m2'] m1=ckpt/r5_diff8_s4000.pt m2=ckpt/r6_m2_heads_s1000.pt m2ptr= m3= ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu
+  50/300 rows, 12s
+  100/300 rows, 18s
+  150/300 rows, 31s
+  200/300 rows, 39s
+  250/300 rows, 47s
+  300/300 rows, 59s
+2026-11-26 00:39:14 [r6:eval] [r6d_m2_s1000_t0_heldout_clean] m2: n 300 exact 0.520 struct 0.740 viol 0 pf 0.000 fwd 0.57
+2026-11-26 00:39:14 [r6:eval] [r6d_m2_s1000_t0_heldout_clean] done: 300 rows x 1 arms, wall 63s
+2026-11-26 00:39:17 [r6:eval] [r6d_m2_s1000_t8_heldout_clean] r6 eval split=heldout_clean rows=300 arms=['m2'] m1=ckpt/r5_diff8_s4000.pt m2=ckpt/r6_m2_heads_s1000.pt m2ptr= m3= ar=ckpt/r2_ar8.pt tail=8 threads=4 device=cpu
+  50/300 rows, 12s
+  100/300 rows, 18s
+  150/300 rows, 31s
+  200/300 rows, 39s
+  250/300 rows, 47s
+  300/300 rows, 60s
+2026-11-26 00:40:21 [r6:eval] [r6d_m2_s1000_t8_heldout_clean] m2: n 300 exact 0.520 struct 0.740 viol 0 pf 0.000 fwd 0.57
+2026-11-26 00:40:21 [r6:eval] [r6d_m2_s1000_t8_heldout_clean] done: 300 rows x 1 arms, wall 64s
+2026-11-26 00:40:24 [r6:eval] [r6d_m2ptr_s1000_heldout_clean] r6 eval split=heldout_clean rows=300 arms=['m2ptr'] m1=ckpt/r5_diff8_s4000.pt m2= m2ptr=ckpt/r6_m2ptr_s1000.pt m3= ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu
+  50/300 rows, 11s
+  100/300 rows, 17s
+  150/300 rows, 28s
+  200/300 rows, 36s
+  250/300 rows, 43s
+  300/300 rows, 54s
+2026-11-26 00:41:22 [r6:eval] [r6d_m2ptr_s1000_heldout_clean] m2ptr: n 300 exact 0.570 struct 0.750 viol 10 pf 0.033 fwd 0.00
+2026-11-26 00:41:22 [r6:eval] [r6d_m2ptr_s1000_heldout_clean] done: 300 rows x 1 arms, wall 58s
+2026-11-26 00:41:25 [r6:eval] [r6d_m2_s2000_t0_heldout_clean] r6 eval split=heldout_clean rows=300 arms=['m2'] m1=ckpt/r5_diff8_s4000.pt m2=ckpt/r6_m2_heads_s2000.pt m2ptr= m3= ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu
+  50/300 rows, 12s
+  100/300 rows, 18s
+  150/300 rows, 31s
+  200/300 rows, 39s
+  250/300 rows, 47s
+  300/300 rows, 59s
+2026-11-26 00:42:28 [r6:eval] [r6d_m2_s2000_t0_heldout_clean] m2: n 300 exact 0.517 struct 0.723 viol 0 pf 0.000 fwd 0.59
+2026-11-26 00:42:28 [r6:eval] [r6d_m2_s2000_t0_heldout_clean] done: 300 rows x 1 arms, wall 63s
+2026-11-26 00:42:31 [r6:eval] [r6d_m2_s2000_t8_heldout_clean] r6 eval split=heldout_clean rows=300 arms=['m2'] m1=ckpt/r5_diff8_s4000.pt m2=ckpt/r6_m2_heads_s2000.pt m2ptr= m3= ar=ckpt/r2_ar8.pt tail=8 threads=4 device=cpu
+  50/300 rows, 12s
+  100/300 rows, 19s
+  150/300 rows, 32s
+  200/300 rows, 40s
+  250/300 rows, 48s
+  300/300 rows, 61s
+2026-11-26 00:43:36 [r6:eval] [r6d_m2_s2000_t8_heldout_clean] m2: n 300 exact 0.517 struct 0.723 viol 0 pf 0.000 fwd 0.59
+2026-11-26 00:43:36 [r6:eval] [r6d_m2_s2000_t8_heldout_clean] done: 300 rows x 1 arms, wall 65s
+2026-11-26 00:43:39 [r6:eval] [r6d_m2ptr_s2000_heldout_clean] r6 eval split=heldout_clean rows=300 arms=['m2ptr'] m1=ckpt/r5_diff8_s4000.pt m2= m2ptr=ckpt/r6_m2ptr_s2000.pt m3= ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu
+  50/300 rows, 11s
+  100/300 rows, 17s
+  150/300 rows, 28s
+  200/300 rows, 35s
+  250/300 rows, 43s
+  300/300 rows, 54s
+2026-11-26 00:44:37 [r6:eval] [r6d_m2ptr_s2000_heldout_clean] m2ptr: n 300 exact 0.550 struct 0.753 viol 9 pf 0.030 fwd 0.00
+2026-11-26 00:44:37 [r6:eval] [r6d_m2ptr_s2000_heldout_clean] done: 300 rows x 1 arms, wall 58s
+2026-11-26 00:44:41 [r6:eval] [r6d_m2_s3000_t0_heldout_clean] r6 eval split=heldout_clean rows=300 arms=['m2'] m1=ckpt/r5_diff8_s4000.pt m2=ckpt/r6_m2_heads_s3000.pt m2ptr= m3= ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu
+  50/300 rows, 12s
+  100/300 rows, 19s
+  150/300 rows, 32s
+  200/300 rows, 39s
+  250/300 rows, 47s
+  300/300 rows, 60s
+2026-11-26 00:45:44 [r6:eval] [r6d_m2_s3000_t0_heldout_clean] m2: n 300 exact 0.500 struct 0.727 viol 0 pf 0.000 fwd 0.60
+2026-11-26 00:45:44 [r6:eval] [r6d_m2_s3000_t0_heldout_clean] done: 300 rows x 1 arms, wall 64s
+2026-11-26 00:45:48 [r6:eval] [r6d_m2_s3000_t8_heldout_clean] r6 eval split=heldout_clean rows=300 arms=['m2'] m1=ckpt/r5_diff8_s4000.pt m2=ckpt/r6_m2_heads_s3000.pt m2ptr= m3= ar=ckpt/r2_ar8.pt tail=8 threads=4 device=cpu
+  50/300 rows, 12s
+  100/300 rows, 19s
+  150/300 rows, 32s
+  200/300 rows, 40s
+  250/300 rows, 48s
+  300/300 rows, 61s
+2026-11-26 00:46:53 [r6:eval] [r6d_m2_s3000_t8_heldout_clean] m2: n 300 exact 0.500 struct 0.727 viol 0 pf 0.000 fwd 0.60
+2026-11-26 00:46:53 [r6:eval] [r6d_m2_s3000_t8_heldout_clean] done: 300 rows x 1 arms, wall 65s
+2026-11-26 00:46:56 [r6:eval] [r6d_m2ptr_s3000_heldout_clean] r6 eval split=heldout_clean rows=300 arms=['m2ptr'] m1=ckpt/r5_diff8_s4000.pt m2= m2ptr=ckpt/r6_m2ptr_s3000.pt m3= ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu
+  50/300 rows, 11s
+  100/300 rows, 17s
+  150/300 rows, 28s
+  200/300 rows, 35s
+  250/300 rows, 43s
+  300/300 rows, 53s
+2026-11-26 00:47:53 [r6:eval] [r6d_m2ptr_s3000_heldout_clean] m2ptr: n 300 exact 0.583 struct 0.760 viol 13 pf 0.043 fwd 0.00
+2026-11-26 00:47:53 [r6:eval] [r6d_m2ptr_s3000_heldout_clean] done: 300 rows x 1 arms, wall 57s
+2026-11-26 00:47:57 [r6:eval] [r6d_m3_4k_s2000_heldout_clean] r6 eval split=heldout_clean rows=300 arms=['m3'] m1=ckpt/r5_diff8_s4000.pt m2= m2ptr= m3=ckpt/r6_m3_s2000.pt ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu
+  50/300 rows, 11s
+  100/300 rows, 17s
+  150/300 rows, 28s
+  200/300 rows, 36s
+  250/300 rows, 43s
+  300/300 rows, 54s
+2026-11-26 00:48:54 [r6:eval] [r6d_m3_4k_s2000_heldout_clean] m3: n 300 exact 0.540 struct 0.740 viol 8 pf 0.027 fwd 0.00
+2026-11-26 00:48:54 [r6:eval] [r6d_m3_4k_s2000_heldout_clean] done: 300 rows x 1 arms, wall 58s
+2026-11-26 00:48:58 [r4:taskB] [r6d_ar6_4k_s2000_heldout_clean] r4 constrained-AR ckpt=ckpt/r6_ar6_s2000.pt split=heldout_clean rows=300 cfgs=['copy_range'] max_new=56 max_calls=2 m_str=16 m_num=6 merges=True cpu threads=1
+2026-11-26 00:50:27 [r4:taskB] [r6d_ar6_4k_s2000_heldout_clean_copy_range] r4 car cfg=copy_range (copy=True num=range vr=False): exact 0.667 names 0.753 parse_fail 0.000 fwd/row 5.82 (decode 4.82) forced/row 14.33 value errors 18 in 18 rows; empty-slot rows 0; vr refusals 0; A-validator violations 0; cpu fwd 296 ms/row grammar 0.9 ms/row wall 87s cats {invalid:0.278, irrelevant:0.700, missing:0.472, negation:0.933, parallel:0.778, positive:0.685}
+2026-11-26 00:50:30 [r6:eval] [r6d_m3_4k_s3000_heldout_clean] r6 eval split=heldout_clean rows=300 arms=['m3'] m1=ckpt/r5_diff8_s4000.pt m2= m2ptr= m3=ckpt/r6_m3_s3000.pt ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu
+  50/300 rows, 11s
+  100/300 rows, 17s
+  150/300 rows, 28s
+  200/300 rows, 35s
+  250/300 rows, 43s
+  300/300 rows, 53s
+2026-11-26 00:51:27 [r6:eval] [r6d_m3_4k_s3000_heldout_clean] m3: n 300 exact 0.597 struct 0.780 viol 8 pf 0.027 fwd 0.00
+2026-11-26 00:51:27 [r6:eval] [r6d_m3_4k_s3000_heldout_clean] done: 300 rows x 1 arms, wall 57s
+2026-11-26 00:51:30 [r4:taskB] [r6d_ar6_4k_s3000_heldout_clean] r4 constrained-AR ckpt=ckpt/r6_ar6_s3000.pt split=heldout_clean rows=300 cfgs=['copy_range'] max_new=56 max_calls=2 m_str=16 m_num=6 merges=True cpu threads=1
+2026-11-26 00:52:59 [r4:taskB] [r6d_ar6_4k_s3000_heldout_clean_copy_range] r4 car cfg=copy_range (copy=True num=range vr=False): exact 0.653 names 0.750 parse_fail 0.000 fwd/row 5.85 (decode 4.85) forced/row 14.39 value errors 22 in 22 rows; empty-slot rows 0; vr refusals 0; A-validator violations 0; cpu fwd 297 ms/row grammar 0.9 ms/row wall 87s cats {invalid:0.222, irrelevant:0.700, missing:0.500, negation:0.933, parallel:0.778, positive:0.661}
+2026-11-26 00:53:03 [r6:eval] [r6d_m3_4k_s4000_heldout_clean] r6 eval split=heldout_clean rows=300 arms=['m3'] m1=ckpt/r5_diff8_s4000.pt m2= m2ptr= m3=ckpt/r6_m3_s4000.pt ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu
+  50/300 rows, 11s
+  100/300 rows, 17s
+  150/300 rows, 28s
+  200/300 rows, 36s
+  250/300 rows, 43s
+  300/300 rows, 54s
+2026-11-26 00:54:00 [r6:eval] [r6d_m3_4k_s4000_heldout_clean] m3: n 300 exact 0.603 struct 0.760 viol 7 pf 0.023 fwd 0.00
+2026-11-26 00:54:00 [r6:eval] [r6d_m3_4k_s4000_heldout_clean] done: 300 rows x 1 arms, wall 58s
+2026-11-26 00:54:04 [r4:taskB] [r6d_ar6_4k_s4000_heldout_clean] r4 constrained-AR ckpt=ckpt/r6_ar6_s4000.pt split=heldout_clean rows=300 cfgs=['copy_range'] max_new=56 max_calls=2 m_str=16 m_num=6 merges=True cpu threads=1
+2026-11-26 00:55:34 [r4:taskB] [r6d_ar6_4k_s4000_heldout_clean_copy_range] r4 car cfg=copy_range (copy=True num=range vr=False): exact 0.650 names 0.740 parse_fail 0.000 fwd/row 5.82 (decode 4.82) forced/row 14.38 value errors 22 in 22 rows; empty-slot rows 0; vr refusals 0; A-validator violations 0; cpu fwd 300 ms/row grammar 0.9 ms/row wall 88s cats {invalid:0.222, irrelevant:0.700, missing:0.500, negation:0.933, parallel:0.778, positive:0.655}
+2026-11-26 00:55:37 [r6:eval] [r6d_m2_s1000_t0_heldout_fresh] r6 eval split=heldout_fresh rows=300 arms=['m2'] m1=ckpt/r5_diff8_s4000.pt m2=ckpt/r6_m2_heads_s1000.pt m2ptr= m3= ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu
+  50/300 rows, 13s
+  100/300 rows, 19s
+  150/300 rows, 32s
+  200/300 rows, 40s
+  250/300 rows, 48s
+  300/300 rows, 61s
+2026-11-26 00:56:42 [r6:eval] [r6d_m2_s1000_t0_heldout_fresh] m2: n 300 exact 0.460 struct 0.657 viol 0 pf 0.000 fwd 0.59
+2026-11-26 00:56:42 [r6:eval] [r6d_m2_s1000_t0_heldout_fresh] done: 300 rows x 1 arms, wall 65s
+2026-11-26 00:56:45 [r6:eval] [r6d_m2_s1000_t8_heldout_fresh] r6 eval split=heldout_fresh rows=300 arms=['m2'] m1=ckpt/r5_diff8_s4000.pt m2=ckpt/r6_m2_heads_s1000.pt m2ptr= m3= ar=ckpt/r2_ar8.pt tail=8 threads=4 device=cpu
+  50/300 rows, 13s
+  100/300 rows, 19s
+  150/300 rows, 32s
+  200/300 rows, 40s
+  250/300 rows, 48s
+  300/300 rows, 61s
+2026-11-26 00:57:51 [r6:eval] [r6d_m2_s1000_t8_heldout_fresh] m2: n 300 exact 0.460 struct 0.657 viol 0 pf 0.000 fwd 0.59
+2026-11-26 00:57:51 [r6:eval] [r6d_m2_s1000_t8_heldout_fresh] done: 300 rows x 1 arms, wall 65s
+2026-11-26 00:57:54 [r6:eval] [r6d_m2ptr_s1000_heldout_fresh] r6 eval split=heldout_fresh rows=300 arms=['m2ptr'] m1=ckpt/r5_diff8_s4000.pt m2= m2ptr=ckpt/r6_m2ptr_s1000.pt m3= ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu
+  50/300 rows, 11s
+  100/300 rows, 17s
+  150/300 rows, 29s
+  200/300 rows, 36s
+  250/300 rows, 44s
+  300/300 rows, 54s
+2026-11-26 00:58:53 [r6:eval] [r6d_m2ptr_s1000_heldout_fresh] m2ptr: n 300 exact 0.537 struct 0.677 viol 17 pf 0.057 fwd 0.00
+2026-11-26 00:58:53 [r6:eval] [r6d_m2ptr_s1000_heldout_fresh] done: 300 rows x 1 arms, wall 59s
+2026-11-26 00:58:56 [r6:eval] [r6d_m2_s2000_t0_heldout_fresh] r6 eval split=heldout_fresh rows=300 arms=['m2'] m1=ckpt/r5_diff8_s4000.pt m2=ckpt/r6_m2_heads_s2000.pt m2ptr= m3= ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu
+  50/300 rows, 12s
+  100/300 rows, 18s
+  150/300 rows, 31s
+  200/300 rows, 39s
+  250/300 rows, 48s
+  300/300 rows, 60s
+2026-11-26 01:00:00 [r6:eval] [r6d_m2_s2000_t0_heldout_fresh] m2: n 300 exact 0.430 struct 0.640 viol 0 pf 0.000 fwd 0.61
+2026-11-26 01:00:00 [r6:eval] [r6d_m2_s2000_t0_heldout_fresh] done: 300 rows x 1 arms, wall 65s
+2026-11-26 01:00:04 [r6:eval] [r6d_m2_s2000_t8_heldout_fresh] r6 eval split=heldout_fresh rows=300 arms=['m2'] m1=ckpt/r5_diff8_s4000.pt m2=ckpt/r6_m2_heads_s2000.pt m2ptr= m3= ar=ckpt/r2_ar8.pt tail=8 threads=4 device=cpu
+  50/300 rows, 13s
+  100/300 rows, 19s
+  150/300 rows, 32s
+  200/300 rows, 40s
+  250/300 rows, 49s
+  300/300 rows, 62s
+2026-11-26 01:01:10 [r6:eval] [r6d_m2_s2000_t8_heldout_fresh] m2: n 300 exact 0.430 struct 0.640 viol 0 pf 0.000 fwd 0.61
+2026-11-26 01:01:10 [r6:eval] [r6d_m2_s2000_t8_heldout_fresh] done: 300 rows x 1 arms, wall 66s
+2026-11-26 01:01:13 [r6:eval] [r6d_m2ptr_s2000_heldout_fresh] r6 eval split=heldout_fresh rows=300 arms=['m2ptr'] m1=ckpt/r5_diff8_s4000.pt m2= m2ptr=ckpt/r6_m2ptr_s2000.pt m3= ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu
+  50/300 rows, 11s
+  100/300 rows, 17s
+  150/300 rows, 29s
+  200/300 rows, 36s
+  250/300 rows, 44s
+  300/300 rows, 54s
+2026-11-26 01:02:11 [r6:eval] [r6d_m2ptr_s2000_heldout_fresh] m2ptr: n 300 exact 0.510 struct 0.677 viol 14 pf 0.047 fwd 0.00
+2026-11-26 01:02:11 [r6:eval] [r6d_m2ptr_s2000_heldout_fresh] done: 300 rows x 1 arms, wall 58s
+2026-11-26 01:02:14 [r6:eval] [r6d_m2_s3000_t0_heldout_fresh] r6 eval split=heldout_fresh rows=300 arms=['m2'] m1=ckpt/r5_diff8_s4000.pt m2=ckpt/r6_m2_heads_s3000.pt m2ptr= m3= ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu
+  50/300 rows, 12s
+  100/300 rows, 18s
+  150/300 rows, 31s
+  200/300 rows, 39s
+  250/300 rows, 48s
+  300/300 rows, 60s
+2026-11-26 01:03:19 [r6:eval] [r6d_m2_s3000_t0_heldout_fresh] m2: n 300 exact 0.417 struct 0.640 viol 0 pf 0.000 fwd 0.62
+2026-11-26 01:03:19 [r6:eval] [r6d_m2_s3000_t0_heldout_fresh] done: 300 rows x 1 arms, wall 65s
+2026-11-26 01:03:22 [r6:eval] [r6d_m2_s3000_t8_heldout_fresh] r6 eval split=heldout_fresh rows=300 arms=['m2'] m1=ckpt/r5_diff8_s4000.pt m2=ckpt/r6_m2_heads_s3000.pt m2ptr= m3= ar=ckpt/r2_ar8.pt tail=8 threads=4 device=cpu
+  50/300 rows, 13s
+  100/300 rows, 19s
+  150/300 rows, 32s
+  200/300 rows, 40s
+  250/300 rows, 48s
+  300/300 rows, 61s
+2026-11-26 01:04:28 [r6:eval] [r6d_m2_s3000_t8_heldout_fresh] m2: n 300 exact 0.417 struct 0.640 viol 0 pf 0.000 fwd 0.62
+2026-11-26 01:04:28 [r6:eval] [r6d_m2_s3000_t8_heldout_fresh] done: 300 rows x 1 arms, wall 66s
+2026-11-26 01:04:31 [r6:eval] [r6d_m2ptr_s3000_heldout_fresh] r6 eval split=heldout_fresh rows=300 arms=['m2ptr'] m1=ckpt/r5_diff8_s4000.pt m2= m2ptr=ckpt/r6_m2ptr_s3000.pt m3= ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu
+  50/300 rows, 11s
+  100/300 rows, 17s
+  150/300 rows, 28s
+  200/300 rows, 35s
+  250/300 rows, 43s
+  300/300 rows, 53s
+2026-11-26 01:05:29 [r6:eval] [r6d_m2ptr_s3000_heldout_fresh] m2ptr: n 300 exact 0.510 struct 0.680 viol 15 pf 0.050 fwd 0.00
+2026-11-26 01:05:29 [r6:eval] [r6d_m2ptr_s3000_heldout_fresh] done: 300 rows x 1 arms, wall 57s
+2026-11-26 01:05:32 [r6:eval] [r6d_m3_4k_s2000_heldout_fresh] r6 eval split=heldout_fresh rows=300 arms=['m3'] m1=ckpt/r5_diff8_s4000.pt m2= m2ptr= m3=ckpt/r6_m3_s2000.pt ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu
+  50/300 rows, 11s
+  100/300 rows, 17s
+  150/300 rows, 28s
+  200/300 rows, 36s
+  250/300 rows, 43s
+  300/300 rows, 54s
+2026-11-26 01:06:30 [r6:eval] [r6d_m3_4k_s2000_heldout_fresh] m3: n 300 exact 0.537 struct 0.680 viol 13 pf 0.043 fwd 0.00
+2026-11-26 01:06:30 [r6:eval] [r6d_m3_4k_s2000_heldout_fresh] done: 300 rows x 1 arms, wall 58s
+2026-11-26 01:06:33 [r4:taskB] [r6d_ar6_4k_s2000_heldout_fresh] r4 constrained-AR ckpt=ckpt/r6_ar6_s2000.pt split=heldout_fresh rows=300 cfgs=['copy_range'] max_new=56 max_calls=2 m_str=16 m_num=6 merges=True cpu threads=1
+2026-11-26 01:08:01 [r4:taskB] [r6d_ar6_4k_s2000_heldout_fresh_copy_range] r4 car cfg=copy_range (copy=True num=range vr=False): exact 0.660 names 0.747 parse_fail 0.000 fwd/row 5.96 (decode 4.96) forced/row 14.21 value errors 21 in 19 rows; empty-slot rows 0; vr refusals 0; A-validator violations 0; cpu fwd 292 ms/row grammar 0.9 ms/row wall 86s cats {invalid:0.111, irrelevant:0.767, missing:0.472, negation:0.967, parallel:0.889, positive:0.661}
+2026-11-26 01:08:04 [r6:eval] [r6d_m3_4k_s3000_heldout_fresh] r6 eval split=heldout_fresh rows=300 arms=['m3'] m1=ckpt/r5_diff8_s4000.pt m2= m2ptr= m3=ckpt/r6_m3_s3000.pt ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu
+  50/300 rows, 11s
+  100/300 rows, 17s
+  150/300 rows, 28s
+  200/300 rows, 36s
+  250/300 rows, 43s
+  300/300 rows, 54s
+2026-11-26 01:09:02 [r6:eval] [r6d_m3_4k_s3000_heldout_fresh] m3: n 300 exact 0.587 struct 0.710 viol 11 pf 0.037 fwd 0.00
+2026-11-26 01:09:02 [r6:eval] [r6d_m3_4k_s3000_heldout_fresh] done: 300 rows x 1 arms, wall 58s
+2026-11-26 01:09:05 [r4:taskB] [r6d_ar6_4k_s3000_heldout_fresh] r4 constrained-AR ckpt=ckpt/r6_ar6_s3000.pt split=heldout_fresh rows=300 cfgs=['copy_range'] max_new=56 max_calls=2 m_str=16 m_num=6 merges=True cpu threads=1
+2026-11-26 01:10:36 [r4:taskB] [r6d_ar6_4k_s3000_heldout_fresh_copy_range] r4 car cfg=copy_range (copy=True num=range vr=False): exact 0.640 names 0.730 parse_fail 0.003 fwd/row 6.02 (decode 5.02) forced/row 14.33 value errors 23 in 21 rows; empty-slot rows 0; vr refusals 0; A-validator violations {'parse': 1}; cpu fwd 300 ms/row grammar 1.0 ms/row wall 88s cats {invalid:0.111, irrelevant:0.700, missing:0.472, negation:0.967, parallel:0.778, positive:0.649}
+2026-11-26 01:10:39 [r6:eval] [r6d_m3_4k_s4000_heldout_fresh] r6 eval split=heldout_fresh rows=300 arms=['m3'] m1=ckpt/r5_diff8_s4000.pt m2= m2ptr= m3=ckpt/r6_m3_s4000.pt ar=ckpt/r2_ar8.pt tail=0 threads=4 device=cpu
+  50/300 rows, 11s
+  100/300 rows, 17s
+  150/300 rows, 28s
+  200/300 rows, 36s
+  250/300 rows, 43s
+  300/300 rows, 53s
+2026-11-26 01:11:37 [r6:eval] [r6d_m3_4k_s4000_heldout_fresh] m3: n 300 exact 0.607 struct 0.733 viol 11 pf 0.037 fwd 0.00
+2026-11-26 01:11:37 [r6:eval] [r6d_m3_4k_s4000_heldout_fresh] done: 300 rows x 1 arms, wall 58s
+2026-11-26 01:11:40 [r4:taskB] [r6d_ar6_4k_s4000_heldout_fresh] r4 constrained-AR ckpt=ckpt/r6_ar6_s4000.pt split=heldout_fresh rows=300 cfgs=['copy_range'] max_new=56 max_calls=2 m_str=16 m_num=6 merges=True cpu threads=1
+2026-11-26 01:13:09 [r4:taskB] [r6d_ar6_4k_s4000_heldout_fresh_copy_range] r4 car cfg=copy_range (copy=True num=range vr=False): exact 0.640 names 0.740 parse_fail 0.000 fwd/row 5.98 (decode 4.98) forced/row 14.24 value errors 24 in 22 rows; empty-slot rows 0; vr refusals 0; A-validator violations 0; cpu fwd 298 ms/row grammar 0.9 ms/row wall 88s cats {invalid:0.111, irrelevant:0.733, missing:0.500, negation:0.967, parallel:0.611, positive:0.655}
+
+=== 2026-11-26 01:13:10 7 extension decisions
+2026-11-26 01:13:10 [r6:m3:train] extension rule (m3): hc+hf exact s3000 0.5917 s4000 0.6050 diff +0.0133 -> no rerun (select among 2000/3000/4000)
+2026-11-26 01:13:11 [r6:ar6:train] extension rule (ar6): hc+hf exact s3000 0.6467 s4000 0.6450 diff -0.0017 -> no rerun (select among 2000/3000/4000)
+
+=== 2026-11-26 01:13:11 done

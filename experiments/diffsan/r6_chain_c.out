@@ -1,0 +1,41 @@
+2026-11-26 01:47:43 [r5:D-bench] [r6b_m2_mps] r5 bench device=mps threads=1 compile=False rows=64 of heldout_fresh3.jsonl reps=5 warmup_pass=1 arms=['car_copy_range', 'm2_S1'] ar=/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_ar6_s2000.pt diff=/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r5_diff8_s4000.pt decoder=r6_bench:m2_factory cfg={"heads": "ckpt/r6_m2_heads_s1000.pt", "tail": 0} depth=8 fp32 loadavg (3.4, 4.3, 4.7)
+2026-11-26 01:51:42 [r5:D-bench] [r6b_m2_mps] car_copy_range: exact 0.531 fwd/row 6.33 pos/row 17.3 decode 375.7 ms/row (p50 347.1 p90 706.5; cpu 299.4) = fwd 374.6 (59.2/fwd) + grammar 0.8 + expand 0.0 + other 0.3; build 3.8; prefill 74.8 ms; engine t1b/cpu 22.8 ms/row; rep-mismatch 0
+2026-11-26 01:51:42 [r5:D-bench] [r6b_m2_mps] m2_S1: exact 0.375 fwd/row 0.61 pos/row 17.7 decode 47.7 ms/row (p50 66.4 p90 82.3; cpu 39.0) = fwd 37.1 (60.9/fwd) + grammar 10.3 + expand 0.0 + other 0.0; build 5.5; prefill 74.0 ms; engine t1b/cpu 20.6 ms/row; rep-mismatch 0
+2026-11-26 01:51:42 [r5:D-bench] [r6b_m2_mps] m2_S1 vs car_copy_range: measured decode 7.88x [6.79, 9.27] (cpu-time 7.68x, forward-only 10.09x, incl build 7.13x); engine t1b/cpu 1.10x [0.96, 1.31] (fl 1.03/0.94), t2/wall_p10 1.15x [1.00, 1.37] (fl 1.08/0.99), t4native/wall 1.55x [1.34, 1.85] (fl 1.46/1.34)
+2026-11-26 01:51:42 [r5:D-bench] [r6b_m2_mps] verify car_copy_range vs eval_r6_r6p_ar6.json: text 64/64 forwards 64/64 chunks 64/64
+2026-11-26 01:51:42 [r5:D-bench] [r6b_m2_mps] verify m2_S1 vs eval_r6_r6p_m2.json: text 64/64 forwards 64/64
+2026-11-26 01:51:42 [r5:D-bench] [r6b_m2_mps] wrote r5_bench_r6b_m2_mps.json; timed 188s warm-up 50s loadavg (3.4, 4.3, 4.7) -> (4.0, 4.1, 4.5)
+2026-11-26 01:51:48 [r5:D-bench] [r6b_m3_mps] r5 bench device=mps threads=1 compile=False rows=64 of heldout_fresh3.jsonl reps=5 warmup_pass=1 arms=['car_copy_range', 'm3_S1'] ar=/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_ar6_s2000.pt diff=/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_m3_s4000.pt decoder=r6_bench:m3_factory cfg={"ckpt": "ckpt/r6_m3_s4000.pt"} depth=8 fp32 loadavg (4.1, 4.2, 4.5)
+2026-11-26 01:55:22 [r5:D-bench] [r6b_m3_mps] car_copy_range: exact 0.531 fwd/row 6.33 pos/row 17.3 decode 371.5 ms/row (p50 338.2 p90 711.4; cpu 297.7) = fwd 370.4 (58.5/fwd) + grammar 0.8 + expand 0.0 + other 0.3; build 3.6; prefill 74.4 ms; engine t1b/cpu 22.8 ms/row; rep-mismatch 0
+2026-11-26 01:55:22 [r5:D-bench] [r6b_m3_mps] m3_S1: exact 0.484 fwd/row 0.00 pos/row 0.0 decode 5.4 ms/row (p50 5.5 p90 7.0; cpu 4.9) = fwd 0.0 (0.0/fwd) + grammar 5.4 + expand 0.0 + other 0.0; build 0.0; prefill 73.8 ms; engine t1b/cpu 0.0 ms/row; rep-mismatch 0
+Traceback (most recent call last):
+  File "/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/r6_bench.py", line 111, in <module>
+    main(sys.argv[1:])
+  File "/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/r6_bench.py", line 107, in main
+    return B.main()
+           ^^^^^^^^
+  File "/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/r5_bench.py", line 706, in main
+    log(f"[{a.tag}] {arm.name} vs {ars[0].name}: measured decode {sp['decode_ms']['ratio']:.2f}x "
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported format string passed to NoneType.__format__
+2026-11-26 01:55:28 [r5:D-bench] [r6b_m2_cpu4] r5 bench device=cpu threads=4 compile=False rows=64 of heldout_fresh3.jsonl reps=5 warmup_pass=1 arms=['car_copy_range', 'm2_S1'] ar=/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_ar6_s2000.pt diff=/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r5_diff8_s4000.pt decoder=r6_bench:m2_factory cfg={"heads": "ckpt/r6_m2_heads_s1000.pt", "tail": 0} depth=8 fp32 loadavg (3.3, 3.6, 4.2)
+2026-11-26 01:58:25 [r5:D-bench] [r6b_m2_cpu4] car_copy_range: exact 0.531 fwd/row 6.33 pos/row 17.3 decode 90.1 ms/row (p50 86.6 p90 181.6; cpu 103.2) = fwd 88.8 (14.0/fwd) + grammar 1.1 + expand 0.0 + other 0.2; build 3.7; prefill 165.1 ms; engine t1b/cpu 22.8 ms/row; rep-mismatch 0
+2026-11-26 01:58:25 [r5:D-bench] [r6b_m2_cpu4] m2_S1: exact 0.375 fwd/row 0.61 pos/row 17.7 decode 24.2 ms/row (p50 27.8 p90 44.4; cpu 29.8) = fwd 13.9 (22.8/fwd) + grammar 10.1 + expand 0.0 + other 0.1; build 5.5; prefill 164.8 ms; engine t1b/cpu 20.6 ms/row; rep-mismatch 0
+2026-11-26 01:58:25 [r5:D-bench] [r6b_m2_cpu4] m2_S1 vs car_copy_range: measured decode 3.73x [3.21, 4.36] (cpu-time 3.46x, forward-only 6.38x, incl build 3.16x); engine t1b/cpu 1.10x [0.96, 1.31] (fl 1.03/0.94), t2/wall_p10 1.15x [1.00, 1.37] (fl 1.08/0.99), t4native/wall 1.55x [1.34, 1.85] (fl 1.46/1.34)
+2026-11-26 01:58:25 [r5:D-bench] [r6b_m2_cpu4] verify car_copy_range vs eval_r6_r6p_ar6.json: text 64/64 forwards 64/64 chunks 64/64
+2026-11-26 01:58:25 [r5:D-bench] [r6b_m2_cpu4] verify m2_S1 vs eval_r6_r6p_m2.json: text 64/64 forwards 64/64
+2026-11-26 01:58:25 [r5:D-bench] [r6b_m2_cpu4] wrote r5_bench_r6b_m2_cpu4.json; timed 146s warm-up 30s loadavg (3.3, 3.6, 4.2) -> (3.9, 3.8, 4.2)
+2026-11-26 01:58:31 [r5:D-bench] [r6b_m3_cpu4] r5 bench device=cpu threads=4 compile=False rows=64 of heldout_fresh3.jsonl reps=5 warmup_pass=1 arms=['car_copy_range', 'm3_S1'] ar=/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_ar6_s2000.pt diff=/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r6_m3_s4000.pt decoder=r6_bench:m3_factory cfg={"ckpt": "ckpt/r6_m3_s4000.pt"} depth=8 fp32 loadavg (3.9, 3.8, 4.2)
+2026-11-26 02:01:22 [r5:D-bench] [r6b_m3_cpu4] car_copy_range: exact 0.531 fwd/row 6.33 pos/row 17.3 decode 94.0 ms/row (p50 90.9 p90 190.7; cpu 106.9) = fwd 92.5 (14.6/fwd) + grammar 1.2 + expand 0.0 + other 0.2; build 3.7; prefill 168.0 ms; engine t1b/cpu 22.8 ms/row; rep-mismatch 0
+2026-11-26 02:01:22 [r5:D-bench] [r6b_m3_cpu4] m3_S1: exact 0.484 fwd/row 0.00 pos/row 0.0 decode 4.6 ms/row (p50 4.8 p90 6.0; cpu 4.7) = fwd 0.0 (0.0/fwd) + grammar 4.5 + expand 0.0 + other 0.1; build 0.0; prefill 168.6 ms; engine t1b/cpu 0.0 ms/row; rep-mismatch 0
+Traceback (most recent call last):
+  File "/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/r6_bench.py", line 111, in <module>
+    main(sys.argv[1:])
+  File "/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/r6_bench.py", line 107, in main
+    return B.main()
+           ^^^^^^^^
+  File "/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/r5_bench.py", line 706, in main
+    log(f"[{a.tag}] {arm.name} vs {ars[0].name}: measured decode {sp['decode_ms']['ratio']:.2f}x "
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported format string passed to NoneType.__format__
+ALLDONE

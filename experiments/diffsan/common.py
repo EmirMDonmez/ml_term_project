@@ -102,6 +102,16 @@ def build_examples(split, tok=None):
         # r5c_overlap.sh).  Reserved for the round-5 pre-registered primary.
         rows = _rows(os.path.join(DATA, "heldout_fresh2.jsonl"))
         key = "gold_calls"
+    elif split == "heldout_fresh3":
+        # round 6: fresh hand-written held-out set #4 (heldout_fresh3_src.py -> build_heldout_fresh3.py),
+        # same format as heldout_fresh2; frozen before any round-6 training (r6_design.md 5.1).
+        rows = _rows(os.path.join(DATA, "heldout_fresh3.jsonl"))
+        key = "gold_calls"
+    elif split == "heldout_fresh4":
+        # round 7: fresh hand-written held-out set #5 (heldout_fresh4_src.py -> build_heldout_fresh4.py),
+        # same format as heldout_fresh3 (which is used).
+        rows = _rows(os.path.join(DATA, "heldout_fresh4.jsonl"))
+        key = "gold_calls"
     else:
         raise ValueError(split)
     out = []

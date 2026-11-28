@@ -1,0 +1,49 @@
+{
+ "arm": "ar6",
+ "lr": 0.0001,
+ "steps": 300,
+ "dev_loss": [
+  0.20168123223918286,
+  0.17623224106219215,
+  0.15127610014496448,
+  0.14459745202842794
+ ],
+ "finite": true,
+ "diverged": false,
+ "rule": "diverged iff non-finite or final heldout_clean+heldout_fresh mean loss > min of the pilot curve + 0.5",
+ "sets": [
+  "heldout_clean",
+  "heldout_fresh"
+ ],
+ "use_lr": 0.0001,
+ "args": {
+  "arm": "ar6",
+  "init": "ckpt/r2_ar8.pt",
+  "engram_mode": "zero_masked",
+  "steps": 4000,
+  "batch": 8,
+  "lr": 0.0001,
+  "head_lr_mult": 10.0,
+  "warmup": 200,
+  "depth": 8,
+  "L": 56,
+  "pad_T": 64,
+  "device": "mps",
+  "threads": 4,
+  "seed": 0,
+  "save": "",
+  "save_steps": "",
+  "eval_every": 500,
+  "eval_sets": "",
+  "eval_batch": 8,
+  "log_every": 100,
+  "pilot": 300,
+  "decide_extension": null,
+  "select": null,
+  "limit_train": 0,
+  "eval_limit": 0,
+  "tag": "",
+  "smoke": false,
+  "overwrite": false
+ }
+}
