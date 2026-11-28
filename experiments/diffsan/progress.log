@@ -2712,3 +2712,59 @@
 2026-11-27 23:06:56 [r7:eval] [r7z_heldout_fresh] osw_ar6: n 179 exact 0.911 struct 1.000 viol 0 pf 0.000 fwd 1.59 order None
 2026-11-27 23:06:56 [r7:eval] [r7z_heldout_fresh] done: 300 rows x 3 arms, wall 193s
 2026-11-27 23:06:59 [r7:eval] [r7z_heldout_fresh] r7 eval split=heldout_fresh rows=300 arms=['ar', 'os_ar', 'osw_ar'] m4= wsrc=top k2=sum m5= score=sum m5f= pad=ckpt/r4_diff8_pad_s2739.pt m1=ckpt/r5_diff8_s4000.pt m2= m2ptr= m3= ar=ckpt/r2_ar8.pt threads=1 device=cpu
+2026-11-27 23:10:19 [r7:eval] [r7z_heldout_fresh] r2_ar8: n 300 exact 0.673 struct 0.753 viol 0 pf 0.000 fwd 4.75 order None
+2026-11-27 23:10:20 [r7:eval] [r7z_heldout_fresh] os_r2_ar8: n 179 exact 0.844 struct 1.000 viol 0 pf 0.000 fwd 3.14 order None
+2026-11-27 23:10:20 [r7:eval] [r7z_heldout_fresh] osw_r2_ar8: n 179 exact 0.899 struct 1.000 viol 0 pf 0.000 fwd 1.53 order None
+2026-11-27 23:10:20 [r7:eval] [r7z_heldout_fresh] done: 300 rows x 3 arms, wall 195s
+2026-11-27 23:11:10 [r6:feats] ckpt=/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r4_diff8_pad_s2739.pt sha8=02d9b614 splits={'train_r3': 8728, 'r5_aug': 8447, 'dev': 256, 'heldout_clean': 300, 'heldout_fresh': 300} rows=18031 device=mps batch=8 -> /Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/cache/r6_feats_02d9b614.pt
+2026-11-27 23:11:50 [r6:feats] 8/18031 rows 0s
+2026-11-27 23:12:22 [r6:feats] 1608/18031 rows 32s
+2026-11-27 23:12:57 [r6:feats] 3208/18031 rows 67s
+2026-11-27 23:13:39 [r6:feats] 4808/18031 rows 109s
+2026-11-27 23:14:37 [r6:feats] 6408/18031 rows 167s
+2026-11-27 23:15:46 [r6:feats] 8008/18031 rows 236s
+2026-11-27 23:16:50 [r6:feats] 9608/18031 rows 300s
+2026-11-27 23:17:50 [r6:feats] 11208/18031 rows 360s
+2026-11-27 23:18:56 [r6:feats] 12808/18031 rows 426s
+2026-11-27 23:19:59 [r6:feats] 14408/18031 rows 489s
+2026-11-27 23:21:01 [r6:feats] 16008/18031 rows 551s
+2026-11-27 23:22:05 [r6:feats] 17608/18031 rows 615s
+2026-11-27 23:22:36 [r6:feats] done 18031 rows in 686s, q tokens 276934, anchor_maxdev 5.07e-07, envs 6 -> /Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/cache/r6_feats_02d9b614.pt
+2026-11-27 23:22:57 [r6:heads:r7_m5f] arm=m2 head params 733,715 (trunk ckpt/r4_diff8_pad_s2739.pt frozen, 52,154,848; +1.41%) feats=/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/cache/r6_feats_02d9b614.pt (18031 rows) train=8728 aug=8447 eval={'dev': 256, 'heldout_clean': 300, 'heldout_fresh': 300} steps=3000 B=256 lr=0.001 wd=0.01 (constant) seed=0 saves=[1000, 2000, 3000] threads=4
+2026-11-27 23:22:58 [r6:heads:r7_m5f] eval step 0 dev: n 256 loss 5.6281 keys 0.7744 ncalls 0.9235 tools 1.0004 width 2.9299 struct 0.1172 width_acc 0.0078
+2026-11-27 23:23:00 [r6:heads:r7_m5f] eval step 0 heldout_clean: n 300 loss 6.0509 keys 0.9857 ncalls 1.0977 tools 1.0492 width 2.9184 struct 0.0633 width_acc 0.0215
+2026-11-27 23:23:01 [r6:heads:r7_m5f] eval step 0 heldout_fresh: n 300 loss 6.0913 keys 1.0351 ncalls 1.0932 tools 1.0300 width 2.9330 struct 0.0633 width_acc 0.0280
+2026-11-27 23:24:06 [r6:heads:r7_m5f] step 100/3000 keys 0.4754 loss 2.5480 ncalls 0.2612 tools 0.4040 width 1.4074 unreachable slots 119/36370 (span 119/15027) width>16 119 0.653s/step elapsed 1.4min
+2026-11-27 23:24:44 [r6:heads:r7_m5f] step 200/3000 keys 0.2109 loss 1.2099 ncalls 0.0329 tools 0.1239 width 0.8421 unreachable slots 263/73069 (span 263/30449) width>16 263 0.516s/step elapsed 2.1min
+2026-11-27 23:25:16 [r6:heads:r7_m5f] step 300/3000 keys 0.1514 loss 0.8985 ncalls 0.0205 tools 0.0757 width 0.6509 unreachable slots 384/109499 (span 384/45611) width>16 384 0.452s/step elapsed 2.6min
+2026-11-27 23:25:46 [r6:heads:r7_m5f] step 400/3000 keys 0.1196 loss 0.7046 ncalls 0.0142 tools 0.0517 width 0.5192 unreachable slots 515/145983 (span 515/60861) width>16 515 0.412s/step elapsed 3.1min
+2026-11-27 23:26:14 [r6:heads:r7_m5f] step 500/3000 keys 0.1077 loss 0.5703 ncalls 0.0125 tools 0.0396 width 0.4104 unreachable slots 665/182637 (span 665/75997) width>16 665 0.386s/step elapsed 3.6min
+2026-11-27 23:26:14 [r6:heads:r7_m5f] eval step 500 dev: n 256 loss 0.4344 keys 0.1344 ncalls 0.0069 tools 0.0348 width 0.2584 struct 0.9531 width_acc 0.8799
+2026-11-27 23:26:14 [r6:heads:r7_m5f] eval step 500 heldout_clean: n 300 loss 3.9891 keys 1.1104 ncalls 1.3143 tools 0.3156 width 1.2488 struct 0.7367 width_acc 0.5986
+2026-11-27 23:26:15 [r6:heads:r7_m5f] eval step 500 heldout_fresh: n 300 loss 4.3930 keys 1.2000 ncalls 1.4297 tools 0.3753 width 1.3881 struct 0.6767 width_acc 0.5874
+2026-11-27 23:26:43 [r6:heads:r7_m5f] step 600/3000 keys 0.0976 loss 0.4832 ncalls 0.0094 tools 0.0326 width 0.3435 unreachable slots 781/218908 (span 781/91135) width>16 781 0.371s/step elapsed 4.1min
+2026-11-27 23:27:11 [r6:heads:r7_m5f] step 700/3000 keys 0.0899 loss 0.4223 ncalls 0.0090 tools 0.0275 width 0.2959 unreachable slots 913/255320 (span 913/106239) width>16 913 0.358s/step elapsed 4.5min
+2026-11-27 23:27:39 [r6:heads:r7_m5f] step 800/3000 keys 0.0755 loss 0.3715 ncalls 0.0070 tools 0.0231 width 0.2660 unreachable slots 1030/291867 (span 1030/121388) width>16 1030 0.348s/step elapsed 5.0min
+2026-11-27 23:28:06 [r6:heads:r7_m5f] step 900/3000 keys 0.0853 loss 0.3597 ncalls 0.0064 tools 0.0202 width 0.2478 unreachable slots 1139/328060 (span 1139/136577) width>16 1139 0.339s/step elapsed 5.4min
+2026-11-27 23:28:33 [r6:heads:r7_m5f] step 1000/3000 keys 0.0793 loss 0.3318 ncalls 0.0061 tools 0.0190 width 0.2275 unreachable slots 1249/364460 (span 1249/151835) width>16 1249 0.332s/step elapsed 5.9min
+2026-11-27 23:28:33 [r6:heads:r7_m5f] eval step 1000 dev: n 256 loss 0.1819 keys 0.0423 ncalls 0.0053 tools 0.0223 width 0.1119 struct 0.9766 width_acc 0.9504
+2026-11-27 23:28:34 [r6:heads:r7_m5f] eval step 1000 heldout_clean: n 300 loss 4.8498 keys 1.3754 ncalls 1.5258 tools 0.4179 width 1.5307 struct 0.7667 width_acc 0.6201
+2026-11-27 23:28:34 [r6:heads:r7_m5f] eval step 1000 heldout_fresh: n 300 loss 5.4026 keys 1.5586 ncalls 1.6921 tools 0.5121 width 1.6399 struct 0.6967 width_acc 0.5944
+2026-11-27 23:28:34 [r6:heads:r7_m5f] saved step 1000 -> /Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r7_m5f_heads_s1000.pt
+2026-11-27 23:29:00 [r6:heads:r7_m5f] step 1100/3000 keys 0.0587 loss 0.2998 ncalls 0.0051 tools 0.0176 width 0.2184 unreachable slots 1369/400706 (span 1369/166889) width>16 1369 0.326s/step elapsed 6.3min
+2026-11-27 23:29:27 [r6:heads:r7_m5f] step 1200/3000 keys 0.0458 loss 0.2554 ncalls 0.0034 tools 0.0134 width 0.1927 unreachable slots 1497/436953 (span 1497/181868) width>16 1497 0.322s/step elapsed 6.8min
+2026-11-27 23:29:53 [r6:heads:r7_m5f] step 1300/3000 keys 0.0641 loss 0.2681 ncalls 0.0048 tools 0.0146 width 0.1846 unreachable slots 1618/473132 (span 1618/196884) width>16 1618 0.317s/step elapsed 7.2min
+2026-11-27 23:30:20 [r6:heads:r7_m5f] step 1400/3000 keys 0.0601 loss 0.2485 ncalls 0.0043 tools 0.0147 width 0.1694 unreachable slots 1767/509533 (span 1767/212107) width>16 1767 0.313s/step elapsed 7.7min
+2026-11-27 23:30:47 [r6:heads:r7_m5f] step 1500/3000 keys 0.0423 loss 0.2161 ncalls 0.0035 tools 0.0121 width 0.1582 unreachable slots 1886/545712 (span 1886/226938) width>16 1886 0.311s/step elapsed 8.1min
+2026-11-27 23:30:47 [r6:heads:r7_m5f] eval step 1500 dev: n 256 loss 0.1560 keys 0.0319 ncalls 0.0040 tools 0.0169 width 0.1032 struct 0.9883 width_acc 0.9556
+2026-11-27 23:30:47 [r6:heads:r7_m5f] eval step 1500 heldout_clean: n 300 loss 5.6171 keys 1.4734 ncalls 1.7404 tools 0.5727 width 1.8306 struct 0.7633 width_acc 0.6165
+2026-11-27 23:30:48 [r6:heads:r7_m5f] eval step 1500 heldout_fresh: n 300 loss 6.2687 keys 1.6114 ncalls 1.9837 tools 0.6871 width 1.9864 struct 0.6933 width_acc 0.5979
+2026-11-27 23:31:14 [r6:heads:r7_m5f] step 1600/3000 keys 0.0328 loss 0.2025 ncalls 0.0032 tools 0.0098 width 0.1568 unreachable slots 1994/581595 (span 1994/241864) width>16 1994 0.308s/step elapsed 8.6min
+2026-11-27 23:31:41 [r6:heads:r7_m5f] step 1700/3000 keys 0.0414 loss 0.2096 ncalls 0.0025 tools 0.0096 width 0.1562 unreachable slots 2116/618259 (span 2116/257006) width>16 2116 0.306s/step elapsed 9.0min
+2026-11-27 23:32:08 [r6:heads:r7_m5f] step 1800/3000 keys 0.0373 loss 0.1824 ncalls 0.0028 tools 0.0083 width 0.1340 unreachable slots 2232/654595 (span 2232/272164) width>16 2232 0.304s/step elapsed 9.5min
+2026-11-27 23:32:35 [r6:heads:r7_m5f] step 1900/3000 keys 0.0720 loss 0.2233 ncalls 0.0030 tools 0.0122 width 0.1361 unreachable slots 2353/690976 (span 2353/287393) width>16 2353 0.302s/step elapsed 9.9min
+2026-11-27 23:33:02 [r6:heads:r7_m5f] step 2000/3000 keys 0.1108 loss 0.2717 ncalls 0.0033 tools 0.0150 width 0.1426 unreachable slots 2479/727602 (span 2479/302572) width>16 2479 0.301s/step elapsed 10.4min
+2026-11-27 23:33:02 [r6:heads:r7_m5f] eval step 2000 dev: n 256 loss 0.1952 keys 0.0602 ncalls 0.0035 tools 0.0223 width 0.1093 struct 0.9766 width_acc 0.9608
+2026-11-27 23:33:03 [r6:heads:r7_m5f] eval step 2000 heldout_clean: n 300 loss 9.4357 keys 5.4367 ncalls 1.4679 tools 0.6601 width 1.8711 struct 0.7367 width_acc 0.6201
+2026-11-27 23:33:03 [r6:heads:r7_m5f] eval step 2000 heldout_fresh: n 300 loss 9.2874 keys 4.7896 ncalls 1.7686 tools 0.7702 width 1.9589 struct 0.6667 width_acc 0.6084
+2026-11-27 23:33:03 [r6:heads:r7_m5f] saved step 2000 -> /Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r7_m5f_heads_s2000.pt
