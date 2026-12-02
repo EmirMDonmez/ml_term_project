@@ -1,0 +1,19 @@
+{
+ "arm": "m5",
+ "rerun": false,
+ "s3000": {
+  "all": 0.5366666666666666,
+  "hc": 0.5566666666666666,
+  "hf": 0.5166666666666667
+ },
+ "s4000": {
+  "all": 0.53,
+  "hc": 0.56,
+  "hf": 0.5
+ },
+ "files": [
+  "./eval_r7_r7d_m5_s3000_heldout_clean_m5_sum.json,./eval_r7_r7d_m5_s3000_heldout_fresh_m5_sum.json",
+  "./eval_r7_r7d_m5_s4000_heldout_clean_m5_sum.json,./eval_r7_r7d_m5_s4000_heldout_fresh_m5_sum.json"
+ ],
+ "rule": "rerun iff round(E_all(4000) - E_all(3000), 9) > 0.02 and the difference is > 0 on heldout_clean and on heldout_fresh"
+}
