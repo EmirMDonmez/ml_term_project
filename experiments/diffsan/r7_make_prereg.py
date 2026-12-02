@@ -30,7 +30,7 @@ ZERO = ["r2_ar8", "ar6", "m3", "m2", "m2_oco", "x_m3_pad", "x_m3_pad_oco", "os_r
 CODE7 = ["r7_common.py", "r7_train.py", "r7_train_heads.py", "r7_decode.py", "r7_eval.py", "r7_guarded.py", "r7_report.py",
          "r7_bench.py", "r7_select.py", "r7_make_prereg.py", "test_r7.py", "r7_chain_lib.sh", "r7_chain_a.sh", "r7_chain_b.sh",
          "r7_chain_c.sh", "r7_chain_d.sh", "r7_RUNBOOK.md", "r7_selection_rule.md", "r7_fresh4_freeze.md", "r7_design.md",
-         "r7_prereg_template.md"]
+         "r7_prereg_template.md", "r7_supplement.py", "r7_ar6e_rule.md", "r7_ar6e_chain.sh"]
 OLDER = ["common.py", "constrained.py", "r4_decode.py", "r5_decode.py", "r3_common.py", "r4_constraints.py", "r5e_primary.py",
          "r4e_report.py", "kvcache.py", "diffusion.py", "r4_train.py", "r5_train.py", "r2_train.py", "test_r6.py"]
 # Build-time deviations from r7_design.md, as reported by the agents that wrote the code (2026-11-26/27).
@@ -38,7 +38,10 @@ DEVIATIONS = [
     "`osws_m2` is round 7's own cell: gold widths on `copy` slots only, exactly the slots the AR automaton restricts "
     "(asserted per row). Round 6's cell also gave gold widths to e-mail slots; the two differ only on format-slot rows.",
     "H7c-5 row set (b) is computed on all rows that are M3-reachable without a format-string slot, refusal rows "
-    "included (M4 and M4P are identical on refusal rows, so the sign is unaffected).",
+    "included. M4 and M4P are identical on refusal rows, so the sign is unaffected, but the 114 zero-difference rows "
+    "shrink the difference and its interval, which loosens the 0.05 slack of the three-way rule (audit of 2026-12-02). "
+    "`r7_supplement.py` prints the same quantity on call rows only; where the two labels differ the call-row label is "
+    "the one reported.",
     "Gold-structure PAD arms run on OS rows that are also in the PAD language; `os_dropped` is in every summary.",
     "M4-K2: the first canvas is M4's own (selected `wsrc`), the second is the other width with the highest mass.",
     "`marg` normalises over feasible-width candidates only, ties to the smaller width.",
@@ -166,9 +169,12 @@ def sha_lines(d, sel, smoke):
     rule = open(os.path.join(HERE, "r7_selection_rule.md"), encoding="utf-8").read()
     fixed = dict(re.findall(r"\| `((?:ckpt/)?[\w./+-]+)` \| `([0-9a-f]{64})` \|", section(rule, "## 7. ")))
     own = [sel[a][k] for a, k in (("m4", "ckpt"), ("m5", "ckpt"), ("m5f", "heads"), ("m4p_star", "ckpt")) if sel.get(a)]
+    if not smoke:                                    # r7_ar6e_rule.md: the third AR comparator runs on fresh4 too
+        own.append(json.load(open(os.path.join(HERE, "r7_ar6e_selected.json")))["ckpt"])
     dec = sorted(glob.glob(os.path.join(d, "r7_pilot_*.json")) + glob.glob(os.path.join(d, "r7_gamma_*.json"))
                  + glob.glob(os.path.join(d, "r7_extension_*.json")))
     dec += [os.path.join(d, x) for x in ("r7_selected_base.json", "r7_selected.json", "r7_dev_facts.md", "r7_reach_fresh4.json")]
+    dec += [] if smoke else [os.path.join(HERE, "r7_ar6e_selected.json")]
     paths = [FRESH4, "heldout_fresh4_src.py"] + list(dict.fromkeys(own)) + list(fixed) \
         + [p if smoke else os.path.relpath(p, HERE) for p in dec] + CODE7 + OLDER
     out, differs = [], []
@@ -283,7 +289,15 @@ def prereg(d, smoke):
                f"{facts('M4', m4)}. {facts('M5', m5)}. Wall-clock and every 100-step log line are in `progress.log` (`[r7:m4:train]`, `[r7:m5:train]`) and "
                "`r7_chain_a.out`. Repeated runs: none unless the lead lists one here.")
     doc = sub1(doc, "<none, or a dated list; a deviation from the selection rule needs the lead's sign-off written here>.",
-               "from `r7_selection_rule.md`: none. From `r7_design.md`, build-time deviations recorded 2026-11-27 (the lead adds any run-time deviation "
+               "from `r7_selection_rule.md`: one, dated 2026-12-02, before any M4 / M5 checkpoint existed and before any model saw "
+               "heldout_fresh4. Section 5 of the rule says no AR is retrained; `r7_ar6e_rule.md` adds a third AR comparator, AR6e (the AR6 "
+               "recipe with an 88-token response block and checkpoints from step 250, selected on the dev sets: "
+               "`r7_ar6e_selected.json`), and A*+ = the stronger of A* and AR6e on heldout_fresh4. The verdicts of record stay "
+               "against A*; `r7_supplement.py` computes every H7a / H7b / call-row bar against A*+ as well, and where they differ "
+               "the A*+ verdict is the headline. The AR6e checkpoint is hashed in section 6 so that the guard admits it. It was "
+               "added by the assistant on the team's instruction to fix the baseline-selection weakness of `r6_ERRATA.md` 14 and 17; "
+               "it can only raise the bar. `r7_supplement.py` also prints every arm with an empty output on a refusal row counted "
+               "as a refusal (sensitivity only; the registered scorer counts it wrong). From `r7_design.md`, build-time deviations recorded 2026-11-27 (the lead adds any run-time deviation "
                "here before freezing):\n" + "\n".join(f"  - {x}" for x in DEVIATIONS))
     left = re.findall(r"<[^\n]{0,60}", doc)
     assert not left, f"unfilled template placeholders: {left}"

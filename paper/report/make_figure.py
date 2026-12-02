@@ -63,7 +63,7 @@ STYLE = {"S1": (C_S1, "o", "M1 diffusion, $S{=}1$"), "S2": (C_S2, "s", "M1 diffu
          "M2": (C_M2, "^", "M2: heads + one fill"), "M3": (C_M3, "D", "M3: non-autoregressive")}
 OFF = {2: {"S1": -0.16, "S2": 0.16}, 4: {"S1": -0.33, "S2": -0.11, "M2": 0.11, "M3": 0.33}}
 
-fig, ax = plt.subplots(figsize=(3.5, 2.25))
+fig, ax = plt.subplots(figsize=(3.5, 2.0))
 ax.grid(True, axis="y", color=GRID, linewidth=0.5)
 ax.set_axisbelow(True)
 ax.axhline(1.0, color=INK2, lw=0.6)

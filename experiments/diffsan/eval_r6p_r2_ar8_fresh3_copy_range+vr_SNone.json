@@ -1,0 +1,8543 @@
+{
+ "summary": {
+  "kind": "eval",
+  "round": "r4",
+  "tag": "r6p_r2_ar8_fresh3_copy_range+vr",
+  "mode": "ar_cached_grammar_r4",
+  "cfg": "copy_range+vr",
+  "copy": true,
+  "num_mode": "range",
+  "violation_refusal": true,
+  "opts": {
+   "layout": "contig",
+   "copy": true,
+   "copy_formats": false,
+   "trim_punct": true,
+   "num_mode": "range",
+   "num_words": false,
+   "str_cap": "16",
+   "m_num": 6,
+   "max_calls": 2
+  },
+  "vr_refusals": 8,
+  "a_violations": {
+   "parse": 2
+  },
+  "S": null,
+  "L": 56,
+  "depth": 8,
+  "ckpt": "ckpt/r2_ar8.pt",
+  "split": "heldout_fresh3",
+  "wall_s": 89.11079096794128,
+  "forwards_row_mean": 6.24,
+  "decode_forwards_row_mean": 5.24,
+  "forced_row_mean": 14.913333333333334,
+  "emitted_row_mean": 19.843333333333334,
+  "cpu_forward_ms_row_mean": 302.3670100000004,
+  "cpu_grammar_ms_row_mean": 1.54532333333389,
+  "rows_with_empty_slots": 0,
+  "value_errors": 36,
+  "value_error_rows": 30,
+  "threads": 1,
+  "max_calls": 2,
+  "m_str": 16,
+  "m_num": 6,
+  "engram_mode": "zero_masked",
+  "n": 300,
+  "exact": 0.55,
+  "names": 0.67,
+  "parse_fail": 0.006666666666666667,
+  "by_category": {
+   "invalid": [
+    0.5,
+    18
+   ],
+   "irrelevant": [
+    0.7,
+    30
+   ],
+   "missing": [
+    0.3888888888888889,
+    36
+   ],
+   "negation": [
+    0.8666666666666667,
+    30
+   ],
+   "parallel": [
+    0.6111111111111112,
+    18
+   ],
+   "positive": [
+    0.5,
+    168
+   ]
+  },
+  "token_acc": {
+   "key": [
+    0.720620842572062,
+    451
+   ],
+   "marker": [
+    0.3958333333333333,
+    1200
+   ],
+   "name": [
+    0.8038216560509555,
+    785
+   ],
+   "structure": [
+    0.8121428571428572,
+    1400
+   ],
+   "value": [
+    0.5895474824729127,
+    1569
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "heldout_fresh3_0000",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\",\"brightness_percent\":70}},{\"name\":\"control_fan\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "living_room",
+      "action": "on"
+     }
+    }
+   ],
+   "forwards": 15,
+   "forced": 33,
+   "emitted": 47,
+   "chunks": [
+    664,
+    3,
+    2,
+    6,
+    6,
+    1,
+    1,
+    3,
+    1,
+    1,
+    3,
+    2,
+    7,
+    6,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.5059860000000036,
+   "cpu_grammar_s": 0.0029840000000085354
+  },
+  {
+   "id": "heldout_fresh3_0001",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"on\"}},{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"study\",\"action\":\"open\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "study",
+      "action": "on"
+     }
+    }
+   ],
+   "forwards": 10,
+   "forced": 30,
+   "emitted": 39,
+   "chunks": [
+    662,
+    3,
+    2,
+    6,
+    5,
+    1,
+    3,
+    2,
+    7,
+    5
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.4608280000000011,
+   "cpu_grammar_s": 0.0015929999999997335
+  },
+  {
+   "id": "heldout_fresh3_0002",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "kitchen",
+      "action": "off"
+     }
+    }
+   ],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    658
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2811810000000001,
+   "cpu_grammar_s": 0.00032900000000068985
+  },
+  {
+   "id": "heldout_fresh3_0003",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"off\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "dim",
+      "brightness_percent": 15
+     }
+    }
+   ],
+   "forwards": 6,
+   "forced": 15,
+   "emitted": 20,
+   "chunks": [
+    669,
+    3,
+    2,
+    6,
+    4,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.38504800000000117,
+   "cpu_grammar_s": 0.0011990000000032808
+  },
+  {
+   "id": "heldout_fresh3_0004",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"dim\",\"brightness_percent\":85}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "study",
+      "action": "dim",
+      "brightness_percent": 85
+     }
+    }
+   ],
+   "forwards": 10,
+   "forced": 18,
+   "emitted": 27,
+   "chunks": [
+    664,
+    3,
+    2,
+    6,
+    5,
+    1,
+    1,
+    3,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.43706799999999646,
+   "cpu_grammar_s": 0.0022610000000060637
+  },
+  {
+   "id": "heldout_fresh3_0005",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "on",
+      "color": "blue"
+     }
+    }
+   ],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    662
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.29794300000000007,
+   "cpu_grammar_s": 0.0003660000000031971
+  },
+  {
+   "id": "heldout_fresh3_0006",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"on\",\"color\":\"warm white\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "study",
+      "action": "on",
+      "color": "warm white"
+     }
+    }
+   ],
+   "forwards": 9,
+   "forced": 18,
+   "emitted": 26,
+   "chunks": [
+    659,
+    3,
+    2,
+    6,
+    5,
+    1,
+    1,
+    2,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.4142910000000022,
+   "cpu_grammar_s": 0.0015440000000026544
+  },
+  {
+   "id": "heldout_fresh3_0007",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\",\"color\":\"red\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "living_room",
+      "action": "on",
+      "color": "red"
+     }
+    }
+   ],
+   "forwards": 9,
+   "forced": 18,
+   "emitted": 26,
+   "chunks": [
+    662,
+    3,
+    2,
+    6,
+    6,
+    1,
+    1,
+    2,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3915689999999987,
+   "cpu_grammar_s": 0.0013549999999984408
+  },
+  {
+   "id": "heldout_fresh3_0008",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"off\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "study",
+      "action": "off"
+     }
+    }
+   ],
+   "forwards": 6,
+   "forced": 16,
+   "emitted": 21,
+   "chunks": [
+    662,
+    3,
+    2,
+    6,
+    5,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.36449900000000035,
+   "cpu_grammar_s": 0.0010320000000074714
+  },
+  {
+   "id": "heldout_fresh3_0009",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"dim\",\"brightness_percent\":50}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "kitchen",
+      "action": "dim",
+      "brightness_percent": 40
+     }
+    }
+   ],
+   "forwards": 10,
+   "forced": 17,
+   "emitted": 26,
+   "chunks": [
+    662,
+    3,
+    2,
+    6,
+    4,
+    1,
+    1,
+    3,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.40981300000000154,
+   "cpu_grammar_s": 0.0018139999999995382
+  },
+  {
+   "id": "heldout_fresh3_0010",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":19}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 19
+     }
+    }
+   ],
+   "forwards": 5,
+   "forced": 13,
+   "emitted": 17,
+   "chunks": [
+    661,
+    3,
+    8,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3307050000000018,
+   "cpu_grammar_s": 0.0012109999999960763
+  },
+  {
+   "id": "heldout_fresh3_0011",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 26
+     }
+    }
+   ],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    662
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2876840000000005,
+   "cpu_grammar_s": 0.000313999999997705
+  },
+  {
+   "id": "heldout_fresh3_0012",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"dim\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 18
+     }
+    }
+   ],
+   "forwards": 6,
+   "forced": 15,
+   "emitted": 20,
+   "chunks": [
+    660,
+    3,
+    2,
+    6,
+    4,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3682789999999976,
+   "cpu_grammar_s": 0.0011159999999996728
+  },
+  {
+   "id": "heldout_fresh3_0013",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":16}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 16
+     }
+    }
+   ],
+   "forwards": 5,
+   "forced": 13,
+   "emitted": 17,
+   "chunks": [
+    665,
+    3,
+    8,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3449139999999993,
+   "cpu_grammar_s": 0.0012510000000034438
+  },
+  {
+   "id": "heldout_fresh3_0014",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 19
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 10,
+   "emitted": 4,
+   "chunks": [
+    659,
+    3,
+    8,
+    1
+   ],
+   "vr_refused": true,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3248440000000006,
+   "cpu_grammar_s": 0.0006439999999994228
+  },
+  {
+   "id": "heldout_fresh3_0015",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"study\",\"action\":\"on\",\"speed\":\"high\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "study",
+      "action": "on",
+      "speed": "high"
+     }
+    }
+   ],
+   "forwards": 8,
+   "forced": 19,
+   "emitted": 26,
+   "chunks": [
+    668,
+    3,
+    2,
+    7,
+    5,
+    1,
+    3,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.4173560000000034,
+   "cpu_grammar_s": 0.0014179999999903714
+  },
+  {
+   "id": "heldout_fresh3_0016",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\",\"speed\":\"low\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "living_room",
+      "action": "on",
+      "speed": "low"
+     }
+    }
+   ],
+   "forwards": 8,
+   "forced": 20,
+   "emitted": 27,
+   "chunks": [
+    664,
+    3,
+    2,
+    7,
+    6,
+    1,
+    3,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.4112929999999917,
+   "cpu_grammar_s": 0.0013920000000098298
+  },
+  {
+   "id": "heldout_fresh3_0017",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"off\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "bedroom",
+      "action": "off"
+     }
+    }
+   ],
+   "forwards": 6,
+   "forced": 16,
+   "emitted": 21,
+   "chunks": [
+    663,
+    3,
+    2,
+    7,
+    4,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.37152799999999786,
+   "cpu_grammar_s": 0.0009399999999999409
+  },
+  {
+   "id": "heldout_fresh3_0018",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\",\"speed\":\"medium\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "living_room",
+      "action": "on"
+     }
+    }
+   ],
+   "forwards": 8,
+   "forced": 20,
+   "emitted": 27,
+   "chunks": [
+    667,
+    3,
+    2,
+    7,
+    6,
+    1,
+    3,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.42876699999999346,
+   "cpu_grammar_s": 0.001307000000014824
+  },
+  {
+   "id": "heldout_fresh3_0019",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"study\",\"action\":\"close\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "study",
+      "action": "close"
+     }
+    }
+   ],
+   "forwards": 6,
+   "forced": 17,
+   "emitted": 22,
+   "chunks": [
+    667,
+    3,
+    2,
+    7,
+    5,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3833849999999934,
+   "cpu_grammar_s": 0.0010520000000049379
+  },
+  {
+   "id": "heldout_fresh3_0020",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"open\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "bedroom",
+      "action": "open"
+     }
+    }
+   ],
+   "forwards": 6,
+   "forced": 16,
+   "emitted": 21,
+   "chunks": [
+    661,
+    3,
+    2,
+    7,
+    4,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.37868899999999783,
+   "cpu_grammar_s": 0.000973000000001889
+  },
+  {
+   "id": "heldout_fresh3_0021",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"close\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "kitchen",
+      "action": "open"
+     }
+    }
+   ],
+   "forwards": 6,
+   "forced": 16,
+   "emitted": 21,
+   "chunks": [
+    664,
+    3,
+    2,
+    7,
+    4,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.37822699999999543,
+   "cpu_grammar_s": 0.0012779999999992242
+  },
+  {
+   "id": "heldout_fresh3_0022",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"living_room\",\"action\":\"close\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "living_room",
+      "action": "close"
+     }
+    }
+   ],
+   "forwards": 6,
+   "forced": 18,
+   "emitted": 23,
+   "chunks": [
+    665,
+    3,
+    2,
+    7,
+    6,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3900390000000016,
+   "cpu_grammar_s": 0.001037999999997652
+  },
+  {
+   "id": "heldout_fresh3_0023",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"start\",\"room\":\"bedroom\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start",
+      "room": "bedroom"
+     }
+    }
+   ],
+   "forwards": 6,
+   "forced": 18,
+   "emitted": 23,
+   "chunks": [
+    670,
+    3,
+    11,
+    1,
+    3,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.38522400000000445,
+   "cpu_grammar_s": 0.0010789999999971656
+  },
+  {
+   "id": "heldout_fresh3_0024",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"stop\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "stop"
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 16,
+   "emitted": 19,
+   "chunks": [
+    662,
+    3,
+    11,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3348569999999995,
+   "cpu_grammar_s": 0.0009409999999974161
+  },
+  {
+   "id": "heldout_fresh3_0025",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"dock\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "dock"
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 17,
+   "emitted": 20,
+   "chunks": [
+    658,
+    3,
+    11,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.34563099999999736,
+   "cpu_grammar_s": 0.0008730000000127802
+  },
+  {
+   "id": "heldout_fresh3_0026",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"start\",\"room\":\"kitchen\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start",
+      "room": "kitchen"
+     }
+    }
+   ],
+   "forwards": 6,
+   "forced": 18,
+   "emitted": 23,
+   "chunks": [
+    667,
+    3,
+    11,
+    1,
+    3,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3826480000000032,
+   "cpu_grammar_s": 0.001831999999986067
+  },
+  {
+   "id": "heldout_fresh3_0027",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"start\",\"room\":\"living_room\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "start"
+     }
+    }
+   ],
+   "forwards": 6,
+   "forced": 20,
+   "emitted": 25,
+   "chunks": [
+    664,
+    3,
+    11,
+    1,
+    3,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3800610000000013,
+   "cpu_grammar_s": 0.0010529999999953077
+  },
+  {
+   "id": "heldout_fresh3_0028",
+   "cat": "parallel",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"living_room\",\"action\":\"close\"}},{\"name\":\"control_fan\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"off\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_blinds",
+     "arguments": {
+      "room": "living_room",
+      "action": "open"
+     }
+    },
+    {
+     "name": "control_fan",
+     "arguments": {
+      "room": "living_room",
+      "action": "off"
+     }
+    }
+   ],
+   "forwards": 11,
+   "forced": 30,
+   "emitted": 40,
+   "chunks": [
+    669,
+    3,
+    2,
+    7,
+    6,
+    1,
+    3,
+    2,
+    7,
+    4,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.5065729999999924,
+   "cpu_grammar_s": 0.0027410000000038792
+  },
+  {
+   "id": "heldout_fresh3_0029",
+   "cat": "parallel",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":24}},{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\",\"color\":\"cool white\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_thermostat",
+     "arguments": {
+      "temperature": 24
+     }
+    },
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "bedroom",
+      "action": "on",
+      "color": "cool white"
+     }
+    }
+   ],
+   "forwards": 12,
+   "forced": 27,
+   "emitted": 38,
+   "chunks": [
+    660,
+    3,
+    8,
+    1,
+    1,
+    3,
+    2,
+    6,
+    4,
+    1,
+    1,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.4724999999999966,
+   "cpu_grammar_s": 0.0026180000000017856
+  },
+  {
+   "id": "heldout_fresh3_0030",
+   "cat": "parallel",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"dim\",\"brightness_percent\":45}},{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"dock\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_lights",
+     "arguments": {
+      "room": "study",
+      "action": "dim",
+      "brightness_percent": 45
+     }
+    },
+    {
+     "name": "start_robot_vacuum",
+     "arguments": {
+      "action": "dock"
+     }
+    }
+   ],
+   "forwards": 13,
+   "forced": 31,
+   "emitted": 43,
+   "chunks": [
+    667,
+    3,
+    2,
+    6,
+    5,
+    1,
+    1,
+    3,
+    1,
+    1,
+    3,
+    11,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.49455800000000494,
+   "cpu_grammar_s": 0.002718999999995475
+  },
+  {
+   "id": "heldout_fresh3_0031",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"living_room\",\"action\":\"open\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 6,
+   "forced": 18,
+   "emitted": 23,
+   "chunks": [
+    659,
+    3,
+    2,
+    7,
+    6,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3784770000000002,
+   "cpu_grammar_s": 0.0012300000000067257
+  },
+  {
+   "id": "heldout_fresh3_0032",
+   "cat": "missing",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    661
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.303528,
+   "cpu_grammar_s": 0.0004049999999935494
+  },
+  {
+   "id": "heldout_fresh3_0033",
+   "cat": "missing",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    656
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.28693799999999925,
+   "cpu_grammar_s": 0.0003169999999990125
+  },
+  {
+   "id": "heldout_fresh3_0034",
+   "cat": "missing",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    658
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2980230000000006,
+   "cpu_grammar_s": 0.00040699999999915804
+  },
+  {
+   "id": "heldout_fresh3_0035",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"dim\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 6,
+   "forced": 15,
+   "emitted": 20,
+   "chunks": [
+    663,
+    3,
+    2,
+    6,
+    4,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3806539999999998,
+   "cpu_grammar_s": 0.0012140000000115947
+  },
+  {
+   "id": "heldout_fresh3_0036",
+   "cat": "missing",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    666
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.29242200000000196,
+   "cpu_grammar_s": 0.0002689999999958559
+  },
+  {
+   "id": "heldout_fresh3_0037",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    659
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.28779499999999913,
+   "cpu_grammar_s": 0.000482999999999123
+  },
+  {
+   "id": "heldout_fresh3_0038",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    665
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.30094899999999924,
+   "cpu_grammar_s": 0.0003609999999980573
+  },
+  {
+   "id": "heldout_fresh3_0039",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"start\"}},{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\",\"color\":\"warm white\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 11,
+   "forced": 32,
+   "emitted": 42,
+   "chunks": [
+    662,
+    3,
+    11,
+    1,
+    3,
+    2,
+    6,
+    6,
+    1,
+    1,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.4456990000000012,
+   "cpu_grammar_s": 0.002031999999996259
+  },
+  {
+   "id": "heldout_fresh3_0040",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"dock\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 4,
+   "forced": 17,
+   "emitted": 20,
+   "chunks": [
+    662,
+    3,
+    11,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3504279999999973,
+   "cpu_grammar_s": 0.0009709999999820695
+  },
+  {
+   "id": "heldout_fresh3_0041",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"start\",\"room\":\"living_room\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 6,
+   "forced": 20,
+   "emitted": 25,
+   "chunks": [
+    659,
+    3,
+    11,
+    1,
+    3,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3826439999999991,
+   "cpu_grammar_s": 0.0011629999999911433
+  },
+  {
+   "id": "heldout_fresh3_0042",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    665
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2936690000000013,
+   "cpu_grammar_s": 0.0003760000000028185
+  },
+  {
+   "id": "heldout_fresh3_0043",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    662
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.29251500000000163,
+   "cpu_grammar_s": 0.0005810000000003868
+  },
+  {
+   "id": "heldout_fresh3_0044",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    665
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2921520000000015,
+   "cpu_grammar_s": 0.0004160000000013042
+  },
+  {
+   "id": "heldout_fresh3_0045",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    662
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.29059700000000177,
+   "cpu_grammar_s": 0.0004199999999983106
+  },
+  {
+   "id": "heldout_fresh3_0046",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    662
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.30137300000000167,
+   "cpu_grammar_s": 0.00034399999999834563
+  },
+  {
+   "id": "heldout_fresh3_0047",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"off\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 6,
+   "forced": 15,
+   "emitted": 20,
+   "chunks": [
+    659,
+    3,
+    2,
+    6,
+    4,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3716630000000052,
+   "cpu_grammar_s": 0.0011799999999873023
+  },
+  {
+   "id": "heldout_fresh3_0048",
+   "cat": "invalid",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 4,
+   "forced": 10,
+   "emitted": 4,
+   "chunks": [
+    665,
+    3,
+    8,
+    1
+   ],
+   "vr_refused": true,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.34457699999999747,
+   "cpu_grammar_s": 0.0008160000000039247
+  },
+  {
+   "id": "heldout_fresh3_0049",
+   "cat": "invalid",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    665
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.28412999999999755,
+   "cpu_grammar_s": 0.00037699999999318834
+  },
+  {
+   "id": "heldout_fresh3_0050",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Harvest Moon by Neil Young"
+     }
+    }
+   ],
+   "forwards": 10,
+   "forced": 19,
+   "emitted": 4,
+   "chunks": [
+    348,
+    3,
+    8,
+    1,
+    2,
+    3,
+    7,
+    1,
+    1,
+    1
+   ],
+   "vr_refused": true,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.23424000000000333,
+   "cpu_grammar_s": 0.0028900000000078307
+  },
+  {
+   "id": "heldout_fresh3_0051",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"sea shanties\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "sea shanties"
+     }
+    }
+   ],
+   "forwards": 5,
+   "forced": 16,
+   "emitted": 20,
+   "chunks": [
+    346,
+    3,
+    8,
+    2,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.1751520000000042,
+   "cpu_grammar_s": 0.0011130000000036944
+  },
+  {
+   "id": "heldout_fresh3_0052",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"Edith Piaf\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Edith Piaf"
+     }
+    }
+   ],
+   "forwards": 5,
+   "forced": 17,
+   "emitted": 21,
+   "chunks": [
+    346,
+    3,
+    8,
+    3,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.20254799999999662,
+   "cpu_grammar_s": 0.0015099999999996783
+  },
+  {
+   "id": "heldout_fresh3_0053",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"the kids are building a pillow\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "the Moana soundtrack"
+     }
+    }
+   ],
+   "forwards": 9,
+   "forced": 15,
+   "emitted": 23,
+   "chunks": [
+    342,
+    3,
+    8,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.21685100000000546,
+   "cpu_grammar_s": 0.0025849999999998374
+  },
+  {
+   "id": "heldout_fresh3_0054",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"Graceland by Paul Simon\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Graceland by Paul Simon"
+     }
+    }
+   ],
+   "forwards": 7,
+   "forced": 17,
+   "emitted": 23,
+   "chunks": [
+    344,
+    3,
+    8,
+    4,
+    1,
+    1,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.21399399999999957,
+   "cpu_grammar_s": 0.001721000000006967
+  },
+  {
+   "id": "heldout_fresh3_0055",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"study group focuses better\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Brian Eno"
+     }
+    }
+   ],
+   "forwards": 7,
+   "forced": 15,
+   "emitted": 21,
+   "chunks": [
+    343,
+    3,
+    8,
+    2,
+    1,
+    2,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.203909000000003,
+   "cpu_grammar_s": 0.0013279999999973313
+  },
+  {
+   "id": "heldout_fresh3_0056",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"classic Motown\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "classic Motown"
+     }
+    }
+   ],
+   "forwards": 5,
+   "forced": 16,
+   "emitted": 20,
+   "chunks": [
+    339,
+    3,
+    8,
+    2,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.17215700000000211,
+   "cpu_grammar_s": 0.0011510000000001241
+  },
+  {
+   "id": "heldout_fresh3_0057",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Wonderwall"
+     }
+    }
+   ],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    342
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.12972099999999998,
+   "cpu_grammar_s": 0.0004099999999986892
+  },
+  {
+   "id": "heldout_fresh3_0058",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"my flamenco homework\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Paco de Lucía"
+     }
+    }
+   ],
+   "forwards": 6,
+   "forced": 16,
+   "emitted": 21,
+   "chunks": [
+    348,
+    3,
+    8,
+    1,
+    3,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.19157900000000083,
+   "cpu_grammar_s": 0.0012240000000112161
+  },
+  {
+   "id": "heldout_fresh3_0059",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"Vince Guaraldi\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Vince Guaraldi"
+     }
+    }
+   ],
+   "forwards": 5,
+   "forced": 17,
+   "emitted": 21,
+   "chunks": [
+    343,
+    3,
+    8,
+    2,
+    4
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.18141599999999514,
+   "cpu_grammar_s": 0.001169000000011522
+  },
+  {
+   "id": "heldout_fresh3_0060",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"Rage Against the Machine\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Rage Against the Machine"
+     }
+    }
+   ],
+   "forwards": 7,
+   "forced": 18,
+   "emitted": 24,
+   "chunks": [
+    344,
+    3,
+    8,
+    2,
+    3,
+    1,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.20628000000000313,
+   "cpu_grammar_s": 0.0014199999999995327
+  },
+  {
+   "id": "heldout_fresh3_0061",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"Joni Mitchell's Blue\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Joni Mitchell's Blue"
+     }
+    }
+   ],
+   "forwards": 8,
+   "forced": 19,
+   "emitted": 26,
+   "chunks": [
+    346,
+    3,
+    8,
+    3,
+    4,
+    1,
+    1,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.22881700000000293,
+   "cpu_grammar_s": 0.002217999999999165
+  },
+  {
+   "id": "heldout_fresh3_0062",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":20}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 20
+     }
+    }
+   ],
+   "forwards": 5,
+   "forced": 12,
+   "emitted": 16,
+   "chunks": [
+    344,
+    3,
+    7,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.16884799999999345,
+   "cpu_grammar_s": 0.0014629999999975496
+  },
+  {
+   "id": "heldout_fresh3_0063",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":75}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 75
+     }
+    }
+   ],
+   "forwards": 5,
+   "forced": 12,
+   "emitted": 16,
+   "chunks": [
+    341,
+    3,
+    7,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.17314199999999857,
+   "cpu_grammar_s": 0.0014949999999913643
+  },
+  {
+   "id": "heldout_fresh3_0064",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"pause_media\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 35
+     }
+    }
+   ],
+   "forwards": 3,
+   "forced": 10,
+   "emitted": 12,
+   "chunks": [
+    340,
+    3,
+    5
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.14973400000000225,
+   "cpu_grammar_s": 0.0005270000000052733
+  },
+  {
+   "id": "heldout_fresh3_0065",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 90
+     }
+    }
+   ],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    346
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.12273599999999973,
+   "cpu_grammar_s": 0.00036700000000067234
+  },
+  {
+   "id": "heldout_fresh3_0066",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 12
+     }
+    }
+   ],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    337
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.12099899999999764,
+   "cpu_grammar_s": 0.0003640000000011412
+  },
+  {
+   "id": "heldout_fresh3_0067",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":40}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 40
+     }
+    }
+   ],
+   "forwards": 5,
+   "forced": 12,
+   "emitted": 16,
+   "chunks": [
+    337,
+    3,
+    7,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.1738510000000062,
+   "cpu_grammar_s": 0.0014830000000003452
+  },
+  {
+   "id": "heldout_fresh3_0068",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"pause_media\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "pause_media",
+     "arguments": {}
+    }
+   ],
+   "forwards": 3,
+   "forced": 10,
+   "emitted": 12,
+   "chunks": [
+    341,
+    3,
+    5
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.1539609999999989,
+   "cpu_grammar_s": 0.0006760000000092248
+  },
+  {
+   "id": "heldout_fresh3_0069",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"pause_media\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "pause_media",
+     "arguments": {}
+    }
+   ],
+   "forwards": 3,
+   "forced": 10,
+   "emitted": 12,
+   "chunks": [
+    340,
+    3,
+    5
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.1452879999999972,
+   "cpu_grammar_s": 0.0006260000000004595
+  },
+  {
+   "id": "heldout_fresh3_0070",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"skip_track\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "pause_media",
+     "arguments": {}
+    }
+   ],
+   "forwards": 3,
+   "forced": 11,
+   "emitted": 13,
+   "chunks": [
+    337,
+    3,
+    6
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.15171500000000293,
+   "cpu_grammar_s": 0.0007350000000023726
+  },
+  {
+   "id": "heldout_fresh3_0071",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "resume_media",
+     "arguments": {}
+    }
+   ],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    332
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.11552600000000268,
+   "cpu_grammar_s": 0.0003790000000059024
+  },
+  {
+   "id": "heldout_fresh3_0072",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "resume_media",
+     "arguments": {}
+    }
+   ],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    336
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.11749800000000121,
+   "cpu_grammar_s": 0.0003470000000049822
+  },
+  {
+   "id": "heldout_fresh3_0073",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "resume_media",
+     "arguments": {}
+    }
+   ],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    337
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.11838700000000557,
+   "cpu_grammar_s": 0.0003639999999975885
+  },
+  {
+   "id": "heldout_fresh3_0074",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"skip_track\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "skip_track",
+     "arguments": {}
+    }
+   ],
+   "forwards": 3,
+   "forced": 11,
+   "emitted": 13,
+   "chunks": [
+    338,
+    3,
+    6
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.14691900000000402,
+   "cpu_grammar_s": 0.0006550000000018485
+  },
+  {
+   "id": "heldout_fresh3_0075",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "skip_track",
+     "arguments": {}
+    }
+   ],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    336
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.11742900000000134,
+   "cpu_grammar_s": 0.0004330000000010159
+  },
+  {
+   "id": "heldout_fresh3_0076",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"resume_media\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "skip_track",
+     "arguments": {}
+    }
+   ],
+   "forwards": 3,
+   "forced": 10,
+   "emitted": 12,
+   "chunks": [
+    335,
+    3,
+    5
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.14744599999999508,
+   "cpu_grammar_s": 0.0005339999999804945
+  },
+  {
+   "id": "heldout_fresh3_0077",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "skip_track",
+     "arguments": {}
+    }
+   ],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    337
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.11711400000000083,
+   "cpu_grammar_s": 0.000324999999996578
+  },
+  {
+   "id": "heldout_fresh3_0078",
+   "cat": "parallel",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"pause_media\",\"arguments\":{}},{\"name\":\"set_volume\",\"arguments\":{\"level\":15}}]</tool_call>",
+   "gold": [
+    {
+     "name": "pause_media",
+     "arguments": {}
+    },
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 15
+     }
+    }
+   ],
+   "forwards": 7,
+   "forced": 18,
+   "emitted": 24,
+   "chunks": [
+    341,
+    3,
+    5,
+    3,
+    7,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.20304799999999545,
+   "cpu_grammar_s": 0.002044000000012147
+  },
+  {
+   "id": "heldout_fresh3_0079",
+   "cat": "parallel",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"Kate Bush\"}},{\"name\":\"set_volume\",\"arguments\":{\"level\":55}}]</tool_call>",
+   "gold": [
+    {
+     "name": "play_music",
+     "arguments": {
+      "query": "Kate Bush"
+     }
+    },
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 55
+     }
+    }
+   ],
+   "forwards": 9,
+   "forced": 23,
+   "emitted": 31,
+   "chunks": [
+    337,
+    3,
+    8,
+    2,
+    2,
+    3,
+    7,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.24319400000000257,
+   "cpu_grammar_s": 0.0027419999999978018
+  },
+  {
+   "id": "heldout_fresh3_0080",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"pause_media\",\"arguments\":{}},{\"name\":\"skip_track\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "skip_track",
+     "arguments": {}
+    },
+    {
+     "name": "set_volume",
+     "arguments": {
+      "level": 70
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 18,
+   "emitted": 21,
+   "chunks": [
+    339,
+    3,
+    5,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.1828519999999898,
+   "cpu_grammar_s": 0.001084000000020069
+  },
+  {
+   "id": "heldout_fresh3_0081",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"a loudness\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 5,
+   "forced": 15,
+   "emitted": 19,
+   "chunks": [
+    339,
+    3,
+    8,
+    1,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.18908900000000983,
+   "cpu_grammar_s": 0.0010889999999932343
+  },
+  {
+   "id": "heldout_fresh3_0082",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"the album my dad loved\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 8,
+   "forced": 15,
+   "emitted": 22,
+   "chunks": [
+    338,
+    3,
+    8,
+    1,
+    1,
+    1,
+    2,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.22280099999999692,
+   "cpu_grammar_s": 0.00227099999997904
+  },
+  {
+   "id": "heldout_fresh3_0083",
+   "cat": "missing",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    333
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.12682399999999916,
+   "cpu_grammar_s": 0.0004369999999980223
+  },
+  {
+   "id": "heldout_fresh3_0084",
+   "cat": "missing",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    333
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.12703600000000392,
+   "cpu_grammar_s": 0.00041900000000083537
+  },
+  {
+   "id": "heldout_fresh3_0085",
+   "cat": "missing",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    332
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.12134200000000561,
+   "cpu_grammar_s": 0.0003639999999975885
+  },
+  {
+   "id": "heldout_fresh3_0086",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"artist from the festival\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 7,
+   "forced": 17,
+   "emitted": 23,
+   "chunks": [
+    344,
+    3,
+    8,
+    2,
+    1,
+    1,
+    4
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.22424899999999326,
+   "cpu_grammar_s": 0.001785999999988519
+  },
+  {
+   "id": "heldout_fresh3_0087",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    344
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.13002999999999787,
+   "cpu_grammar_s": 0.00041700000002009574
+  },
+  {
+   "id": "heldout_fresh3_0088",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    335
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.127085000000001,
+   "cpu_grammar_s": 0.00042299999999784177
+  },
+  {
+   "id": "heldout_fresh3_0089",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"resume_media\",\"arguments\":{}}]</tool_call>",
+   "gold": [],
+   "forwards": 3,
+   "forced": 10,
+   "emitted": 12,
+   "chunks": [
+    332,
+    3,
+    5
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.15327000000000623,
+   "cpu_grammar_s": 0.0005850000000151567
+  },
+  {
+   "id": "heldout_fresh3_0090",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"the music stop\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 6,
+   "forced": 13,
+   "emitted": 18,
+   "chunks": [
+    334,
+    3,
+    8,
+    1,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.1752299999999991,
+   "cpu_grammar_s": 0.0011870000000016034
+  },
+  {
+   "id": "heldout_fresh3_0091",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    333
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.11919000000000324,
+   "cpu_grammar_s": 0.00023300000000858745
+  },
+  {
+   "id": "heldout_fresh3_0092",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    341
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.11907699999999721,
+   "cpu_grammar_s": 0.00036700000000422506
+  },
+  {
+   "id": "heldout_fresh3_0093",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    339
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.11903699999999873,
+   "cpu_grammar_s": 0.00027399999999744296
+  },
+  {
+   "id": "heldout_fresh3_0094",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    341
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.12486599999999726,
+   "cpu_grammar_s": 0.0002720000000095979
+  },
+  {
+   "id": "heldout_fresh3_0095",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    337
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.11848100000000272,
+   "cpu_grammar_s": 0.00026999999999333113
+  },
+  {
+   "id": "heldout_fresh3_0096",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"resume_media\",\"arguments\":{}}]</tool_call>",
+   "gold": [],
+   "forwards": 3,
+   "forced": 10,
+   "emitted": 12,
+   "chunks": [
+    340,
+    3,
+    5
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.1699689999999947,
+   "cpu_grammar_s": 0.0009080000000167843
+  },
+  {
+   "id": "heldout_fresh3_0097",
+   "cat": "invalid",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 4,
+   "forced": 9,
+   "emitted": 4,
+   "chunks": [
+    336,
+    3,
+    7,
+    1
+   ],
+   "vr_refused": true,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.15384200000000448,
+   "cpu_grammar_s": 0.000702999999994347
+  },
+  {
+   "id": "heldout_fresh3_0098",
+   "cat": "invalid",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 5,
+   "forced": 9,
+   "emitted": 4,
+   "chunks": [
+    337,
+    3,
+    7,
+    1,
+    1
+   ],
+   "vr_refused": true,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.167905999999995,
+   "cpu_grammar_s": 0.001074000000002684
+  },
+  {
+   "id": "heldout_fresh3_0099",
+   "cat": "invalid",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    337
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.11972399999999794,
+   "cpu_grammar_s": 0.00037099999999412603
+  },
+  {
+   "id": "heldout_fresh3_0100",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"the cold brew concentrate needs seventeen minutes\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "seventeen minutes"
+     }
+    }
+   ],
+   "forwards": 10,
+   "forced": 19,
+   "emitted": 28,
+   "chunks": [
+    655,
+    3,
+    10,
+    1,
+    1,
+    2,
+    2,
+    1,
+    3,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.4098590000000044,
+   "cpu_grammar_s": 0.0015509999999920865
+  },
+  {
+   "id": "heldout_fresh3_0101",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "twenty-two minutes"
+     }
+    }
+   ],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    658
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.29222000000000037,
+   "cpu_grammar_s": 0.00043999999999755346
+  },
+  {
+   "id": "heldout_fresh3_0102",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"my presentation rehearsal gets seven\"}},{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"count it\",\"date_time_human\":\"half minutes\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "seven and a half minutes"
+     }
+    }
+   ],
+   "forwards": 17,
+   "forced": 31,
+   "emitted": 47,
+   "chunks": [
+    657,
+    3,
+    2,
+    6,
+    1,
+    2,
+    4,
+    1,
+    1,
+    3,
+    2,
+    6,
+    1,
+    1,
+    7,
+    2,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.5340610000000154,
+   "cpu_grammar_s": 0.003401000000003762
+  },
+  {
+   "id": "heldout_fresh3_0103",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "a quarter hour"
+     }
+    }
+   ],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    655
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.28825600000000406,
+   "cpu_grammar_s": 0.0003299999999981651
+  },
+  {
+   "id": "heldout_fresh3_0104",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"the epoxy has to cure\",\"title\":\"epoxy\"}},{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"a half hours\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "three and a half hours"
+     }
+    }
+   ],
+   "forwards": 16,
+   "forced": 30,
+   "emitted": 45,
+   "chunks": [
+    658,
+    3,
+    2,
+    6,
+    1,
+    3,
+    1,
+    1,
+    2,
+    3,
+    3,
+    3,
+    10,
+    1,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.5479010000000102,
+   "cpu_grammar_s": 0.002865000000042528
+  },
+  {
+   "id": "heldout_fresh3_0105",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"Sunday\",\"date_time_human\":\"Sunday at 9pm\"}},{\"name\":\"create_calendar_event\",\"arguments\":{\"title\":\"drag the recycling\",\"start_time_human\":\"Sunday at 9pm",
+   "gold": [
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "drag the recycling to the curb",
+      "date_time_human": "Sunday at 9pm"
+     }
+    }
+   ],
+   "forwards": 18,
+   "forced": 38,
+   "emitted": 56,
+   "chunks": [
+    664,
+    3,
+    2,
+    6,
+    2,
+    7,
+    2,
+    1,
+    2,
+    3,
+    2,
+    8,
+    2,
+    1,
+    2,
+    7,
+    2,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.6098899999999929,
+   "cpu_grammar_s": 0.00404000000001048
+  },
+  {
+   "id": "heldout_fresh3_0106",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"refill the bird feeder\",\"date_time_human\":\"tomorrow at 7:30am\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "refill the bird feeder",
+      "date_time_human": "tomorrow at 7:30am"
+     }
+    }
+   ],
+   "forwards": 13,
+   "forced": 22,
+   "emitted": 34,
+   "chunks": [
+    662,
+    3,
+    2,
+    6,
+    2,
+    1,
+    2,
+    2,
+    7,
+    1,
+    1,
+    1,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.5021419999999921,
+   "cpu_grammar_s": 0.0027210000000224
+  },
+  {
+   "id": "heldout_fresh3_0107",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"renew the website\",\"date_time_human\":\"on the 3rd of August\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "renew the website hosting",
+      "date_time_human": "the 3rd of August"
+     }
+    }
+   ],
+   "forwards": 13,
+   "forced": 21,
+   "emitted": 33,
+   "chunks": [
+    662,
+    3,
+    2,
+    6,
+    2,
+    1,
+    1,
+    7,
+    1,
+    1,
+    2,
+    1,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.48987100000000794,
+   "cpu_grammar_s": 0.002714000000004546
+  },
+  {
+   "id": "heldout_fresh3_0108",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"book the piano\",\"date_time_human\":\"at lunchtime on Friday\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "book the piano tuner",
+      "date_time_human": "lunchtime on Friday"
+     }
+    }
+   ],
+   "forwards": 12,
+   "forced": 21,
+   "emitted": 32,
+   "chunks": [
+    658,
+    3,
+    2,
+    6,
+    1,
+    1,
+    3,
+    7,
+    1,
+    2,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.46070900000000137,
+   "cpu_grammar_s": 0.0027190000000274495
+  },
+  {
+   "id": "heldout_fresh3_0109",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"take the bread out of the machine\",\"date_time_human\":\"in forty minutes\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "take the bread out of the machine",
+      "date_time_human": "in forty minutes"
+     }
+    }
+   ],
+   "forwards": 15,
+   "forced": 20,
+   "emitted": 34,
+   "chunks": [
+    663,
+    3,
+    2,
+    6,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    7,
+    1,
+    2,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.4936920000000029,
+   "cpu_grammar_s": 0.003604000000017038
+  },
+  {
+   "id": "heldout_fresh3_0110",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"return the borrowed ladder\",\"date_time_human\":\"next Thursday evening\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "return the borrowed ladder",
+      "date_time_human": "next Thursday evening"
+     }
+    }
+   ],
+   "forwards": 11,
+   "forced": 25,
+   "emitted": 35,
+   "chunks": [
+    658,
+    3,
+    2,
+    6,
+    1,
+    1,
+    3,
+    10,
+    1,
+    2,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.45457699999998624,
+   "cpu_grammar_s": 0.0025200000000538125
+  },
+  {
+   "id": "heldout_fresh3_0111",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"text the plumber\",\"date_time_human\":\"this afternoon\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "text the plumber back",
+      "date_time_human": "2:20 this afternoon"
+     }
+    }
+   ],
+   "forwards": 10,
+   "forced": 21,
+   "emitted": 30,
+   "chunks": [
+    658,
+    3,
+    2,
+    6,
+    1,
+    1,
+    2,
+    7,
+    1,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.4286120000000082,
+   "cpu_grammar_s": 0.0022480000000086875
+  },
+  {
+   "id": "heldout_fresh3_0112",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_calendar_event\",\"arguments\":{\"title\":\"Kayak lesson\",\"start_time_human\":\"Saturday at 9:30am\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "Kayak lesson",
+      "start_time_human": "Saturday at 9:30am"
+     }
+    }
+   ],
+   "forwards": 11,
+   "forced": 25,
+   "emitted": 35,
+   "chunks": [
+    655,
+    3,
+    2,
+    8,
+    3,
+    1,
+    7,
+    3,
+    1,
+    1,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.4581349999999986,
+   "cpu_grammar_s": 0.002550000000013597
+  },
+  {
+   "id": "heldout_fresh3_0113",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_calendar_event\",\"arguments\":{\"title\":\"Jury duty\",\"start_time_human\":\"on November 18th at 8am\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "Jury duty",
+      "start_time_human": "November 18th at 8am"
+     }
+    }
+   ],
+   "forwards": 12,
+   "forced": 26,
+   "emitted": 37,
+   "chunks": [
+    661,
+    3,
+    2,
+    8,
+    2,
+    2,
+    7,
+    1,
+    3,
+    2,
+    1,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.47899900000003015,
+   "cpu_grammar_s": 0.0029010000000013747
+  },
+  {
+   "id": "heldout_fresh3_0114",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_calendar_event\",\"arguments\":{\"title\":\"call with Rosa\",\"start_time_human\":\"Tuesday at 4:15pm\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "Mentoring call with Rosa",
+      "start_time_human": "Tuesday at 4:15pm"
+     }
+    }
+   ],
+   "forwards": 12,
+   "forced": 24,
+   "emitted": 35,
+   "chunks": [
+    661,
+    3,
+    2,
+    8,
+    1,
+    1,
+    3,
+    7,
+    2,
+    1,
+    1,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.4622620000000026,
+   "cpu_grammar_s": 0.00284900000001187
+  },
+  {
+   "id": "heldout_fresh3_0115",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_calendar_event\",\"arguments\":{\"title\":\"Wine tasting\",\"start_time_human\":\"Wine tasting, Saturday at 5pm\",\"location\":\"Hollow Oak Winery\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "Wine tasting",
+      "start_time_human": "Saturday at 5pm",
+      "location": "Hollow Oak Winery"
+     }
+    }
+   ],
+   "forwards": 18,
+   "forced": 31,
+   "emitted": 48,
+   "chunks": [
+    663,
+    3,
+    2,
+    8,
+    1,
+    1,
+    2,
+    7,
+    1,
+    1,
+    2,
+    3,
+    1,
+    2,
+    3,
+    2,
+    2,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.5668179999999978,
+   "cpu_grammar_s": 0.0035189999999971633
+  },
+  {
+   "id": "heldout_fresh3_0116",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_calendar_event\",\"arguments\":{\"title\":\"Quarterly tax review\",\"start_time_human\":\"the Quarterly tax review\",\"location\":\"the Quarterly tax review\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "Quarterly tax review",
+      "start_time_human": "March 28th at 10:30am",
+      "location": "Brightwater Hall"
+     }
+    }
+   ],
+   "forwards": 17,
+   "forced": 28,
+   "emitted": 44,
+   "chunks": [
+    664,
+    3,
+    2,
+    8,
+    3,
+    1,
+    1,
+    7,
+    1,
+    3,
+    1,
+    1,
+    3,
+    1,
+    3,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.5565059999999917,
+   "cpu_grammar_s": 0.0032699999999863394
+  },
+  {
+   "id": "heldout_fresh3_0117",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"pencil in Cello\",\"date_time_human\":\"in Cello practice\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "Cello practice",
+      "start_time_human": "Wednesday at 5:45pm"
+     }
+    }
+   ],
+   "forwards": 11,
+   "forced": 23,
+   "emitted": 33,
+   "chunks": [
+    654,
+    3,
+    2,
+    6,
+    2,
+    1,
+    3,
+    7,
+    1,
+    3,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.47474900000000275,
+   "cpu_grammar_s": 0.002419999999986544
+  },
+  {
+   "id": "heldout_fresh3_0118",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"add_task\",\"arguments\":{\"title\":\"clean out the gutters\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "clean out the gutters"
+     }
+    }
+   ],
+   "forwards": 7,
+   "forced": 16,
+   "emitted": 22,
+   "chunks": [
+    661,
+    3,
+    9,
+    1,
+    1,
+    1,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.38268099999999805,
+   "cpu_grammar_s": 0.0021979999999999222
+  },
+  {
+   "id": "heldout_fresh3_0119",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"cancel the magazine\",\"date_time_human\":\"urgent one for my list, high priority\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "cancel the magazine subscription",
+      "priority": "high"
+     }
+    }
+   ],
+   "forwards": 15,
+   "forced": 21,
+   "emitted": 35,
+   "chunks": [
+    655,
+    3,
+    2,
+    6,
+    1,
+    1,
+    3,
+    7,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.48278700000000896,
+   "cpu_grammar_s": 0.0027199999999893976
+  },
+  {
+   "id": "heldout_fresh3_0120",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"add_task\",\"arguments\":{\"title\":\"the moving boxes\",\"priority\":\"low\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "label the moving boxes",
+      "priority": "low"
+     }
+    }
+   ],
+   "forwards": 8,
+   "forced": 17,
+   "emitted": 24,
+   "chunks": [
+    656,
+    3,
+    9,
+    1,
+    1,
+    2,
+    3,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3998120000000043,
+   "cpu_grammar_s": 0.0019529999999718939
+  },
+  {
+   "id": "heldout_fresh3_0121",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"add_task\",\"arguments\":{\"title\":\"scan the old photo albums\",\"priority\":\"medium\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "scan the old photo albums",
+      "priority": "medium"
+     }
+    }
+   ],
+   "forwards": 10,
+   "forced": 18,
+   "emitted": 27,
+   "chunks": [
+    655,
+    3,
+    9,
+    2,
+    1,
+    1,
+    1,
+    2,
+    3,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.4365140000000025,
+   "cpu_grammar_s": 0.0025849999999962847
+  },
+  {
+   "id": "heldout_fresh3_0122",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "mail the warranty card"
+     }
+    }
+   ],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    656
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.29292499999999677,
+   "cpu_grammar_s": 0.00035100000000909404
+  },
+  {
+   "id": "heldout_fresh3_0123",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"safe that the router admin login is on the\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_note",
+     "arguments": {
+      "text": "the router admin login is on the sticker"
+     }
+    }
+   ],
+   "forwards": 14,
+   "forced": 16,
+   "emitted": 29,
+   "chunks": [
+    661,
+    3,
+    2,
+    6,
+    1,
+    1,
+    1,
+    1,
+    3,
+    2,
+    2,
+    1,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.4973549999999918,
+   "cpu_grammar_s": 0.003061999999978582
+  },
+  {
+   "id": "heldout_fresh3_0124",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"the title Bike fit\"}},{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"the text saddle height\",\"date_time_human\":\"72 cm\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_note",
+     "arguments": {
+      "text": "saddle height 72 cm",
+      "title": "Bike fit"
+     }
+    }
+   ],
+   "forwards": 17,
+   "forced": 32,
+   "emitted": 48,
+   "chunks": [
+    658,
+    3,
+    2,
+    6,
+    1,
+    1,
+    2,
+    1,
+    3,
+    2,
+    6,
+    1,
+    1,
+    3,
+    1,
+    7,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.5133770000000126,
+   "cpu_grammar_s": 0.003251000000041415
+  },
+  {
+   "id": "heldout_fresh3_0125",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"this down, the babysitter charges extra after midnight\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_note",
+     "arguments": {
+      "text": "the babysitter charges extra after midnight"
+     }
+    }
+   ],
+   "forwards": 12,
+   "forced": 19,
+   "emitted": 30,
+   "chunks": [
+    657,
+    3,
+    2,
+    6,
+    1,
+    1,
+    2,
+    5,
+    2,
+    1,
+    1,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.4629690000000011,
+   "cpu_grammar_s": 0.0028189999999881366
+  },
+  {
+   "id": "heldout_fresh3_0126",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"Tile order: 14 boxes of hexagon tile\",\"title\":\"Tile order\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_note",
+     "arguments": {
+      "text": "14 boxes of hexagon tile",
+      "title": "Tile order"
+     }
+    }
+   ],
+   "forwards": 14,
+   "forced": 22,
+   "emitted": 35,
+   "chunks": [
+    657,
+    3,
+    2,
+    6,
+    2,
+    1,
+    2,
+    2,
+    1,
+    4,
+    2,
+    3,
+    2,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.49765799999998706,
+   "cpu_grammar_s": 0.0024190000000174905
+  },
+  {
+   "id": "heldout_fresh3_0127",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"the gas meter reading was 30417\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_note",
+     "arguments": {
+      "text": "the gas meter reading was 30417"
+     }
+    }
+   ],
+   "forwards": 10,
+   "forced": 15,
+   "emitted": 24,
+   "chunks": [
+    655,
+    3,
+    2,
+    6,
+    1,
+    1,
+    2,
+    1,
+    1,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.39358299999999957,
+   "cpu_grammar_s": 0.0015120000000123923
+  },
+  {
+   "id": "heldout_fresh3_0128",
+   "cat": "parallel",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"six minutes\"}},{\"name\":\"add_task\",\"arguments\":{\"title\":\"descale the espresso machine\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_timer",
+     "arguments": {
+      "time_human": "six minutes"
+     }
+    },
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "descale the espresso machine"
+     }
+    }
+   ],
+   "forwards": 11,
+   "forced": 30,
+   "emitted": 40,
+   "chunks": [
+    659,
+    3,
+    10,
+    2,
+    1,
+    3,
+    9,
+    3,
+    1,
+    3,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.47373299999998864,
+   "cpu_grammar_s": 0.002694000000019514
+  },
+  {
+   "id": "heldout_fresh3_0129",
+   "cat": "parallel",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_calendar_event\",\"arguments\":{\"title\":\"Choir concert\",\"start_time_human\":\"Sunday at 4pm\"}},{\"name\":\"create_note\",\"arguments\":{\"text\":\"parking is behind the church\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_calendar_event",
+     "arguments": {
+      "title": "Choir concert",
+      "start_time_human": "Sunday at 4pm"
+     }
+    },
+    {
+     "name": "create_note",
+     "arguments": {
+      "text": "parking is behind the church"
+     }
+    }
+   ],
+   "forwards": 18,
+   "forced": 35,
+   "emitted": 52,
+   "chunks": [
+    665,
+    3,
+    2,
+    8,
+    3,
+    2,
+    7,
+    2,
+    1,
+    2,
+    3,
+    2,
+    6,
+    2,
+    1,
+    1,
+    1,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.5343329999999895,
+   "cpu_grammar_s": 0.002948000000010609
+  },
+  {
+   "id": "heldout_fresh3_0130",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"lock the shed\",\"date_time_human\":\"at 11:15pm\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_reminder",
+     "arguments": {
+      "message": "lock the shed",
+      "date_time_human": "11:15pm"
+     }
+    },
+    {
+     "name": "add_task",
+     "arguments": {
+      "title": "fixing the shed door",
+      "priority": "high"
+     }
+    }
+   ],
+   "forwards": 11,
+   "forced": 20,
+   "emitted": 30,
+   "chunks": [
+    666,
+    3,
+    2,
+    6,
+    1,
+    1,
+    2,
+    7,
+    1,
+    1,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.42883700000000147,
+   "cpu_grammar_s": 0.0016159999999842967
+  },
+  {
+   "id": "heldout_fresh3_0131",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"wax the skis\",\"date_time_human\":\"wax the skis\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 10,
+   "forced": 23,
+   "emitted": 32,
+   "chunks": [
+    650,
+    3,
+    2,
+    6,
+    2,
+    1,
+    9,
+    2,
+    1,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.4357740000000021,
+   "cpu_grammar_s": 0.0023719999999940455
+  },
+  {
+   "id": "heldout_fresh3_0132",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"the length after I find my keys\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 10,
+   "forced": 16,
+   "emitted": 25,
+   "chunks": [
+    656,
+    3,
+    10,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.4024129999999957,
+   "cpu_grammar_s": 0.0029139999999969746
+  },
+  {
+   "id": "heldout_fresh3_0133",
+   "cat": "missing",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    660
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2991529999999969,
+   "cpu_grammar_s": 0.0002500000000011937
+  },
+  {
+   "id": "heldout_fresh3_0134",
+   "cat": "missing",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    659
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2954480000000004,
+   "cpu_grammar_s": 0.0002809999999868751
+  },
+  {
+   "id": "heldout_fresh3_0135",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"Thursday\",\"date_time_human\":\"at 2pm\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 8,
+   "forced": 20,
+   "emitted": 27,
+   "chunks": [
+    650,
+    3,
+    2,
+    6,
+    2,
+    7,
+    1,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.4036270000000144,
+   "cpu_grammar_s": 0.0017509999999774095
+  },
+  {
+   "id": "heldout_fresh3_0136",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"Recipes, I'll fill it in later\",\"title\":\"Recipes\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 14,
+   "forced": 19,
+   "emitted": 32,
+   "chunks": [
+    656,
+    3,
+    2,
+    6,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.48757799999998497,
+   "cpu_grammar_s": 0.004021999999999082
+  },
+  {
+   "id": "heldout_fresh3_0137",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    650
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3046489999999977,
+   "cpu_grammar_s": 0.0003419999999962897
+  },
+  {
+   "id": "heldout_fresh3_0138",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    653
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.29513299999999987,
+   "cpu_grammar_s": 0.00038299999999225065
+  },
+  {
+   "id": "heldout_fresh3_0139",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    648
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2873920000000041,
+   "cpu_grammar_s": 0.0003750000000053433
+  },
+  {
+   "id": "heldout_fresh3_0140",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    650
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2862140000000011,
+   "cpu_grammar_s": 0.000537000000001342
+  },
+  {
+   "id": "heldout_fresh3_0141",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    647
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2825300000000013,
+   "cpu_grammar_s": 0.00037600000000992395
+  },
+  {
+   "id": "heldout_fresh3_0142",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    659
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.30342600000000175,
+   "cpu_grammar_s": 0.00039000000000299906
+  },
+  {
+   "id": "heldout_fresh3_0143",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"call the insurer\",\"date_time_human\":\"the insurer\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 9,
+   "forced": 23,
+   "emitted": 31,
+   "chunks": [
+    665,
+    3,
+    2,
+    6,
+    1,
+    1,
+    10,
+    1,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.41905700000000223,
+   "cpu_grammar_s": 0.0019110000000281957
+  },
+  {
+   "id": "heldout_fresh3_0144",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    662
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2975279999999998,
+   "cpu_grammar_s": 0.0003830000000064615
+  },
+  {
+   "id": "heldout_fresh3_0145",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    654
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.29687299999999794,
+   "cpu_grammar_s": 0.0004100000000022419
+  },
+  {
+   "id": "heldout_fresh3_0146",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    653
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2877989999999997,
+   "cpu_grammar_s": 0.0004399999999833426
+  },
+  {
+   "id": "heldout_fresh3_0147",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"add_task\",\"arguments\":{\"title\":\"sort the tax receipts\"}},{\"name\":\"create_note\",\"arguments\":{\"text\":\"sort the tax receipts\",\"title\":\"tax receipts\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 18,
+   "forced": 30,
+   "emitted": 47,
+   "chunks": [
+    657,
+    3,
+    9,
+    1,
+    1,
+    1,
+    3,
+    3,
+    2,
+    6,
+    1,
+    1,
+    1,
+    3,
+    3,
+    1,
+    1,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.5081819999999979,
+   "cpu_grammar_s": 0.002524000000001081
+  },
+  {
+   "id": "heldout_fresh3_0148",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"paying the parking fine\",\"date_time_human\":\"last Tuesday about paying the parking fine\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 16,
+   "forced": 21,
+   "emitted": 36,
+   "chunks": [
+    655,
+    3,
+    2,
+    6,
+    2,
+    1,
+    1,
+    1,
+    7,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.46006899999999007,
+   "cpu_grammar_s": 0.0026859999999970796
+  },
+  {
+   "id": "heldout_fresh3_0149",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_calendar_event\",\"arguments\":{\"title\":\"Audit\",\"start_time_human\":\"February 30th at 9am\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 10,
+   "forced": 26,
+   "emitted": 35,
+   "chunks": [
+    659,
+    3,
+    2,
+    8,
+    3,
+    7,
+    3,
+    2,
+    1,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.4602519999999757,
+   "cpu_grammar_s": 0.0021770000000245204
+  },
+  {
+   "id": "heldout_fresh3_0150",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":245}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 245
+     }
+    }
+   ],
+   "forwards": 6,
+   "forced": 11,
+   "emitted": 16,
+   "chunks": [
+    436,
+    3,
+    2,
+    5,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.21608299999999758,
+   "cpu_grammar_s": 0.0017500000000012506
+  },
+  {
+   "id": "heldout_fresh3_0151",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"get_appliance_status\",\"arguments\":{\"appliance\":\"oven\"}},{\"name\":\"set_oven\",\"arguments\":{\"temperature\":160}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 160
+     }
+    }
+   ],
+   "forwards": 10,
+   "forced": 24,
+   "emitted": 33,
+   "chunks": [
+    440,
+    3,
+    12,
+    1,
+    3,
+    2,
+    5,
+    1,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2827930000000052,
+   "cpu_grammar_s": 0.0021360000000285595
+  },
+  {
+   "id": "heldout_fresh3_0152",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 200
+     }
+    }
+   ],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    440
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.1760240000000053,
+   "cpu_grammar_s": 0.0004189999999866245
+  },
+  {
+   "id": "heldout_fresh3_0153",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":120}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 120
+     }
+    }
+   ],
+   "forwards": 6,
+   "forced": 11,
+   "emitted": 16,
+   "chunks": [
+    439,
+    3,
+    2,
+    5,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.24807599999999752,
+   "cpu_grammar_s": 0.0017870000000215214
+  },
+  {
+   "id": "heldout_fresh3_0154",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":185}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 185
+     }
+    }
+   ],
+   "forwards": 7,
+   "forced": 11,
+   "emitted": 17,
+   "chunks": [
+    436,
+    3,
+    2,
+    5,
+    1,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.24810399999999788,
+   "cpu_grammar_s": 0.0021129999999942584
+  },
+  {
+   "id": "heldout_fresh3_0155",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":70}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 70
+     }
+    }
+   ],
+   "forwards": 6,
+   "forced": 11,
+   "emitted": 16,
+   "chunks": [
+    438,
+    3,
+    2,
+    5,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.23760000000000758,
+   "cpu_grammar_s": 0.001573999999997966
+  },
+  {
+   "id": "heldout_fresh3_0156",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"get_appliance_status\",\"arguments\":{\"appliance\":\"coffee_maker\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "brew"
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 20,
+   "emitted": 23,
+   "chunks": [
+    438,
+    3,
+    12,
+    4
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.22060899999999606,
+   "cpu_grammar_s": 0.0012279999999975644
+  },
+  {
+   "id": "heldout_fresh3_0157",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_coffee_maker\",\"arguments\":{\"action\":\"stop\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "stop"
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 16,
+   "emitted": 19,
+   "chunks": [
+    436,
+    3,
+    11,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.21485699999999497,
+   "cpu_grammar_s": 0.000910000000033051
+  },
+  {
+   "id": "heldout_fresh3_0158",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_coffee_maker\",\"arguments\":{\"action\":\"warm\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "warm"
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 16,
+   "emitted": 19,
+   "chunks": [
+    436,
+    3,
+    11,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2092659999999995,
+   "cpu_grammar_s": 0.0009029999999654592
+  },
+  {
+   "id": "heldout_fresh3_0159",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_coffee_maker\",\"arguments\":{\"action\":\"stop\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "stop"
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 16,
+   "emitted": 19,
+   "chunks": [
+    437,
+    3,
+    11,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.22789900000000074,
+   "cpu_grammar_s": 0.0012450000000256978
+  },
+  {
+   "id": "heldout_fresh3_0160",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_coffee_maker\",\"arguments\":{\"action\":\"brew\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "brew"
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 17,
+   "emitted": 20,
+   "chunks": [
+    434,
+    3,
+    11,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2253729999999976,
+   "cpu_grammar_s": 0.0009779999999892652
+  },
+  {
+   "id": "heldout_fresh3_0161",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_dishwasher\",\"arguments\":{\"cycle\":\"quick\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_dishwasher",
+     "arguments": {
+      "cycle": "quick"
+     }
+    }
+   ],
+   "forwards": 5,
+   "forced": 14,
+   "emitted": 18,
+   "chunks": [
+    443,
+    3,
+    7,
+    3,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.22424999999999073,
+   "cpu_grammar_s": 0.0009520000000122764
+  },
+  {
+   "id": "heldout_fresh3_0162",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_dishwasher\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_dishwasher",
+     "arguments": {}
+    }
+   ],
+   "forwards": 3,
+   "forced": 12,
+   "emitted": 14,
+   "chunks": [
+    436,
+    3,
+    7
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.20251699999999317,
+   "cpu_grammar_s": 0.0007370000000079813
+  },
+  {
+   "id": "heldout_fresh3_0163",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"get_appliance_status\",\"arguments\":{\"appliance\":\"dishwasher\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_dishwasher",
+     "arguments": {
+      "cycle": "heavy"
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 19,
+   "emitted": 22,
+   "chunks": [
+    442,
+    3,
+    12,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.22990399999999767,
+   "cpu_grammar_s": 0.000982000000007588
+  },
+  {
+   "id": "heldout_fresh3_0164",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_dishwasher\",\"arguments\":{\"cycle\":\"eco\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_dishwasher",
+     "arguments": {
+      "cycle": "eco"
+     }
+    }
+   ],
+   "forwards": 5,
+   "forced": 14,
+   "emitted": 18,
+   "chunks": [
+    440,
+    3,
+    7,
+    3,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.23290999999998974,
+   "cpu_grammar_s": 0.001218000000022812
+  },
+  {
+   "id": "heldout_fresh3_0165",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"get_appliance_status\",\"arguments\":{\"appliance\":\"dishwasher\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_dishwasher",
+     "arguments": {}
+    }
+   ],
+   "forwards": 4,
+   "forced": 19,
+   "emitted": 22,
+   "chunks": [
+    433,
+    3,
+    12,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2404159999999962,
+   "cpu_grammar_s": 0.001034999999994568
+  },
+  {
+   "id": "heldout_fresh3_0166",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"get_appliance_status\",\"arguments\":{\"appliance\":\"oven\"}},{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"bone broth\",\"minutes\":30}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "bone broth",
+      "minutes": 90
+     }
+    }
+   ],
+   "forwards": 12,
+   "forced": 29,
+   "emitted": 40,
+   "chunks": [
+    449,
+    3,
+    12,
+    1,
+    3,
+    2,
+    8,
+    1,
+    1,
+    2,
+    2,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3505429999999947,
+   "cpu_grammar_s": 0.0028879999999986694
+  },
+  {
+   "id": "heldout_fresh3_0167",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"soba\",\"minutes\":4}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "soba",
+      "minutes": 4
+     }
+    }
+   ],
+   "forwards": 7,
+   "forced": 17,
+   "emitted": 23,
+   "chunks": [
+    438,
+    3,
+    2,
+    8,
+    3,
+    2,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.27715300000001264,
+   "cpu_grammar_s": 0.0020580000000052223
+  },
+  {
+   "id": "heldout_fresh3_0168",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"tarte tatin\",\"minutes\":25}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "tarte tatin",
+      "minutes": 25
+     }
+    }
+   ],
+   "forwards": 10,
+   "forced": 17,
+   "emitted": 26,
+   "chunks": [
+    441,
+    3,
+    2,
+    8,
+    1,
+    1,
+    3,
+    2,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3324390000000008,
+   "cpu_grammar_s": 0.0028730000000294353
+  },
+  {
+   "id": "heldout_fresh3_0169",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"the marmalade\",\"minutes\":12}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "marmalade",
+      "minutes": 12
+     }
+    }
+   ],
+   "forwards": 8,
+   "forced": 18,
+   "emitted": 25,
+   "chunks": [
+    445,
+    3,
+    2,
+    8,
+    1,
+    4,
+    2,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.27327999999998553,
+   "cpu_grammar_s": 0.001954000000019107
+  },
+  {
+   "id": "heldout_fresh3_0170",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"duck eggs\",\"minutes\":6}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "duck eggs",
+      "minutes": 6
+     }
+    }
+   ],
+   "forwards": 9,
+   "forced": 17,
+   "emitted": 25,
+   "chunks": [
+    443,
+    3,
+    2,
+    8,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.29074100000000414,
+   "cpu_grammar_s": 0.002084000000010633
+  },
+  {
+   "id": "heldout_fresh3_0171",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"croissants\",\"minutes\":50}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "croissants",
+      "minutes": 50
+     }
+    }
+   ],
+   "forwards": 8,
+   "forced": 18,
+   "emitted": 25,
+   "chunks": [
+    439,
+    3,
+    2,
+    8,
+    4,
+    2,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.28051300000000623,
+   "cpu_grammar_s": 0.0023890000000150735
+  },
+  {
+   "id": "heldout_fresh3_0172",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"sweet potatoes\",\"minutes\":55}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "sweet potatoes",
+      "minutes": 55
+     }
+    }
+   ],
+   "forwards": 9,
+   "forced": 19,
+   "emitted": 27,
+   "chunks": [
+    444,
+    3,
+    2,
+    8,
+    3,
+    3,
+    2,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.27925900000000325,
+   "cpu_grammar_s": 0.002479000000050746
+  },
+  {
+   "id": "heldout_fresh3_0173",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"bulgur\",\"minutes\":15}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "bulgur",
+      "minutes": 15
+     }
+    }
+   ],
+   "forwards": 8,
+   "forced": 18,
+   "emitted": 25,
+   "chunks": [
+    431,
+    3,
+    2,
+    8,
+    4,
+    2,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.26026499999999686,
+   "cpu_grammar_s": 0.0020170000000092614
+  },
+  {
+   "id": "heldout_fresh3_0174",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"get_appliance_status\",\"arguments\":{\"appliance\":\"dishwasher\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "get_appliance_status",
+     "arguments": {
+      "appliance": "dishwasher"
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 19,
+   "emitted": 22,
+   "chunks": [
+    439,
+    3,
+    12,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.21185799999999944,
+   "cpu_grammar_s": 0.0009459999999990032
+  },
+  {
+   "id": "heldout_fresh3_0175",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "get_appliance_status",
+     "arguments": {
+      "appliance": "oven"
+     }
+    }
+   ],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    430
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.18232900000000285,
+   "cpu_grammar_s": 0.0003910000000004743
+  },
+  {
+   "id": "heldout_fresh3_0176",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"get_appliance_status\",\"arguments\":{\"appliance\":\"coffee_maker\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "get_appliance_status",
+     "arguments": {
+      "appliance": "coffee_maker"
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 20,
+   "emitted": 23,
+   "chunks": [
+    436,
+    3,
+    12,
+    4
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.23094300000000345,
+   "cpu_grammar_s": 0.0013590000000363034
+  },
+  {
+   "id": "heldout_fresh3_0177",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"get_appliance_status\",\"arguments\":{\"appliance\":\"dishwasher\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "get_appliance_status",
+     "arguments": {
+      "appliance": "dishwasher"
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 19,
+   "emitted": 22,
+   "chunks": [
+    431,
+    3,
+    12,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.20258100000000923,
+   "cpu_grammar_s": 0.0010260000000243963
+  },
+  {
+   "id": "heldout_fresh3_0178",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"get_appliance_status\",\"arguments\":{\"appliance\":\"oven\"}},{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"halloumi\",\"minutes\":30}}]</tool_call>",
+   "gold": [
+    {
+     "name": "set_oven",
+     "arguments": {
+      "temperature": 220
+     }
+    },
+    {
+     "name": "set_cooking_timer",
+     "arguments": {
+      "label": "halloumi",
+      "minutes": 30
+     }
+    }
+   ],
+   "forwards": 9,
+   "forced": 33,
+   "emitted": 41,
+   "chunks": [
+    444,
+    3,
+    12,
+    1,
+    3,
+    2,
+    8,
+    7,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2762459999999862,
+   "cpu_grammar_s": 0.0026119999998854837
+  },
+  {
+   "id": "heldout_fresh3_0179",
+   "cat": "parallel",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"control_coffee_maker\",\"arguments\":{\"action\":\"stop\"}},{\"name\":\"start_dishwasher\",\"arguments\":{\"cycle\":\"heavy\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "stop"
+     }
+    },
+    {
+     "name": "start_dishwasher",
+     "arguments": {
+      "cycle": "heavy"
+     }
+    }
+   ],
+   "forwards": 7,
+   "forced": 27,
+   "emitted": 33,
+   "chunks": [
+    446,
+    3,
+    11,
+    1,
+    3,
+    7,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2777919999999767,
+   "cpu_grammar_s": 0.001657000000037101
+  },
+  {
+   "id": "heldout_fresh3_0180",
+   "cat": "parallel",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"get_appliance_status\",\"arguments\":{\"appliance\":\"oven\"}},{\"name\":\"control_coffee_maker\",\"arguments\":{\"action\":\"warm\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "get_appliance_status",
+     "arguments": {
+      "appliance": "oven"
+     }
+    },
+    {
+     "name": "control_coffee_maker",
+     "arguments": {
+      "action": "warm"
+     }
+    }
+   ],
+   "forwards": 6,
+   "forced": 30,
+   "emitted": 35,
+   "chunks": [
+    441,
+    3,
+    12,
+    1,
+    3,
+    11
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2499909999999801,
+   "cpu_grammar_s": 0.0013749999999674856
+  },
+  {
+   "id": "heldout_fresh3_0181",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"get_appliance_status\",\"arguments\":{\"appliance\":\"oven\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 4,
+   "forced": 17,
+   "emitted": 20,
+   "chunks": [
+    438,
+    3,
+    12,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2144100000000151,
+   "cpu_grammar_s": 0.0012309999999757792
+  },
+  {
+   "id": "heldout_fresh3_0182",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"tamales\",\"minutes\":8}}]</tool_call>",
+   "gold": [],
+   "forwards": 8,
+   "forced": 17,
+   "emitted": 24,
+   "chunks": [
+    439,
+    3,
+    2,
+    8,
+    3,
+    2,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2821970000000249,
+   "cpu_grammar_s": 0.0019489999999393604
+  },
+  {
+   "id": "heldout_fresh3_0183",
+   "cat": "missing",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    435
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.16996900000000892,
+   "cpu_grammar_s": 0.00034699999996234965
+  },
+  {
+   "id": "heldout_fresh3_0184",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"get_appliance_status\",\"arguments\":{\"appliance\":\"coffee_maker\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 4,
+   "forced": 20,
+   "emitted": 23,
+   "chunks": [
+    432,
+    3,
+    12,
+    4
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2084430000000026,
+   "cpu_grammar_s": 0.00099399999996308
+  },
+  {
+   "id": "heldout_fresh3_0185",
+   "cat": "missing",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    434
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.17042700000000366,
+   "cpu_grammar_s": 0.0002970000000033224
+  },
+  {
+   "id": "heldout_fresh3_0186",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":82}}]</tool_call>",
+   "gold": [],
+   "forwards": 7,
+   "forced": 11,
+   "emitted": 17,
+   "chunks": [
+    429,
+    3,
+    2,
+    5,
+    1,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.24509199999999964,
+   "cpu_grammar_s": 0.0021389999999712472
+  },
+  {
+   "id": "heldout_fresh3_0187",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_coffee_maker\",\"arguments\":{\"action\":\"brew\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 4,
+   "forced": 17,
+   "emitted": 20,
+   "chunks": [
+    438,
+    3,
+    11,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2269629999999836,
+   "cpu_grammar_s": 0.000990999999984865
+  },
+  {
+   "id": "heldout_fresh3_0188",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    436
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.16429599999999311,
+   "cpu_grammar_s": 0.00026099999999473766
+  },
+  {
+   "id": "heldout_fresh3_0189",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":190}}]</tool_call>",
+   "gold": [],
+   "forwards": 7,
+   "forced": 11,
+   "emitted": 17,
+   "chunks": [
+    440,
+    3,
+    2,
+    5,
+    1,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.24505700000001696,
+   "cpu_grammar_s": 0.0019220000000217397
+  },
+  {
+   "id": "heldout_fresh3_0190",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":70}}]</tool_call>",
+   "gold": [],
+   "forwards": 6,
+   "forced": 11,
+   "emitted": 16,
+   "chunks": [
+    434,
+    3,
+    2,
+    5,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.22835300000001268,
+   "cpu_grammar_s": 0.0013379999999898473
+  },
+  {
+   "id": "heldout_fresh3_0191",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    439
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.16833800000000565,
+   "cpu_grammar_s": 0.00036800000003722744
+  },
+  {
+   "id": "heldout_fresh3_0192",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    438
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.17327000000000226,
+   "cpu_grammar_s": 0.0004169999999845686
+  },
+  {
+   "id": "heldout_fresh3_0193",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    441
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.17673600000000533,
+   "cpu_grammar_s": 0.00022900000000447562
+  },
+  {
+   "id": "heldout_fresh3_0194",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    435
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.17824300000000903,
+   "cpu_grammar_s": 0.00041300000002308934
+  },
+  {
+   "id": "heldout_fresh3_0195",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    440
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.17648199999999292,
+   "cpu_grammar_s": 0.0002910000000042601
+  },
+  {
+   "id": "heldout_fresh3_0196",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    436
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.16884500000000457,
+   "cpu_grammar_s": 0.00027000000000043656
+  },
+  {
+   "id": "heldout_fresh3_0197",
+   "cat": "invalid",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 4,
+   "forced": 8,
+   "emitted": 4,
+   "chunks": [
+    436,
+    3,
+    2,
+    5
+   ],
+   "vr_refused": true,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2167779999999766,
+   "cpu_grammar_s": 0.000552999999996473
+  },
+  {
+   "id": "heldout_fresh3_0198",
+   "cat": "invalid",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 7,
+   "forced": 13,
+   "emitted": 4,
+   "chunks": [
+    431,
+    3,
+    2,
+    8,
+    2,
+    2,
+    1
+   ],
+   "vr_refused": true,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2788179999999869,
+   "cpu_grammar_s": 0.0016479999999319261
+  },
+  {
+   "id": "heldout_fresh3_0199",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"control_coffee_maker\",\"arguments\":{\"action\":\"brew\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 4,
+   "forced": 17,
+   "emitted": 20,
+   "chunks": [
+    433,
+    3,
+    11,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.22104699999998445,
+   "cpu_grammar_s": 0.0009419999999522588
+  },
+  {
+   "id": "heldout_fresh3_0200",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Leo",
+      "text": "Wouldn't miss it"
+     }
+    }
+   ],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    472
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.19043999999999528,
+   "cpu_grammar_s": 0.00035100000000909404
+  },
+  {
+   "id": "heldout_fresh3_0201",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Dr. Patel\",\"text\":\"Thursday afternoon suits me\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Dr. Patel",
+      "text": "Thursday afternoon suits me"
+     }
+    }
+   ],
+   "forwards": 8,
+   "forced": 27,
+   "emitted": 34,
+   "chunks": [
+    471,
+    3,
+    12,
+    7,
+    2,
+    3,
+    2,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3319570000000027,
+   "cpu_grammar_s": 0.0017470000000230357
+  },
+  {
+   "id": "heldout_fresh3_0202",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Maya\",\"text\":\"They're under the doormat\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Maya",
+      "text": "They're under the doormat"
+     }
+    }
+   ],
+   "forwards": 10,
+   "forced": 24,
+   "emitted": 33,
+   "chunks": [
+    471,
+    3,
+    12,
+    6,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3045580000000001,
+   "cpu_grammar_s": 0.0028379999999827987
+  },
+  {
+   "id": "heldout_fresh3_0203",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Cactus Team\",\"text\":\"Draft goes out at noon\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Cactus Team",
+      "text": "Draft goes out at noon"
+     }
+    }
+   ],
+   "forwards": 9,
+   "forced": 26,
+   "emitted": 34,
+   "chunks": [
+    471,
+    3,
+    12,
+    8,
+    2,
+    1,
+    1,
+    1,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.30506000000001166,
+   "cpu_grammar_s": 0.003146000000015192
+  },
+  {
+   "id": "heldout_fresh3_0204",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"Grab me a coffee too\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Leo",
+      "text": "Grab me a coffee too"
+     }
+    }
+   ],
+   "forwards": 9,
+   "forced": 22,
+   "emitted": 30,
+   "chunks": [
+    464,
+    3,
+    12,
+    5,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.30104800000003706,
+   "cpu_grammar_s": 0.0024659999999414595
+  },
+  {
+   "id": "heldout_fresh3_0205",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Dr. Patel\",\"text\":\"Please call me after 5\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Dr. Patel",
+      "text": "Please call me after 5"
+     }
+    }
+   ],
+   "forwards": 10,
+   "forced": 23,
+   "emitted": 32,
+   "chunks": [
+    470,
+    3,
+    12,
+    7,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.30425299999997435,
+   "cpu_grammar_s": 0.0033330000000262316
+  },
+  {
+   "id": "heldout_fresh3_0206",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Maya\",\"text\":\"Bring the blue umbrella\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Maya",
+      "text": "Bring the blue umbrella"
+     }
+    }
+   ],
+   "forwards": 8,
+   "forced": 26,
+   "emitted": 33,
+   "chunks": [
+    470,
+    3,
+    12,
+    6,
+    2,
+    1,
+    1,
+    4
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.33241900000003,
+   "cpu_grammar_s": 0.0031200000000097816
+  },
+  {
+   "id": "heldout_fresh3_0207",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Cactus Team\",\"text\":\"Standup moved to Wednesday\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Cactus Team",
+      "text": "Standup moved to Wednesday"
+     }
+    }
+   ],
+   "forwards": 8,
+   "forced": 28,
+   "emitted": 35,
+   "chunks": [
+    469,
+    3,
+    12,
+    8,
+    3,
+    2,
+    1,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.33607700000000307,
+   "cpu_grammar_s": 0.0022230000000575956
+  },
+  {
+   "id": "heldout_fresh3_0208",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Maya\",\"text\":\"in reply Proud\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Maya",
+      "text": "Proud of you, kiddo"
+     }
+    }
+   ],
+   "forwards": 7,
+   "forced": 23,
+   "emitted": 29,
+   "chunks": [
+    464,
+    3,
+    12,
+    6,
+    1,
+    1,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.27409500000003106,
+   "cpu_grammar_s": 0.0019100000001088802
+  },
+  {
+   "id": "heldout_fresh3_0209",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Leo\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Leo"
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 17,
+   "emitted": 20,
+   "chunks": [
+    467,
+    3,
+    11,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.24346200000002227,
+   "cpu_grammar_s": 0.0009689999999693555
+  },
+  {
+   "id": "heldout_fresh3_0210",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Dr. Patel\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Dr. Patel"
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 19,
+   "emitted": 22,
+   "chunks": [
+    464,
+    3,
+    11,
+    4
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.23841199999999674,
+   "cpu_grammar_s": 0.0011429999999279516
+  },
+  {
+   "id": "heldout_fresh3_0211",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Cactus Team\",\"text\":\"get rid of that Cactus Team buzz\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Cactus Team"
+     }
+    }
+   ],
+   "forwards": 11,
+   "forced": 30,
+   "emitted": 40,
+   "chunks": [
+    468,
+    3,
+    12,
+    8,
+    1,
+    2,
+    1,
+    1,
+    3,
+    2,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.34213599999999644,
+   "cpu_grammar_s": 0.002346000000002846
+  },
+  {
+   "id": "heldout_fresh3_0212",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Maya\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Maya"
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 18,
+   "emitted": 21,
+   "chunks": [
+    466,
+    3,
+    11,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2330920000000134,
+   "cpu_grammar_s": 0.0008899999999840702
+  },
+  {
+   "id": "heldout_fresh3_0213",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Leo\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Leo"
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 17,
+   "emitted": 20,
+   "chunks": [
+    470,
+    3,
+    11,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.24719400000000746,
+   "cpu_grammar_s": 0.0012930000000039854
+  },
+  {
+   "id": "heldout_fresh3_0214",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"swimming\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "swimming"
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 18,
+   "emitted": 21,
+   "chunks": [
+    461,
+    3,
+    10,
+    4
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.23139000000000465,
+   "cpu_grammar_s": 0.0011870000000158143
+  },
+  {
+   "id": "heldout_fresh3_0215",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"walking\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "walking"
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 15,
+   "emitted": 18,
+   "chunks": [
+    465,
+    3,
+    10,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2248610000000042,
+   "cpu_grammar_s": 0.0009019999999964057
+  },
+  {
+   "id": "heldout_fresh3_0216",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"strength\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "strength"
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 16,
+   "emitted": 19,
+   "chunks": [
+    463,
+    3,
+    10,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.23190199999997674,
+   "cpu_grammar_s": 0.0010199999999827014
+  },
+  {
+   "id": "heldout_fresh3_0217",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"find_my_phone\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "cycling"
+     }
+    }
+   ],
+   "forwards": 3,
+   "forced": 12,
+   "emitted": 14,
+   "chunks": [
+    465,
+    3,
+    7
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2246499999999969,
+   "cpu_grammar_s": 0.0006980000000140762
+  },
+  {
+   "id": "heldout_fresh3_0218",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "running"
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 15,
+   "emitted": 18,
+   "chunks": [
+    463,
+    3,
+    10,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.22910500000001122,
+   "cpu_grammar_s": 0.0011600000000271393
+  },
+  {
+   "id": "heldout_fresh3_0219",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"yoga\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "yoga"
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 16,
+   "emitted": 19,
+   "chunks": [
+    465,
+    3,
+    10,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.23444299999999885,
+   "cpu_grammar_s": 0.0011819999999573838
+  },
+  {
+   "id": "heldout_fresh3_0220",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"strength\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "strength"
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 16,
+   "emitted": 19,
+   "chunks": [
+    461,
+    3,
+    10,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.22737200000001678,
+   "cpu_grammar_s": 0.0011970000000474101
+  },
+  {
+   "id": "heldout_fresh3_0221",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"walking\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "walking"
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 15,
+   "emitted": 18,
+   "chunks": [
+    464,
+    3,
+    10,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2264030000000048,
+   "cpu_grammar_s": 0.0008830000000159544
+  },
+  {
+   "id": "heldout_fresh3_0222",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"end_workout\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "end_workout",
+     "arguments": {}
+    }
+   ],
+   "forwards": 3,
+   "forced": 10,
+   "emitted": 12,
+   "chunks": [
+    461,
+    3,
+    5
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.21577399999999614,
+   "cpu_grammar_s": 0.0011240000000185546
+  },
+  {
+   "id": "heldout_fresh3_0223",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"end_workout\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "end_workout",
+     "arguments": {}
+    }
+   ],
+   "forwards": 3,
+   "forced": 10,
+   "emitted": 12,
+   "chunks": [
+    462,
+    3,
+    5
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.21536199999999894,
+   "cpu_grammar_s": 0.0007180000000204245
+  },
+  {
+   "id": "heldout_fresh3_0224",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [
+    {
+     "name": "end_workout",
+     "arguments": {}
+    }
+   ],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    467
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.18060599999999738,
+   "cpu_grammar_s": 0.0003659999999712227
+  },
+  {
+   "id": "heldout_fresh3_0225",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"find_my_phone\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "find_my_phone",
+     "arguments": {}
+    }
+   ],
+   "forwards": 3,
+   "forced": 12,
+   "emitted": 14,
+   "chunks": [
+    465,
+    3,
+    7
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2133839999999907,
+   "cpu_grammar_s": 0.0009450000000299497
+  },
+  {
+   "id": "heldout_fresh3_0226",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"find_my_phone\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "find_my_phone",
+     "arguments": {}
+    }
+   ],
+   "forwards": 3,
+   "forced": 12,
+   "emitted": 14,
+   "chunks": [
+    461,
+    3,
+    7
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.23089600000000132,
+   "cpu_grammar_s": 0.0010960000000181935
+  },
+  {
+   "id": "heldout_fresh3_0227",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"find_my_phone\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "find_my_phone",
+     "arguments": {}
+    }
+   ],
+   "forwards": 3,
+   "forced": 12,
+   "emitted": 14,
+   "chunks": [
+    468,
+    3,
+    7
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.22824599999999862,
+   "cpu_grammar_s": 0.0008269999999725997
+  },
+  {
+   "id": "heldout_fresh3_0228",
+   "cat": "parallel",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Cactus Team\"}},{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Cactus Team"
+     }
+    },
+    {
+     "name": "start_workout",
+     "arguments": {
+      "workout_type": "running"
+     }
+    }
+   ],
+   "forwards": 6,
+   "forced": 32,
+   "emitted": 37,
+   "chunks": [
+    470,
+    3,
+    11,
+    5,
+    3,
+    10
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2747020000000049,
+   "cpu_grammar_s": 0.0018290000000007467
+  },
+  {
+   "id": "heldout_fresh3_0229",
+   "cat": "parallel",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Maya\",\"text\":\"On the bus\"}},{\"name\":\"find_my_phone\",\"arguments\":{}}]</tool_call>",
+   "gold": [
+    {
+     "name": "reply_to_notification",
+     "arguments": {
+      "notification_match": "Maya",
+      "text": "On the bus now"
+     }
+    },
+    {
+     "name": "find_my_phone",
+     "arguments": {}
+    }
+   ],
+   "forwards": 8,
+   "forced": 31,
+   "emitted": 38,
+   "chunks": [
+    466,
+    3,
+    12,
+    6,
+    1,
+    1,
+    1,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2969730000000226,
+   "cpu_grammar_s": 0.002825999999998885
+  },
+  {
+   "id": "heldout_fresh3_0230",
+   "cat": "parallel",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}},{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Dr. Patel\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "end_workout",
+     "arguments": {}
+    },
+    {
+     "name": "dismiss_notification",
+     "arguments": {
+      "notification_match": "Dr. Patel"
+     }
+    }
+   ],
+   "forwards": 6,
+   "forced": 31,
+   "emitted": 36,
+   "chunks": [
+    468,
+    3,
+    10,
+    1,
+    3,
+    11
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.28240399999999966,
+   "cpu_grammar_s": 0.0017669999999725405
+  },
+  {
+   "id": "heldout_fresh3_0231",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"a response\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 6,
+   "forced": 21,
+   "emitted": 26,
+   "chunks": [
+    462,
+    3,
+    12,
+    5,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2793800000000175,
+   "cpu_grammar_s": 0.0015669999999659012
+  },
+  {
+   "id": "heldout_fresh3_0232",
+   "cat": "missing",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    455
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.19366899999999987,
+   "cpu_grammar_s": 0.0003909999999933689
+  },
+  {
+   "id": "heldout_fresh3_0233",
+   "cat": "missing",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    458
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.18596999999999753,
+   "cpu_grammar_s": 0.0005150000000071486
+  },
+  {
+   "id": "heldout_fresh3_0234",
+   "cat": "missing",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    462
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.18619300000000294,
+   "cpu_grammar_s": 0.0005120000000147229
+  },
+  {
+   "id": "heldout_fresh3_0235",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Cactus Team\",\"text\":\"the Cactus Team\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 7,
+   "forced": 27,
+   "emitted": 33,
+   "chunks": [
+    464,
+    3,
+    12,
+    8,
+    1,
+    3,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.29236500000000376,
+   "cpu_grammar_s": 0.0017150000000611954
+  },
+  {
+   "id": "heldout_fresh3_0236",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 4,
+   "forced": 15,
+   "emitted": 18,
+   "chunks": [
+    459,
+    3,
+    10,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.23617000000001553,
+   "cpu_grammar_s": 0.000998999999978878
+  },
+  {
+   "id": "heldout_fresh3_0237",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    461
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.19157699999999522,
+   "cpu_grammar_s": 0.0005269999999910624
+  },
+  {
+   "id": "heldout_fresh3_0238",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    461
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.19139700000000914,
+   "cpu_grammar_s": 0.0004930000000058499
+  },
+  {
+   "id": "heldout_fresh3_0239",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    460
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.18477199999999527,
+   "cpu_grammar_s": 0.00036999999996112365
+  },
+  {
+   "id": "heldout_fresh3_0240",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    456
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.18636800000000164,
+   "cpu_grammar_s": 0.00037800000001197986
+  },
+  {
+   "id": "heldout_fresh3_0241",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    459
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.20169899999999075,
+   "cpu_grammar_s": 0.00033799999998507246
+  },
+  {
+   "id": "heldout_fresh3_0242",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    466
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.1918500000000023,
+   "cpu_grammar_s": 0.00042299999999784177
+  },
+  {
+   "id": "heldout_fresh3_0243",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Maya\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 4,
+   "forced": 18,
+   "emitted": 21,
+   "chunks": [
+    470,
+    3,
+    11,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.24058500000001004,
+   "cpu_grammar_s": 0.0012189999999918655
+  },
+  {
+   "id": "heldout_fresh3_0244",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    472
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.18003500000000372,
+   "cpu_grammar_s": 0.0003659999999712227
+  },
+  {
+   "id": "heldout_fresh3_0245",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    472
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.18106000000000222,
+   "cpu_grammar_s": 0.00038199999998767
+  },
+  {
+   "id": "heldout_fresh3_0246",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    470
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.1806190000000072,
+   "cpu_grammar_s": 0.000354999999998995
+  },
+  {
+   "id": "heldout_fresh3_0247",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 4,
+   "forced": 15,
+   "emitted": 18,
+   "chunks": [
+    462,
+    3,
+    10,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.22526200000000074,
+   "cpu_grammar_s": 0.0008939999999029169
+  },
+  {
+   "id": "heldout_fresh3_0248",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Cactus Team\",\"text\":\"Ready\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 5,
+   "forced": 25,
+   "emitted": 29,
+   "chunks": [
+    461,
+    3,
+    12,
+    8,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.24267799999999795,
+   "cpu_grammar_s": 0.0011400000000492128
+  },
+  {
+   "id": "heldout_fresh3_0249",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Cactus Team\"}},{\"name\":\"find_my_phone\",\"arguments\":{}}]</tool_call>",
+   "gold": [],
+   "forwards": 5,
+   "forced": 29,
+   "emitted": 33,
+   "chunks": [
+    473,
+    3,
+    11,
+    5,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.24591899999998645,
+   "cpu_grammar_s": 0.0012190000000202872
+  },
+  {
+   "id": "heldout_fresh3_0250",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Kemal\",\"email\":\"kemal@ozturk.com\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Kemal Öztürk",
+      "email": "kemal@ozturk.com.tr"
+     }
+    }
+   ],
+   "forwards": 17,
+   "forced": 16,
+   "emitted": 32,
+   "chunks": [
+    612,
+    3,
+    8,
+    3,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.4690020000000459,
+   "cpu_grammar_s": 0.004603000000017232
+  },
+  {
+   "id": "heldout_fresh3_0251",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Ingeborg\"}},{\"name\":\"log_meal\",\"arguments\":{\"description\":\"her family name is Raske\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Ingeborg Raske"
+     }
+    }
+   ],
+   "forwards": 11,
+   "forced": 26,
+   "emitted": 36,
+   "chunks": [
+    597,
+    3,
+    8,
+    3,
+    5,
+    6,
+    1,
+    1,
+    1,
+    1,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.412746999999996,
+   "cpu_grammar_s": 0.003001999999995064
+  },
+  {
+   "id": "heldout_fresh3_0252",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"marisol\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Marisol Quintero"
+     }
+    }
+   ],
+   "forwards": 4,
+   "forced": 15,
+   "emitted": 18,
+   "chunks": [
+    590,
+    3,
+    8,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3064040000000148,
+   "cpu_grammar_s": 0.0009700000000236741
+  },
+  {
+   "id": "heldout_fresh3_0253",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Desmond Achebe\",\"phone\":\"234 803 555 0192\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Desmond Achebe",
+      "phone": "+234 803 555 0192"
+     }
+    }
+   ],
+   "forwards": 14,
+   "forced": 21,
+   "emitted": 34,
+   "chunks": [
+    599,
+    3,
+    8,
+    3,
+    3,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    3,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.4545009999999934,
+   "cpu_grammar_s": 0.0032280000000497466
+  },
+  {
+   "id": "heldout_fresh3_0254",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Lorenzo Bianchi\",\"phone\":\"212\",\"email\":\"lena.bianchi\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Lorenzo Bianchi",
+      "phone": "212 555-0136"
+     }
+    }
+   ],
+   "forwards": 16,
+   "forced": 22,
+   "emitted": 37,
+   "chunks": [
+    598,
+    3,
+    8,
+    3,
+    4,
+    1,
+    2,
+    2,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.4892019999999775,
+   "cpu_grammar_s": 0.00419199999993225
+  },
+  {
+   "id": "heldout_fresh3_0255",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Signe Halvorsen\",\"email\":\"signe dot h at fjordpost dot no\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Signe Halvorsen",
+      "email": "signe.h@fjordpost.no"
+     }
+    }
+   ],
+   "forwards": 21,
+   "forced": 20,
+   "emitted": 40,
+   "chunks": [
+    607,
+    3,
+    8,
+    3,
+    5,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.5198329999999913,
+   "cpu_grammar_s": 0.006472999999957096
+  },
+  {
+   "id": "heldout_fresh3_0256",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Chinonso\",\"phone\":\"first name Chinonso\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Chinonso Abara"
+     }
+    }
+   ],
+   "forwards": 9,
+   "forced": 21,
+   "emitted": 29,
+   "chunks": [
+    596,
+    3,
+    8,
+    4,
+    1,
+    2,
+    2,
+    1,
+    4
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.4051199999999824,
+   "cpu_grammar_s": 0.0019270000000375376
+  },
+  {
+   "id": "heldout_fresh3_0257",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"Wiremu Tane with the number 021 555\",\"meal_type\":\"lunch\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Wiremu Tane",
+      "phone": "021 555 0847"
+     }
+    }
+   ],
+   "forwards": 14,
+   "forced": 22,
+   "emitted": 35,
+   "chunks": [
+    598,
+    3,
+    2,
+    6,
+    4,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    5,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.4697970000000282,
+   "cpu_grammar_s": 0.0030580000000668406
+  },
+  {
+   "id": "heldout_fresh3_0258",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"our new neighbour is gustavo pereira\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Gustavo Pereira"
+     }
+    }
+   ],
+   "forwards": 10,
+   "forced": 19,
+   "emitted": 28,
+   "chunks": [
+    595,
+    3,
+    2,
+    6,
+    1,
+    1,
+    3,
+    1,
+    4,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.41206799999997656,
+   "cpu_grammar_s": 0.0025250000000056616
+  },
+  {
+   "id": "heldout_fresh3_0259",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Anneliese Brandt\",\"email\":\"anneliese hyphen brandt\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Anneliese Brandt",
+      "email": "anneliese-brandt@posteo.de"
+     }
+    }
+   ],
+   "forwards": 16,
+   "forced": 19,
+   "emitted": 34,
+   "chunks": [
+    606,
+    3,
+    8,
+    4,
+    3,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.46828699999998946,
+   "cpu_grammar_s": 0.004618999999991047
+  },
+  {
+   "id": "heldout_fresh3_0260",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Nkosi\",\"phone\":\"27 82 555 0461\"}},{\"name\":\"log_meal\",\"arguments\":{\"description\":\"her\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Thandiwe Nkosi",
+      "phone": "+27 82 555 0461"
+     }
+    }
+   ],
+   "forwards": 15,
+   "forced": 29,
+   "emitted": 43,
+   "chunks": [
+    602,
+    3,
+    8,
+    3,
+    1,
+    2,
+    2,
+    1,
+    1,
+    2,
+    3,
+    1,
+    5,
+    6,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.5053980000000422,
+   "cpu_grammar_s": 0.0035580000000123846
+  },
+  {
+   "id": "heldout_fresh3_0261",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Bartholomew\",\"phone\":\"503-555-0118\"}},{\"name\":\"log_meal\",\"arguments\":{\"description\":\"Quist, phone 503-555-0118\",\"meal_type\":\"snack",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Bartholomew Quist",
+      "phone": "503-555-0118"
+     }
+    }
+   ],
+   "forwards": 23,
+   "forced": 33,
+   "emitted": 56,
+   "chunks": [
+    603,
+    3,
+    8,
+    6,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    5,
+    6,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    5
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.6129650000000311,
+   "cpu_grammar_s": 0.006700000000009254
+  },
+  {
+   "id": "heldout_fresh3_0262",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Yusuf Demir\",\"email\":\"yusuf.demir@kalemail.com\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Yusuf Demir",
+      "email": "yusuf.demir@kalemail.com"
+     }
+    }
+   ],
+   "forwards": 19,
+   "forced": 18,
+   "emitted": 36,
+   "chunks": [
+    602,
+    3,
+    8,
+    3,
+    3,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.510130999999987,
+   "cpu_grammar_s": 0.00558700000000556
+  },
+  {
+   "id": "heldout_fresh3_0263",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Declan Hayes\",\"email\":\"declan@hayesplumbing.io\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Declan Hayes",
+      "email": "declan@hayesplumbing.ie"
+     }
+    }
+   ],
+   "forwards": 19,
+   "forced": 18,
+   "emitted": 36,
+   "chunks": [
+    604,
+    3,
+    8,
+    3,
+    3,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.5042869999999908,
+   "cpu_grammar_s": 0.005287999999978865
+  },
+  {
+   "id": "heldout_fresh3_0264",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":58.40,\"category\":\"transport\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 58.4,
+      "category": "transport",
+      "merchant": "Texaco"
+     }
+    }
+   ],
+   "forwards": 10,
+   "forced": 13,
+   "emitted": 22,
+   "chunks": [
+    593,
+    3,
+    2,
+    5,
+    1,
+    1,
+    1,
+    1,
+    3,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3726729999999776,
+   "cpu_grammar_s": 0.0031240000000281043
+  },
+  {
+   "id": "heldout_fresh3_0265",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_water_intake\",\"arguments\":{\"amount_ml\":4115}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 41.15,
+      "category": "utilities"
+     }
+    }
+   ],
+   "forwards": 7,
+   "forced": 16,
+   "emitted": 22,
+   "chunks": [
+    595,
+    3,
+    2,
+    10,
+    1,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3526600000000002,
+   "cpu_grammar_s": 0.0028639999999739985
+  },
+  {
+   "id": "heldout_fresh3_0266",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"cat food\"}},{\"name\":\"log_expense\",\"arguments\":{\"amount\":73.60,\"category\":\"groceries\",\"merchant\":\"Carrefour\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 73.6,
+      "category": "groceries",
+      "merchant": "Carrefour"
+     }
+    }
+   ],
+   "forwards": 17,
+   "forced": 29,
+   "emitted": 45,
+   "chunks": [
+    598,
+    3,
+    2,
+    6,
+    2,
+    1,
+    3,
+    2,
+    5,
+    1,
+    1,
+    1,
+    1,
+    3,
+    3,
+    4,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.5093370000000021,
+   "cpu_grammar_s": 0.0042710000000028
+  },
+  {
+   "id": "heldout_fresh3_0267",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"bowling night at Lucky Strike\",\"meal_type\":\"dinner\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 38,
+      "category": "entertainment",
+      "merchant": "Lucky Strike"
+     }
+    }
+   ],
+   "forwards": 11,
+   "forced": 22,
+   "emitted": 32,
+   "chunks": [
+    595,
+    3,
+    2,
+    6,
+    3,
+    1,
+    1,
+    3,
+    3,
+    5,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.42559699999999623,
+   "cpu_grammar_s": 0.002335000000030618
+  },
+  {
+   "id": "heldout_fresh3_0268",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"new rain jacket\",\"meal_type\":\"dinner\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 89.99,
+      "category": "shopping",
+      "merchant": "Decathlon"
+     }
+    }
+   ],
+   "forwards": 9,
+   "forced": 18,
+   "emitted": 26,
+   "chunks": [
+    595,
+    3,
+    2,
+    6,
+    1,
+    1,
+    3,
+    5,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.37989499999999055,
+   "cpu_grammar_s": 0.0018349999999571764
+  },
+  {
+   "id": "heldout_fresh3_0269",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"burritos\",\"meal_type\":\"breakfast\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 24,
+      "category": "food",
+      "merchant": "Taco Loco"
+     }
+    }
+   ],
+   "forwards": 7,
+   "forced": 18,
+   "emitted": 24,
+   "chunks": [
+    600,
+    3,
+    2,
+    6,
+    3,
+    5,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.36257899999999665,
+   "cpu_grammar_s": 0.0013960000000281525
+  },
+  {
+   "id": "heldout_fresh3_0270",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"a croissant\",\"meal_type\":\"breakfast\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "a croissant and an espresso",
+      "meal_type": "breakfast"
+     }
+    }
+   ],
+   "forwards": 8,
+   "forced": 18,
+   "emitted": 25,
+   "chunks": [
+    593,
+    3,
+    2,
+    6,
+    1,
+    3,
+    5,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.40235000000004106,
+   "cpu_grammar_s": 0.0022099999999625197
+  },
+  {
+   "id": "heldout_fresh3_0271",
+   "cat": "positive",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"that meal\",\"meal_type\":\"dinner\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "lamb kofta with tabbouleh",
+      "meal_type": "dinner"
+     }
+    }
+   ],
+   "forwards": 8,
+   "forced": 17,
+   "emitted": 24,
+   "chunks": [
+    596,
+    3,
+    2,
+    6,
+    2,
+    1,
+    5,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.37768199999999297,
+   "cpu_grammar_s": 0.0013360000000375294
+  },
+  {
+   "id": "heldout_fresh3_0272",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"a handful of dried apricots\",\"meal_type\":\"snack\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "a handful of dried apricots",
+      "meal_type": "snack"
+     }
+    }
+   ],
+   "forwards": 11,
+   "forced": 20,
+   "emitted": 30,
+   "chunks": [
+    601,
+    3,
+    2,
+    6,
+    1,
+    2,
+    1,
+    2,
+    3,
+    5,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.44605599999998446,
+   "cpu_grammar_s": 0.002501999999950044
+  },
+  {
+   "id": "heldout_fresh3_0273",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"a bowl of congee\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "a bowl of congee"
+     }
+    }
+   ],
+   "forwards": 8,
+   "forced": 16,
+   "emitted": 23,
+   "chunks": [
+    598,
+    3,
+    2,
+    6,
+    1,
+    3,
+    1,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3883790000000147,
+   "cpu_grammar_s": 0.0019509999999769434
+  },
+  {
+   "id": "heldout_fresh3_0274",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_water_intake\",\"arguments\":{\"amount_ml\":750}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_water_intake",
+     "arguments": {
+      "amount_ml": 750
+     }
+    }
+   ],
+   "forwards": 7,
+   "forced": 16,
+   "emitted": 22,
+   "chunks": [
+    591,
+    3,
+    2,
+    10,
+    1,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3498079999999959,
+   "cpu_grammar_s": 0.002759000000040146
+  },
+  {
+   "id": "heldout_fresh3_0275",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_water_intake\",\"arguments\":{\"amount_ml\":150}},{\"name\":\"log_meal\",\"arguments\":{\"description\":\"a half of water from today's hike\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_water_intake",
+     "arguments": {
+      "amount_ml": 1500
+     }
+    }
+   ],
+   "forwards": 18,
+   "forced": 25,
+   "emitted": 42,
+   "chunks": [
+    593,
+    3,
+    2,
+    10,
+    1,
+    1,
+    3,
+    2,
+    6,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.5200920000000337,
+   "cpu_grammar_s": 0.006149000000078786
+  },
+  {
+   "id": "heldout_fresh3_0276",
+   "cat": "positive",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_weight\",\"arguments\":{\"weight_kg\":64.3}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_weight",
+     "arguments": {
+      "weight_kg": 64.3
+     }
+    }
+   ],
+   "forwards": 8,
+   "forced": 13,
+   "emitted": 20,
+   "chunks": [
+    593,
+    3,
+    2,
+    7,
+    1,
+    1,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.39283000000000357,
+   "cpu_grammar_s": 0.0035699999999962984
+  },
+  {
+   "id": "heldout_fresh3_0277",
+   "cat": "positive",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"it\",\"meal_type\":\"lunch\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_weight",
+     "arguments": {
+      "weight_kg": 91
+     }
+    }
+   ],
+   "forwards": 7,
+   "forced": 16,
+   "emitted": 22,
+   "chunks": [
+    593,
+    3,
+    2,
+    6,
+    1,
+    5,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3591610000000003,
+   "cpu_grammar_s": 0.0011939999999839301
+  },
+  {
+   "id": "heldout_fresh3_0278",
+   "cat": "parallel",
+   "exact": false,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Ottilie Varga\",\"email\":\"ottilie@varga.it\"}},{\"name\":\"log_water_intake\",\"arguments\":{\"amount_ml\":400}}]</tool_call>",
+   "gold": [
+    {
+     "name": "create_contact",
+     "arguments": {
+      "name": "Ottilie Varga",
+      "email": "ottilie@varga.hu"
+     }
+    },
+    {
+     "name": "log_water_intake",
+     "arguments": {
+      "amount_ml": 400
+     }
+    }
+   ],
+   "forwards": 20,
+   "forced": 32,
+   "emitted": 51,
+   "chunks": [
+    609,
+    3,
+    8,
+    4,
+    3,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    5,
+    10,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.5418359999999751,
+   "cpu_grammar_s": 0.005695999999971946
+  },
+  {
+   "id": "heldout_fresh3_0279",
+   "cat": "parallel",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":12.8,\"category\":\"food\",\"merchant\":\"Greggs\"}},{\"name\":\"log_meal\",\"arguments\":{\"description\":\"a sausage roll\",\"meal_type\":\"lunch\"}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_expense",
+     "arguments": {
+      "amount": 12.8,
+      "category": "food",
+      "merchant": "Greggs"
+     }
+    },
+    {
+     "name": "log_meal",
+     "arguments": {
+      "description": "a sausage roll",
+      "meal_type": "lunch"
+     }
+    }
+   ],
+   "forwards": 18,
+   "forced": 34,
+   "emitted": 51,
+   "chunks": [
+    599,
+    3,
+    2,
+    5,
+    1,
+    1,
+    1,
+    3,
+    1,
+    4,
+    4,
+    3,
+    2,
+    6,
+    1,
+    3,
+    1,
+    5
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.5128719999999873,
+   "cpu_grammar_s": 0.004157999999975459
+  },
+  {
+   "id": "heldout_fresh3_0280",
+   "cat": "parallel",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[{\"name\":\"log_weight\",\"arguments\":{\"weight_kg\":70.5}},{\"name\":\"log_water_intake\",\"arguments\":{\"amount_ml\":300}}]</tool_call>",
+   "gold": [
+    {
+     "name": "log_weight",
+     "arguments": {
+      "weight_kg": 70.5
+     }
+    },
+    {
+     "name": "log_water_intake",
+     "arguments": {
+      "amount_ml": 300
+     }
+    }
+   ],
+   "forwards": 12,
+   "forced": 25,
+   "emitted": 36,
+   "chunks": [
+    598,
+    3,
+    2,
+    7,
+    1,
+    1,
+    1,
+    3,
+    2,
+    10,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.43703000000002135,
+   "cpu_grammar_s": 0.004259999999931097
+  },
+  {
+   "id": "heldout_fresh3_0281",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":110,\"category\":\"transport\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 8,
+   "forced": 13,
+   "emitted": 20,
+   "chunks": [
+    597,
+    3,
+    2,
+    5,
+    1,
+    1,
+    3,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3627999999999787,
+   "cpu_grammar_s": 0.0018959999999879074
+  },
+  {
+   "id": "heldout_fresh3_0282",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"the phone number\",\"phone\":\"0412 555 019\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 11,
+   "forced": 19,
+   "emitted": 29,
+   "chunks": [
+    594,
+    3,
+    8,
+    1,
+    1,
+    1,
+    1,
+    2,
+    3,
+    2,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.41801799999998934,
+   "cpu_grammar_s": 0.002753000000012662
+  },
+  {
+   "id": "heldout_fresh3_0283",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_water_intake\",\"arguments\":{\"amount_ml\":300}}]</tool_call>",
+   "gold": [],
+   "forwards": 6,
+   "forced": 16,
+   "emitted": 21,
+   "chunks": [
+    590,
+    3,
+    2,
+    10,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3341249999999718,
+   "cpu_grammar_s": 0.0019870000000423715
+  },
+  {
+   "id": "heldout_fresh3_0284",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_weight\",\"arguments\":{\"weight_kg\":81}}]</tool_call>",
+   "gold": [],
+   "forwards": 7,
+   "forced": 13,
+   "emitted": 19,
+   "chunks": [
+    587,
+    3,
+    2,
+    7,
+    1,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.33410200000001566,
+   "cpu_grammar_s": 0.002187000000049011
+  },
+  {
+   "id": "heldout_fresh3_0285",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":27,\"category\":\"food\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 8,
+   "forced": 13,
+   "emitted": 20,
+   "chunks": [
+    588,
+    3,
+    2,
+    5,
+    1,
+    1,
+    3,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.36498000000001696,
+   "cpu_grammar_s": 0.0022109999999884167
+  },
+  {
+   "id": "heldout_fresh3_0286",
+   "cat": "missing",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"my breakfast\",\"meal_type\":\"breakfast\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 8,
+   "forced": 17,
+   "emitted": 24,
+   "chunks": [
+    588,
+    3,
+    2,
+    6,
+    1,
+    2,
+    5,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3789199999999795,
+   "cpu_grammar_s": 0.0015840000000224563
+  },
+  {
+   "id": "heldout_fresh3_0287",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    588
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2632600000000025,
+   "cpu_grammar_s": 0.0003829999999993561
+  },
+  {
+   "id": "heldout_fresh3_0288",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    588
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.26414300000000424,
+   "cpu_grammar_s": 0.0005409999999983484
+  },
+  {
+   "id": "heldout_fresh3_0289",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    589
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.26981000000000677,
+   "cpu_grammar_s": 0.0003639999999762722
+  },
+  {
+   "id": "heldout_fresh3_0290",
+   "cat": "irrelevant",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    590
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.26695100000000593,
+   "cpu_grammar_s": 0.00040399999998896874
+  },
+  {
+   "id": "heldout_fresh3_0291",
+   "cat": "irrelevant",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":400,\"category\":\"groceries\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 8,
+   "forced": 15,
+   "emitted": 22,
+   "chunks": [
+    590,
+    3,
+    2,
+    5,
+    1,
+    1,
+    3,
+    3
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.37460299999999336,
+   "cpu_grammar_s": 0.0023739999999321526
+  },
+  {
+   "id": "heldout_fresh3_0292",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    594
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.26643299999999215,
+   "cpu_grammar_s": 0.00037000000001796707
+  },
+  {
+   "id": "heldout_fresh3_0293",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    600
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2627080000000035,
+   "cpu_grammar_s": 0.00036599999998543353
+  },
+  {
+   "id": "heldout_fresh3_0294",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    601
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.27069600000000094,
+   "cpu_grammar_s": 0.0003900000000101045
+  },
+  {
+   "id": "heldout_fresh3_0295",
+   "cat": "negation",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    595
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.26897699999999247,
+   "cpu_grammar_s": 0.0003540000000157306
+  },
+  {
+   "id": "heldout_fresh3_0296",
+   "cat": "negation",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"the cheesecake as dinner\",\"meal_type\":\"dinner\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 10,
+   "forced": 19,
+   "emitted": 28,
+   "chunks": [
+    590,
+    3,
+    2,
+    6,
+    1,
+    4,
+    1,
+    1,
+    5,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.41429699999996217,
+   "cpu_grammar_s": 0.0020809999999613638
+  },
+  {
+   "id": "heldout_fresh3_0297",
+   "cat": "invalid",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 1,
+   "forced": 4,
+   "emitted": 4,
+   "chunks": [
+    597
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.2758919999999989,
+   "cpu_grammar_s": 0.0003959999999807451
+  },
+  {
+   "id": "heldout_fresh3_0298",
+   "cat": "invalid",
+   "exact": true,
+   "names": true,
+   "text": "<tool_call>[]</tool_call>",
+   "gold": [],
+   "forwards": 6,
+   "forced": 13,
+   "emitted": 4,
+   "chunks": [
+    591,
+    3,
+    2,
+    10,
+    1,
+    1
+   ],
+   "vr_refused": true,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.3413399999999882,
+   "cpu_grammar_s": 0.0013589999999936708
+  },
+  {
+   "id": "heldout_fresh3_0299",
+   "cat": "invalid",
+   "exact": false,
+   "names": false,
+   "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":60,\"category\":\"utilities\",\"merchant\":\"personal care\"}}]</tool_call>",
+   "gold": [],
+   "forwards": 11,
+   "forced": 18,
+   "emitted": 28,
+   "chunks": [
+    588,
+    3,
+    2,
+    5,
+    1,
+    1,
+    3,
+    3,
+    4,
+    1,
+    1
+   ],
+   "vr_refused": false,
+   "empty_slots": 0,
+   "cpu_forward_s": 0.41230700000001264,
+   "cpu_grammar_s": 0.0025019999999926767
+  }
+ ]
+}

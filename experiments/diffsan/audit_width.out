@@ -1,0 +1,42 @@
+head ckpt/r6_m2_heads_s1000.pt step 1000 trunk ckpt/r5_diff8_s4000.pt feats cache/r6_feats_c6d4441e.pt
+cache splits rows 18031 ckpt_sha8 c6d4441e has fresh3: False has fresh4: False t=0s
+train rows 8728 distinct train string arg values 260
+dev: rows 256
+  dev unmasked kind=copy: 165/167 = 0.988   majority-constant width 2: 33/167 = 0.198   gold dist {2: 33, 3: 27, 4: 33, 5: 22, 6: 17, 7: 17, 8: 10, 9: 5, 10: 2, 14: 1}  pred dist {10: 2, 14: 1, 2: 31, 3: 29, 4: 33, 5: 22, 6: 17, 7: 17, 8: 10, 9: 5}
+  dev unmasked kind=literal: 139/144 = 0.965   majority-constant width 1: 71/144 = 0.493   gold dist {1: 71, 2: 34, 3: 19, 4: 13, 5: 7}  pred dist {1: 72, 2: 32, 3: 19, 4: 13, 5: 8}
+  dev unmasked kind=num_range: 61/69 = 0.884   majority-constant width 1: 32/69 = 0.464   gold dist {1: 32, 2: 30, 3: 6, 4: 1}  pred dist {1: 28, 2: 34, 3: 4, 4: 3}
+  dev unmasked kind=str_free: 3/3 = 1.000   majority-constant width 7: 2/3 = 0.667   gold dist {7: 2, 10: 1}  pred dist {10: 1, 7: 2}
+  dev unmasked STRING(copy+str_free): 168/170 = 0.988
+  dev unmasked ALL: 368/383 = 0.961
+  dev masked-to-feasible kind=copy: 165/167 = 0.988   majority-constant width 2: 33/167 = 0.198   gold dist {2: 33, 3: 27, 4: 33, 5: 22, 6: 17, 7: 17, 8: 10, 9: 5, 10: 2, 14: 1}  pred dist {10: 2, 14: 1, 2: 31, 3: 29, 4: 33, 5: 22, 6: 17, 7: 17, 8: 10, 9: 5}
+  dev masked-to-feasible kind=literal: 139/144 = 0.965   majority-constant width 1: 71/144 = 0.493   gold dist {1: 71, 2: 34, 3: 19, 4: 13, 5: 7}  pred dist {1: 72, 2: 32, 3: 19, 4: 13, 5: 8}
+  dev masked-to-feasible kind=num_range: 61/69 = 0.884   majority-constant width 1: 32/69 = 0.464   gold dist {1: 32, 2: 30, 3: 6, 4: 1}  pred dist {1: 28, 2: 34, 3: 4, 4: 3}
+  dev masked-to-feasible kind=str_free: 3/3 = 1.000   majority-constant width 7: 2/3 = 0.667   gold dist {7: 2, 10: 1}  pred dist {10: 1, 7: 2}
+  dev masked-to-feasible STRING(copy+str_free): 168/170 = 0.988
+  dev masked-to-feasible ALL: 368/383 = 0.961
+  dev string slots whose gold value occurs as a train string arg value: 170/170
+  t=13s
+eval_r6_r6fix_os_m2.json (heldout_fresh3) rows 178 with widths 178 exact 80; rows with a string slot 80, all string widths right 9
+  heldout_fresh3 stored(masked) kind=copy: 20/104 = 0.192   majority-constant width 4: 19/104 = 0.183   gold dist {3: 6, 4: 19, 5: 18, 6: 18, 7: 14, 8: 15, 9: 7, 10: 1, 11: 3, 12: 2, 14: 1}  pred dist {10: 1, 11: 9, 12: 2, 13: 3, 14: 1, 2: 9, 3: 20, 4: 14, 5: 6, 6: 5, 7: 10, 8: 6, 9: 18}
+  heldout_fresh3 stored(masked) kind=literal: 104/115 = 0.904   majority-constant width 1: 67/115 = 0.583   gold dist {1: 67, 2: 22, 3: 16, 4: 6, 5: 4}  pred dist {1: 65, 2: 21, 3: 18, 4: 7, 5: 4}
+  heldout_fresh3 stored(masked) kind=num_range: 39/49 = 0.796   majority-constant width 1: 30/49 = 0.612   gold dist {1: 30, 2: 13, 3: 6}  pred dist {1: 29, 2: 12, 3: 5, 4: 2, 6: 1}
+  heldout_fresh3 stored(masked) kind=str_free: 1/6 = 0.167   majority-constant width 12: 3/6 = 0.500   gold dist {9: 1, 12: 3, 13: 2}  pred dist {12: 2, 7: 2, 8: 2}
+  heldout_fresh3 stored(masked) STRING(copy+str_free): 21/110 = 0.191
+  heldout_fresh3 stored(masked) ALL: 164/274 = 0.599
+  t=2s
+eval_r6_r6p_os_m2.json (heldout_fresh3) rows 178 with widths 178 exact 79; rows with a string slot 80, all string widths right 9
+  heldout_fresh3 stored(masked) kind=copy: 20/104 = 0.192   majority-constant width 4: 19/104 = 0.183   gold dist {3: 6, 4: 19, 5: 18, 6: 18, 7: 14, 8: 15, 9: 7, 10: 1, 11: 3, 12: 2, 14: 1}  pred dist {10: 1, 11: 9, 12: 2, 13: 3, 14: 1, 2: 9, 3: 20, 4: 14, 5: 6, 6: 5, 7: 10, 8: 6, 9: 18}
+  heldout_fresh3 stored(masked) kind=literal: 104/115 = 0.904   majority-constant width 1: 67/115 = 0.583   gold dist {1: 67, 2: 22, 3: 16, 4: 6, 5: 4}  pred dist {1: 65, 2: 21, 3: 18, 4: 7, 5: 4}
+  heldout_fresh3 stored(masked) kind=num_range: 39/49 = 0.796   majority-constant width 1: 30/49 = 0.612   gold dist {1: 30, 2: 13, 3: 6}  pred dist {1: 29, 2: 12, 3: 5, 4: 2, 6: 1}
+  heldout_fresh3 stored(masked) kind=str_free: 1/6 = 0.167   majority-constant width 12: 3/6 = 0.500   gold dist {9: 1, 12: 3, 13: 2}  pred dist {12: 2, 7: 2, 8: 2}
+  heldout_fresh3 stored(masked) STRING(copy+str_free): 21/110 = 0.191
+  heldout_fresh3 stored(masked) ALL: 164/274 = 0.599
+  t=3s
+eval_r6_r6fix2_os_m2.json (heldout_fresh2) rows 178 with widths 178 exact 80; rows with a string slot 81, all string widths right 7
+  heldout_fresh2 stored(masked) kind=copy: 10/104 = 0.096   majority-constant width 4: 16/104 = 0.154   gold dist {3: 12, 4: 16, 5: 15, 6: 15, 7: 15, 8: 10, 9: 6, 10: 8, 11: 2, 12: 3, 13: 1, 14: 1}  pred dist {10: 3, 11: 11, 12: 4, 2: 7, 3: 24, 4: 8, 5: 10, 6: 12, 7: 8, 8: 4, 9: 13}
+  heldout_fresh2 stored(masked) kind=literal: 105/115 = 0.913   majority-constant width 1: 65/115 = 0.565   gold dist {1: 65, 2: 23, 3: 16, 4: 7, 5: 4}  pred dist {1: 61, 2: 24, 3: 19, 4: 7, 5: 4}
+  heldout_fresh2 stored(masked) kind=num_range: 41/50 = 0.820   majority-constant width 1: 31/50 = 0.620   gold dist {1: 31, 2: 13, 3: 6}  pred dist {1: 27, 2: 14, 3: 6, 4: 1, 5: 1, 6: 1}
+  heldout_fresh2 stored(masked) kind=str_free: 1/6 = 0.167   majority-constant width 12: 2/6 = 0.333   gold dist {10: 1, 11: 1, 12: 2, 13: 1, 14: 1}  pred dist {12: 3, 7: 3}
+  heldout_fresh2 stored(masked) STRING(copy+str_free): 11/110 = 0.100
+  heldout_fresh2 stored(masked) ALL: 157/275 = 0.571
+  t=5s

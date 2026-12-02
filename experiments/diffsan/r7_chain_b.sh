@@ -47,6 +47,10 @@ E=$D/eval_r7_$T
 step "9.1 both ARs on $TEST, 1 thread"
 ars $T $TEST
 A4=$ASTAR                                    # step 12 sets ASTAR again for the SEEN set
+if [ "$SMOKE" != 1 ]; then                   # r7_ar6e_rule.md: the third AR comparator (A*+), hashed in the prereg
+  AEC=$(jget r7_ar6e_selected.json 'd["ckpt"]')
+  ev $T $TEST ar ar6e --ar-ckpt "$AEC" --ar-name ar6e --threads 1
+fi
 step "9.2 references M1, M2, M3"
 ev $T $TEST m1 m1_S1,m1_S2_rr4-align-l2-smix-fa --m1-ckpt $M1C --m1-configs S1,S2_rr4-align-l2-smix-fa --threads 4 --ar-ref "$AR"
 ev $T $TEST m2,m3 = $REFS --threads 4 --ar-ref "$AR"
@@ -60,6 +64,9 @@ run "$D/r7_primary.json" -- stats "$D/r7_primary.json" "$AR" --diff "M4=${E}_m4.
 run "$D/r7_primary_vs_other.json" -- stats "$D/r7_primary_vs_other.json" "$OTHER" --diff "M4=${E}_m4.json" --diff "M5=${E}_m5.json"
 run "$D/r7_refs.json" -- stats "$D/r7_refs.json" "$AR" --diff "M3=${E}_m3.json" --diff "M2=${E}_m2.json" \
   --diff "M1_S1=${E}_m1_S1.json" --diff "M1_S2=${E}_m1_S2_rr4-align-l2-smix-fa.json"
+if [ "$SMOKE" != 1 ]; then
+  run "$D/r7_primary_vs_ar6e.json" -- stats "$D/r7_primary_vs_ar6e.json" "${E}_ar6e.json" --diff "M4=${E}_m4.json" --diff "M5=${E}_m5.json"
+fi
 echo "--- THE PRIMARY RESULT IS FIXED: $D/r7_primary_verdicts.json (verdict of record: 10 x right >= 9 x right of A*) and $D/r7_primary.json (statistics; its verdict field is a float test)"
 
 step "10.1 secondaries on all rows"
@@ -84,6 +91,11 @@ step "11 report: verdicts, decision tables, lifts, pooled fresh3 + fresh4 from t
 run "$D/RESULTS_r7_tables.md" "$D/r7_verdicts.json" -- report $REPARGS --out "$D/RESULTS_r7_tables.md" --json "$D/r7_verdicts.json"
 same_astar "$D/r7_verdicts.json"
 grep -n -A 12 '^## H7a / H7b' "$D/RESULTS_r7_tables.md" || true
+
+if [ "$SMOKE" != 1 ]; then
+  step "11b supplement: A*+ bars, H7c-5 (b) on call rows, empty-output sensitivity (r7_ar6e_rule.md)"
+  run "$D/r7_supplement.json" -- $P r7_supplement.py verdict --dir "$D" --tag $T
+fi
 
 step "12 $SEEN, labelled SEEN: the new arms next to rerun references"
 T2=r7s2
