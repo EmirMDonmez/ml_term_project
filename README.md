@@ -4,17 +4,19 @@ CS436/536 Introduction to Machine Learning, term project. Team: Emir Mete Donmez
 
 Tiny on-device models turn a request such as "set the living-room lights to 40%" into a JSON tool call. The released model we build on, **Needle 3**, writes that call autoregressively (AR), one token per forward pass. This project asks whether the same network can write the whole call in zero, one or two forward passes instead, and what that costs in accuracy.
 
-Starting from Needle 3's released AR weights, we built three variants of its 8-layer Simple Attention Network (SAN) subnetwork (52.2M parameters):
+Starting from Needle 3's released AR weights, we built five variants of its 8-layer Simple Attention Network (SAN) subnetwork (52.2M parameters):
 
-| Name | What it is | Decode forwards per request (mean on the final test set) |
+| Name | What it is | Decode forwards per request (mean on the round-6 test set; M4, M5: round-7 test set) |
 |---|---|---|
 | **M1** | Masked-diffusion SAN: the call block is predicted from a masked canvas under a JSON/schema automaton | 0.75 (S=1) or 1.51 rounds (S=2; 3.75 block passes, round 2 is a batch of up to four) |
 | **M2** | Structure heads on the prompt states decide refusal, tools, keys and value widths; one diffusion forward fills the values | 0.61 |
 | **M3** | Schema-conditioned non-autoregressive predictor: the same kind of structure heads, trained jointly with the trunk, plus pointer heads that pick enum values, query spans and query numbers. No token generation | 0 |
+| **M4** (round 7) | The M1 network trained further together with structure heads and pointers, on blocks in the call order used at decoding. Pointers choose the width of each value; one diffusion forward fills the values | 0.57 |
+| **M5** (round 7) | The round-4 M1 (every value slot padded to a fixed width) trained further together with structure heads. No width is decided; one forward writes values and padding | 0.63 |
 
-Each is compared with the **same subnetwork decoded autoregressively under the same grammar and value constraints** (constrained AR with jump-forward over forced tokens; M3's pointers are stricter on numbers, which must occur in the request), on newly written test sets that the models never saw, with the test plan registered before each final run (rounds 3 to 6), on one Apple M3 Max laptop.
+Each is compared with the **same subnetwork decoded autoregressively under the same grammar and value constraints** (constrained AR with jump-forward over forced tokens; M3's pointers are stricter on numbers, which must occur in the request), on newly written test sets that the models never saw, with the test plan registered before each final run (rounds 3 to 7), on one Apple M3 Max laptop.
 
-The result is mostly negative and is reported as such: the diffusion variants do not reach 90% of the AR baseline's accuracy; the pointer model M3 gets close, but the evidence for it is weak. See [Headline results](#headline-results).
+The result is mostly negative and is reported as such: no diffusion variant reaches 90% of the AR baseline's accuracy in any of the five registered tests; the pointer model M3 cleared that bar by two rows on one test set and missed it on the next. See [Headline results](#headline-results).
 
 ## Links required by the course
 
@@ -25,7 +27,7 @@ The result is mostly negative and is reported as such: the diffusion variants do
 | Original source code | <https://github.com/cactus-compute/needle> |
 | This repository | <https://github.com/EmirMDonmez/ml_term_project> |
 | Long paper (rounds 1-5, 17 pages) | [`paper/main.pdf`](paper/main.pdf), sources in [`paper/`](paper/) |
-| Final 4-page course report (rounds 1-6) | [`paper/report/report.pdf`](paper/report/report.pdf), sources in [`paper/report/`](paper/report/); every number with its source file in [`paper/report/NUMBERS.md`](paper/report/NUMBERS.md) |
+| Final 4-page course report (rounds 1-7) | [`paper/report/report.pdf`](paper/report/report.pdf), sources in [`paper/report/`](paper/report/); every number with its source file in [`paper/report/NUMBERS.md`](paper/report/NUMBERS.md) |
 
 The directory [`needle/`](needle/) **is the original code base**. It is a git submodule pinned to upstream commit `482361d8d9f94d161dae27317162e5ccc717af74` and is not modified. This submodule is how the original code is included as the base code of the project (clone with `--recurse-submodules`). Everything we wrote is outside it, under `experiments/`, `data_dl/diffsan/`, `notebooks/` and `paper/`.
 
@@ -62,9 +64,12 @@ Needle 3 is a 20-layer SAN trained in JAX/Flax and shipped as a 2-bit C++ engine
 - [`r6_train_heads.py`](experiments/diffsan/r6_train_heads.py) trains the M2 heads on the frozen M1 trunk (features cached by [`r6_feats.py`](experiments/diffsan/r6_feats.py)); [`r6_train_m3.py`](experiments/diffsan/r6_train_m3.py) trains M3 jointly with its trunk; [`r6_train_ar6.py`](experiments/diffsan/r6_train_ar6.py) trains a second AR baseline (AR6) with the same data, sampler and training schedule as M3 (the evaluated AR6 is the step-2,000 checkpoint of that run; M3 is its step-4,000 checkpoint, both selected on the development sets).
 - [`r6_decode.py`](experiments/diffsan/r6_decode.py), [`r6_eval.py`](experiments/diffsan/r6_eval.py), [`r6_report.py`](experiments/diffsan/r6_report.py): decoders, the accuracy runner (all arms, including oracle-structure arms) and the report that applies the registered verdict rules. Design: [`r6_design.md`](experiments/diffsan/r6_design.md).
 
+**4b. Jointly trained variants (M4, M5; round 7)**
+- [`r7_common.py`](experiments/diffsan/r7_common.py), [`r7_train.py`](experiments/diffsan/r7_train.py): M4's round-7 head (enum scorer that attends to the query, width head with a count readout; 1.00M parameters), M5's round-6 structure head (0.66M) and joint training of network and heads with a token loss on the decode-time block. [`r7_decode.py`](experiments/diffsan/r7_decode.py), [`r7_eval.py`](experiments/diffsan/r7_eval.py), [`r7_report.py`](experiments/diffsan/r7_report.py): decoders, runner with the test-set guard, report. Design: [`r7_design.md`](experiments/diffsan/r7_design.md); selection rule frozen before training: [`r7_selection_rule.md`](experiments/diffsan/r7_selection_rule.md).
+
 **5. Pre-registered evaluation on new test sets**
-- Four test sets of 300 rows each used in rounds 3 to 6 (`heldout_clean`, `heldout_fresh`, `heldout_fresh2`, `heldout_fresh3`), plus a fifth (`heldout_fresh4`) prepared for round 7 and not yet used; all written for this study and not produced by the training template generator: sources `experiments/diffsan/heldout_*_src.py`, builders `experiments/diffsan/build_heldout_*.py`, data [`data_dl/diffsan/heldout_*.jsonl`](data_dl/diffsan/). Overlap with the training data is checked by [`r3a_overlap.py`](experiments/diffsan/r3a_overlap.py) and [`r4c_overlap.py`](experiments/diffsan/r4c_overlap.py).
-- Plans frozen before each test run: [`r3_eval_plan.md`](experiments/diffsan/r3_eval_plan.md), [`r4_prereg.md`](experiments/diffsan/r4_prereg.md), [`r5_prereg.md`](experiments/diffsan/r5_prereg.md), [`r6_prereg.md`](experiments/diffsan/r6_prereg.md) (rounds 4-6 read-only, with sha256 hashes of data, checkpoints and code). The round-3 plan is an ordinary file written after the AR comparator had been scored on that test set (its 0.703 set the bar) and before the round-3 diffusion model was run on it. The order plan-then-test is evidenced by file times and by the log lines and sha256 values in `progress.log`, not by git: in every round the plan and its results entered git together in a later commit. Statistics: [`r5e_primary_stats.py`](experiments/diffsan/r5e_primary_stats.py) (paired bootstrap, non-inferiority, McNemar, Holm).
+- Five test sets of 300 rows each, one per round from 3 to 7 (`heldout_clean`, `heldout_fresh`, `heldout_fresh2`, `heldout_fresh3`, `heldout_fresh4`); all written for this study and not produced by the training template generator: sources `experiments/diffsan/heldout_*_src.py`, builders `experiments/diffsan/build_heldout_*.py`, data [`data_dl/diffsan/heldout_*.jsonl`](data_dl/diffsan/). Overlap with the training data is checked by [`r3a_overlap.py`](experiments/diffsan/r3a_overlap.py) and [`r4c_overlap.py`](experiments/diffsan/r4c_overlap.py).
+- Plans frozen before each test run: [`r3_eval_plan.md`](experiments/diffsan/r3_eval_plan.md), [`r4_prereg.md`](experiments/diffsan/r4_prereg.md), [`r5_prereg.md`](experiments/diffsan/r5_prereg.md), [`r6_prereg.md`](experiments/diffsan/r6_prereg.md), [`r7_prereg.md`](experiments/diffsan/r7_prereg.md) (rounds 4-7 read-only, with sha256 hashes of data, checkpoints and code). The round-3 plan is an ordinary file written after the AR comparator had been scored on that test set (its 0.703 set the bar) and before the round-3 diffusion model was run on it. For rounds 3 to 6 the order plan-then-test is evidenced by file times and by the log lines and sha256 values in `progress.log`, not by git: in those rounds the plan and its results entered git together in a later commit. In round 7 the frozen plan was committed and pushed (`a490b3f3`, 18:32:18) before the first run on the test set (18:32:32 in `progress.log`), and the results followed in a later commit (`1cde1520`). Statistics: [`r5e_primary_stats.py`](experiments/diffsan/r5e_primary_stats.py) (paired bootstrap, non-inferiority, McNemar, Holm).
 - Post-run audit of round 6: [`r6_ERRATA.md`](experiments/diffsan/r6_ERRATA.md), computed by [`r6_errata.py`](experiments/diffsan/r6_errata.py). It changed no registered verdict but corrected several readings; the corrected readings are the ones quoted below.
 
 **6. Speed measurement on the same machine**
@@ -73,11 +78,43 @@ Needle 3 is a 20-layer SAN trained in JAX/Flax and shipped as a 2-bit C++ engine
 
 **7. Walkthrough, paper, report**
 - [`notebooks/diffsan_walkthrough.ipynb`](notebooks/diffsan_walkthrough.ipynb): the base paper's idea, the task and data, the training objective, diffusion decoding, the constrained AR baseline, a small live evaluation and the saved final results.
-- [`paper/main.tex`](paper/main.tex) / [`paper/main.pdf`](paper/main.pdf): long paper covering rounds 1-5; tables and figures are regenerated from the per-row result files by [`paper/scripts/make_tables.py`](paper/scripts/make_tables.py) and [`paper/scripts/make_figures.py`](paper/scripts/make_figures.py). [`paper/report/report.tex`](paper/report/report.tex) / [`paper/report/report.pdf`](paper/report/report.pdf): the 4-page course report, which adds round 6; build with `paper/report/build.sh`.
+- [`paper/main.tex`](paper/main.tex) / [`paper/main.pdf`](paper/main.pdf): long paper covering rounds 1-5; tables and figures are regenerated from the per-row result files by [`paper/scripts/make_tables.py`](paper/scripts/make_tables.py) and [`paper/scripts/make_figures.py`](paper/scripts/make_figures.py). [`paper/report/report.tex`](paper/report/report.tex) / [`paper/report/report.pdf`](paper/report/report.pdf): the 4-page course report, which adds rounds 6 and 7; build with `paper/report/build.sh`.
 
 ## Headline results
 
-Final test set `heldout_fresh3`: 300 new rows (186 that need a call, 114 where the right answer is to refuse, i.e. `[]`). Same machine, same environment, same rows for every model. "Exact" is exact match of the set of calls. Brackets are 95% paired bootstrap intervals. The registered bar is 0.9 x the stronger AR baseline, which is 0.480 (144 of 300 rows).
+![Exact-match ratio of each modified model to the constrained AR baseline, per registered round, with 95% intervals; the dashed line is the 0.9 bar and the dotted segments are the always-refuse floor](paper/report/fig_ratio.png)
+
+Ratio of each modified model to the constrained AR baseline in the five registered tests (made by [`paper/report/make_figure.py`](paper/report/make_figure.py) from the stored result files; the figure is not in the 4-page report, for space).
+
+### Round 7, final test set `heldout_fresh4`
+
+300 new rows (186 that need a call, 114 where the right answer is `[]`), run once on 2026-12-02 after [`r7_prereg.md`](experiments/diffsan/r7_prereg.md) was frozen and pushed (commit `a490b3f3`). The bar is 0.9 x the strongest of the three registered AR checkpoints on this set, the original `r2_ar8`: 171 of 300 rows. (Given a refuse-when-no-valid-number rule, the same AR scores 196, a registered sensitivity row without a bar; against it M4, M5 and M3 are at 0.689, 0.745 and 0.842. The registered M3 has no such rule, it emits an empty, wrong output there; the pruned-M3 decode has it and is at 169/196 = 0.862.) Brackets are 95% paired bootstrap intervals.
+
+| Model | Exact, all 300 rows | Ratio to AR `r2_ar8` | Call rows (186) | Refusal rows (114) | Decode forwards / row | Registered verdict |
+|---|---|---|---|---|---|---|
+| AR `r2_ar8` (original AR subnetwork, as below) | 0.633 [0.580, 0.687] (190 rows) | 1.000 | 0.640 | 0.623 | 4.93 | comparator |
+| AR6 | 0.613 [0.560, 0.667] (184) | 0.968 | 0.634 | 0.579 | 5.17 | (weaker AR) |
+| AR6e (added on the test day before the test, a recorded deviation, see Limits) | 0.630 (189) | 0.995 | 0.656 | 0.588 | 4.99 | (weaker AR by one row) |
+| M1 diffusion, S=1 (round-5 checkpoint, rerun) | 0.323 [0.273, 0.377] | 0.511 [0.434, 0.589] | 0.134 | 0.632 | 0.76 | reference |
+| M1 diffusion, S=2 | 0.383 [0.327, 0.437] | 0.605 [0.527, 0.685] | 0.237 | 0.623 | 1.53 rounds | reference |
+| M2 (round-6 checkpoint, rerun) | 0.373 [0.320, 0.427] | 0.589 [0.515, 0.665] | 0.226 | 0.614 | 0.63 | reference |
+| M3 (round-6 checkpoint, rerun) | 0.550 [0.493, 0.607] (165) | 0.868 [0.791, 0.948] | 0.484 | 0.658 | 0 | **FAIL** (the interval includes 0.9) |
+| **M4** pointer widths + one diffusion fill | 0.450 [0.393, 0.507] (135) | 0.711 [0.633, 0.790] | 0.323 | 0.658 | 0.57 | **FAIL** |
+| **M5** fixed-width slots + one fill | 0.487 [0.430, 0.543] (146) | 0.768 [0.697, 0.842] | 0.398 | 0.632 | 0.63 | **FAIL** |
+| Always answer `[]` (floor) | 0.380 | 0.600 | 0.000 | 1.000 | 0 | |
+
+- **M4 and M5 fail the bar on all rows and on call rows.** On the 186 call rows they are at 0.504 [0.409, 0.600] and 0.622 [0.525, 0.715] of the AR. Against AR6e both fail too (all rows 0.714, 0.772; call rows 0.492, 0.607).
+- **M3's round-6 pass does not repeat.** 165 rows against a bar of 171; on call rows 0.756 [0.652, 0.866]. With pruned structures (registered sensitivity row) it gets 169, ratio 0.889 [0.809, 0.973], still under the bar. M3 emits an empty, wrong output on 12 rows, 7 of them refusal rows; if those 7 were counted as refusals it would have 172, one row over the bar (`r7_supplement.json`; the registered scorer counts them wrong). Against the AR given a refuse-when-no-valid-number rule (196 rows; the registered M3 has no such rule) M3 is at 0.842 [0.764, 0.921], and pruned M3, which has it, at 0.862 [0.784, 0.942]. Over the two test sets that M3 had not seen (`heldout_fresh3` + `heldout_fresh4`, 600 rows) its ratio is 0.889 [0.827, 0.952] on all rows and 0.763 [0.681, 0.851] on call rows.
+- **M1 at S=1 and M2 score below an arm that refuses every request** (0.323 and 0.373 against 0.380; 97 and 112 rows against 114). M1 at S=2 is one row above it (0.383).
+- **Where M4 loses.** Its structure accuracy is 0.620 against 0.740 for the AR (M2 0.613, M5 0.720, M3 0.763): joint training from the diffusion weights did not fix structure. With the gold structure it gets 0.601 of the 178 expressible call rows against 0.787 for the AR (ratio 0.764 [0.686, 0.840]). Its pointers get the width of a text value right on 47 of 86 slots (0.55), its retrained width head on 19 of 86 (0.22), M2's frozen width head on 12 of 85 (0.14). With the gold text widths on both sides M4 is at 0.857 [0.787, 0.922] of the AR (inconclusive under the registered rule). The diffusion fill does no better than taking the pointers' own values: the same checkpoint decoded with pointers only (M4P, no forward) scores 0.467 (140 rows), and M4 minus M4P is -1.7 points [-3.7, +0.3] on all rows and -2.7 [-5.9, +0.5] on call rows (60 against 65). The registered "value path" condition (the gold-structure ratio above reaches 0.9, or M4 beats M4P on call rows) is not met. M4 is 10.0 points [4.7, 15.3] below M3 (registered lift, "down"), and with its own width head (M4W) it scores 0.393. Registered reading: joint training from the diffusion checkpoint did not bring structure to the AR's level; starting weights, loss weight and loss competition are not separated by this design.
+- **Where M5 loses.** Its structure accuracy holds (0.720 against 0.740), but with the gold structure it gets 0.545 against 0.787 (ratio 0.693 [0.611, 0.775]): it truncates a text value on 44 of the 178 rows, as many as heads trained on the frozen round-4 network (M5F, 0.423 on all rows; joint training gains 6.7 points [1.7, 11.8] given the gold structure), and a second forward with the padding boundary fixed alters 11 outputs but makes no row right or wrong.
+- The registered round-7 speed test has no result (see Limits).
+
+Full tables: [`RESULTS_r7_tables.md`](experiments/diffsan/RESULTS_r7_tables.md); verdicts of record [`r7_primary_verdicts.json`](experiments/diffsan/r7_primary_verdicts.json); statistics [`r7_primary.json`](experiments/diffsan/r7_primary.json), [`r7_refs.json`](experiments/diffsan/r7_refs.json); the same bars against AR6e and the call-row sensitivity in [`r7_supplement.json`](experiments/diffsan/r7_supplement.json); the same arms on the seen set `heldout_fresh2` in [`RESULTS_r7_tables_fresh2_SEEN.md`](experiments/diffsan/RESULTS_r7_tables_fresh2_SEEN.md).
+
+### Round 6, test set `heldout_fresh3`
+
+300 new rows (186 that need a call, 114 where the right answer is to refuse, i.e. `[]`). Same machine, same environment, same rows for every model. "Exact" is exact match of the set of calls. Brackets are 95% paired bootstrap intervals. The registered bar is 0.9 x the stronger AR baseline, which is 0.480 (144 of 300 rows).
 
 | Model | Exact, all 300 rows | Ratio to AR `r2_ar8` | Call rows (186) | Refusal rows (114) | Decode forwards / row | Registered verdict |
 |---|---|---|---|---|---|---|
@@ -102,7 +139,7 @@ How to read this table (corrected by two audits: [`r6_ERRATA.md`](experiments/di
 
 Full tables: [`RESULTS_r6_tables_ERRATA.md`](experiments/diffsan/RESULTS_r6_tables_ERRATA.md), [`r6_errata_tables.md`](experiments/diffsan/r6_errata_tables.md), [`r6_primary.json`](experiments/diffsan/r6_primary.json) (round 6); [`RESULTS_r5.md`](experiments/diffsan/RESULTS_r5.md), [`RESULTS_r4.md`](experiments/diffsan/RESULTS_r4.md), [`RESULTS_r3.md`](experiments/diffsan/RESULTS_r3.md), [`RESULTS.md`](experiments/diffsan/RESULTS.md) (rounds 5 to 1). The tables as registered, before the audit, are kept in [`RESULTS_r6_tables.md`](experiments/diffsan/RESULTS_r6_tables.md).
 
-Limits. One seed and one laptop; 300-row test sets; decoders of different accuracy are compared for speed. Every test set uses the six tool lists of the training data, so no registered test measures new tools. The only unseen-tool set (DroidCall, 200 rows, run in rounds 2 to 4 only, out of domain in other ways too) gave 46 of 200 for the constrained AR and 23, 5 and 2 of 200 for the round-2, round-3 and round-4 diffusion checkpoints; M2 and M3 were not run on it, and M3's pointer code cannot express its boolean arguments. All test sets follow one per-row plan (same category at each row and, on most call rows, the same tool and argument keys: 170 and 155 of the 186 call rows between `heldout_fresh2` and `heldout_fresh3`), so they test new wording and values, not new structure. The 256-row "development split" had already trained the original AR, so numbers on it are seen-data numbers. M2 and M3 differ in starting weights, frozen or trained network, and value mechanism at once, and no non-SAN control was run, so nothing here shows that the SAN architecture causes the gap. M2's fill lays two-call rows out in tool-list order although its network was trained on the order of mention; with an oracle order it gains one row (0.357), a weak bound because only 5 of the 300 rows are exposed. AR baseline: AR6's saved checkpoints (steps 2,000 to 4,000) all score below its starting point on the development sets and a 56-token block truncated 2.3% of its training targets. AR6e has no truncated target and one checkpoint above the start, step 250, again the earliest saved (419 of 600 development rows; later checkpoints 392 to 402; original AR 415; AR6 398); the original AR, from which it starts and which stays the registered comparator, was trained with the same 56-token block (162 of 8,984 rows cut), and that is not repaired. AR6e scores 159 against the original AR's 160 on `heldout_fresh3` (post hoc), where M3's ratio to it is 0.918 on all rows and 0.74 on call rows. The best M1 on `heldout_fresh2` was the round-4 PAD-layout checkpoint (0.470, ratio 0.766 [0.684, 0.853]), which the round-5 selection rule excluded; the M1 rows above use the round-5 checkpoint. Round 7 (two more diffusion variants, a stronger-AR check and a fifth test set: [`r7_design.md`](experiments/diffsan/r7_design.md), [`r7_ar6e_rule.md`](experiments/diffsan/r7_ar6e_rule.md)) is running and has no test-set result yet; so far it has only development-set numbers ([`r7_dev_facts.md`](experiments/diffsan/r7_dev_facts.md) and the AR6e selection above).
+Limits. One seed and one laptop; 300-row test sets; decoders of different accuracy are compared for speed. Every test set uses the six tool lists of the training data, so no registered bar covers new tools. The only unseen-tool set (DroidCall, 200 rows, run in rounds 2 to 4 only, out of domain in other ways too) gave 46 of 200 for the constrained AR and 23, 5 and 2 of 200 for the round-2, round-3 and round-4 diffusion checkpoints; M2 to M5 were not run on it, and M3's pointer code cannot express its boolean arguments. All test sets follow one per-row plan (same category at each row and, on most call rows, the same tool and argument keys: 170 and 155 of the 186 call rows between `heldout_fresh2` and `heldout_fresh3`), so they test new wording and values, not new structure. The 256-row "development split" had already trained the original AR, so numbers on it are seen-data numbers. M2 and M3 differ in starting weights, frozen or trained network, and value mechanism at once, and no non-SAN control was run, so nothing here shows that the SAN architecture causes the gap. M2's fill lays two-call rows out in tool-list order although its network was trained on the order of mention; with an oracle order it gains one row (0.357), a weak bound because only 5 of the 300 rows are exposed. AR baseline: AR6's saved checkpoints (steps 2,000 to 4,000) all score below its starting point on the development sets and a 56-token block truncated 2.3% of its training targets. AR6e has no truncated target and one checkpoint above the start, step 250, again the earliest saved (419 of 600 development rows; later checkpoints 392 to 402; original AR 415; AR6 398); the original AR, from which it starts and which stays the registered comparator, was trained with the same 56-token block (162 of 8,984 rows cut), and that is not repaired. AR6e scores 159 against the original AR's 160 on `heldout_fresh3` (post hoc), where M3's ratio to it is 0.918 on all rows and 0.74 on call rows. The best M1 on `heldout_fresh2` was the round-4 PAD-layout checkpoint (0.470, ratio 0.766 [0.684, 0.853]), which the round-5 selection rule excluded; the M1 rows above use the round-5 checkpoint. Round 7: the registered rule chose each checkpoint by total score on the development sets, and the chosen step 2,000 has the fewest call rows right of its three candidates there (M4: 174 of 372 against 192 at step 4,000; M5: 172 against 184), so a rule that looked at call rows would have picked later checkpoints; the test was run as registered and no other checkpoint has been run on the test set. The registration also plans two replicate seeds of M4 (same settings and step, no selection, cannot change a verdict); they were still training when this was written and their rows on `heldout_fresh4` will be added from `RESULTS_r7_seeds.md`. Two deviations from the frozen selection rule were made on 2026-12-02 before any M4 or M5 checkpoint existed (the heads of the secondary arm M5F date from 2026-11-27), and are recorded in [`r7_prereg.md`](experiments/diffsan/r7_prereg.md) section 7: the AR6e comparator ([`r7_ar6e_rule.md`](experiments/diffsan/r7_ar6e_rule.md)) and three AR runs on the seen `heldout_fresh3`. The registration template asks for the project lead's sign-off; the file was generated, checked by four independent reviewer passes, and frozen by the AI assistant that ran the round, without a person's sign-off. "One shot" is a procedure, not code: after the freeze the guard checks checkpoint hashes only, so the registration, its sha256 and the log line counts were committed and pushed before the run ([`r7_prereg.sha256`](experiments/diffsan/r7_prereg.sha256)). Round-7's registered speed test (H7d in `r7_prereg.md`) has no result; M4 and M5 have one seed.
 
 ## How to reproduce
 
@@ -120,14 +157,14 @@ python3.11 -m venv .venv-jax                        # only for the Flax referenc
 .venv-jax/bin/python -m pip install --no-deps -e ./needle
 ```
 
-All measurements were made on an Apple M3 Max: training on the GPU (MPS), accuracy evaluation on the CPU. Details and troubleshooting: [`docs/SETUP.md`](docs/SETUP.md).
+All measurements were made on an Apple M3 Max: training on the GPU (MPS), the registered accuracy tests of rounds 4 to 7 on the CPU (the round-3 test ran on the GPU). Details and troubleshooting: [`docs/SETUP.md`](docs/SETUP.md).
 
 ### What is not in git
 
 | Item | Path | How to get it |
 |---|---|---|
 | Needle 3 float checkpoint (242 MB) | `data_dl/needle3/checkpoints/needle3.safetensors` | download from the Hugging Face model repository, command in [`docs/SETUP.md`](docs/SETUP.md) |
-| Our trained checkpoints (about 5.7 GB) | `experiments/diffsan/ckpt/` | retrain with the commands below; the files used in the final tests and their sha256 are listed in [`r5_prereg.md`](experiments/diffsan/r5_prereg.md) and [`r6_prereg.md`](experiments/diffsan/r6_prereg.md) |
+| Our trained checkpoints (about 5.7 GB) | `experiments/diffsan/ckpt/` | retrain with the commands below; the files used in the final tests and their sha256 are listed in [`r5_prereg.md`](experiments/diffsan/r5_prereg.md), [`r6_prereg.md`](experiments/diffsan/r6_prereg.md) and [`r7_prereg.md`](experiments/diffsan/r7_prereg.md) |
 | Flax reference activations | `experiments/san/reference*.npz` | `JAX_PLATFORMS=cpu .venv-jax/bin/python experiments/san/flax_reference.py` |
 | Frozen-trunk feature cache for the M2 heads (0.9 GB) | `experiments/diffsan/cache/r6_feats_c6d4441e.pt` | `r6_feats.py` (below) |
 | Virtual environments | `.venv-*` | see above |
@@ -170,7 +207,7 @@ $P r6_train_heads.py --arm m2                    # -> ckpt/r6_m2_heads_s{1000,20
 $P r6_train_m3.py                                # -> ckpt/r6_m3_s{2000,3000,4000}.pt
 $P r6_train_ar6.py                               # -> ckpt/r6_ar6_s{2000,3000,4000}.pt
 
-# Final test (CPU). Use a new --tag: the runners refuse to overwrite stored results.
+# Round-6 test on heldout_fresh3 (CPU). Use a new --tag: the runners refuse to overwrite stored results.
 $P r6_eval.py --split heldout_fresh3 --arms ar --ar-ckpt ckpt/r2_ar8.pt --ar-name r2_ar8 --threads 1 --tag NEW
 $P r6_eval.py --split heldout_fresh3 --arms m1 --m1-ckpt ckpt/r5_diff8_s4000.pt \
    --m1-configs S1,S2_rr4-align-l2-smix-fa --threads 4 --tag NEW --ar-ref eval_r6_NEW_r2_ar8.json
@@ -181,6 +218,17 @@ $P r5e_primary_stats.py --ar eval_r6_NEW_r2_ar8.json --diff M2=eval_r6_NEW_m2.js
 
 # Self-checks of the round-6 code (about 11 minutes, CPU plus one short GPU check)
 $P test_r6.py --equiv-rows 300
+
+# Round 7 (runbook: r7_RUNBOOK.md). Chain A trains and selects on the development sets (GPU training, CPU evaluation;
+# about 4 hours: 3 h 15 min in the stored run plus 48 minutes of earlier steps it reused); the registration is then
+# generated, read and frozen outside the chains (see Limits); chain B is the run on heldout_fresh4 and on the seen
+# heldout_fresh2 (CPU, 42 minutes).
+./r7_chain_a.sh
+$P r6_train_ar6.py --L 88 --steps 4000 --save-steps 250,500,1000,1500,2000 --save ckpt/r6_ar6e   # AR6e; stopped after step 2,000
+./r7_ar6e_chain.sh                               # AR6e dev selection, and three AR runs on the seen heldout_fresh3
+$P r7_make_prereg.py prereg && chmod 444 r7_prereg.md && $P r7_make_prereg.py verify
+./r7_chain_b.sh                                  # skips every step whose stored output exists; move the round-7 files aside to rerun
+$P test_r7.py                                    # self-checks of the round-7 code
 ```
 
 Speed runs (`r6_bench.py`, runbook step 15) need an otherwise idle machine; the stored round-6 runs started at a 1-minute load average of 3.3 to 4.1 and were not repeated. The round-6 audit re-evaluations are in [`r6_errata_chain.sh`](experiments/diffsan/r6_errata_chain.sh).
@@ -207,7 +255,7 @@ Speed runs (`r6_bench.py`, runbook step 15) need an otherwise idle machine; the 
 │   └── mobile_actions/          source data and card
 ├── notebooks/diffsan_walkthrough.ipynb   code walkthrough used for the presentation
 ├── paper/                       long paper (rounds 1-5): main.tex, tables/, figures/, scripts/, refs.bib
-│   └── report/                  final 4-page course report (rounds 1-6): report.tex, report.pdf, NUMBERS.md
+│   └── report/                  final 4-page course report (rounds 1-7): report.tex, report.pdf, NUMBERS.md
 ├── docs/                        setup notes; documents of the October 16 snapshot (earlier tracks);
 │                                README_2026-10-16.md is the previous version of this file
 ├── patches/                     local device patch for upstream Dust
