@@ -35,11 +35,13 @@ The directory [`needle/`](needle/) **is the original code base**. It is a git su
 
 | Member | GitHub account | Contribution |
 |---|---|---|
-| Emir Mete Donmez | `EmirMDonmez` (owner of this repository). **TODO: confirm this is Emir's account** | **TODO: contribution** |
-| Yigit Aydogan | **TODO: GitHub account** | **TODO: contribution** |
-| Anton Kalinin | **TODO: GitHub account** | **TODO: contribution** |
+| Emir Mete Donmez | [`EmirMDonmez`](https://github.com/EmirMDonmez) (owner of this repository) | Equal share, all parts |
+| Yigit Aydogan | [`Pyotryeet`](https://github.com/Pyotryeet) | Equal share, all parts |
+| Anton Kalinin | [`antonskal`](https://github.com/antonskal) | Equal share, all parts |
 
-**TODO (team):** the commits made so far appear in `git log` under the single author name `Baydogan`. State here which member that is, and make sure each member's own commits are in the history before submission.
+The work was split equally: all three members took part in every part of the project, and each part was discussed by the team while the AI agent workflow was running. That workflow (Claude Code) wrote code, ran the experiments and drafted and checked text; what it did without a person's review is stated in the Limits paragraph below and in [`AUDIT_20261202.md`](experiments/diffsan/AUDIT_20261202.md).
+
+All commits appear in `git log` under one author name, `Baydogan`, which is Yigit Aydogan's account (`Pyotryeet`): the agent workflow ran on that machine and committed from it, so the history does not show separate commits per member.
 
 ## What we changed relative to the original model
 
