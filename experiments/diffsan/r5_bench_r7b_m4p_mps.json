@@ -1,0 +1,10539 @@
+{
+ "summary": {
+  "tag": "r7b_m4p_mps",
+  "device": "mps",
+  "threads": 1,
+  "compile": false,
+  "dtype": "float32",
+  "depth": 8,
+  "rows": 64,
+  "rows_file": "/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/data_dl/diffsan/heldout_fresh4.jsonl",
+  "row_ids": [
+   "heldout_fresh4_0000",
+   "heldout_fresh4_0004",
+   "heldout_fresh4_0009",
+   "heldout_fresh4_0014",
+   "heldout_fresh4_0018",
+   "heldout_fresh4_0023",
+   "heldout_fresh4_0028",
+   "heldout_fresh4_0032",
+   "heldout_fresh4_0037",
+   "heldout_fresh4_0042",
+   "heldout_fresh4_0046",
+   "heldout_fresh4_0051",
+   "heldout_fresh4_0056",
+   "heldout_fresh4_0060",
+   "heldout_fresh4_0065",
+   "heldout_fresh4_0070",
+   "heldout_fresh4_0075",
+   "heldout_fresh4_0079",
+   "heldout_fresh4_0084",
+   "heldout_fresh4_0089",
+   "heldout_fresh4_0093",
+   "heldout_fresh4_0098",
+   "heldout_fresh4_0103",
+   "heldout_fresh4_0107",
+   "heldout_fresh4_0112",
+   "heldout_fresh4_0117",
+   "heldout_fresh4_0121",
+   "heldout_fresh4_0126",
+   "heldout_fresh4_0131",
+   "heldout_fresh4_0135",
+   "heldout_fresh4_0140",
+   "heldout_fresh4_0145",
+   "heldout_fresh4_0150",
+   "heldout_fresh4_0154",
+   "heldout_fresh4_0159",
+   "heldout_fresh4_0164",
+   "heldout_fresh4_0168",
+   "heldout_fresh4_0173",
+   "heldout_fresh4_0178",
+   "heldout_fresh4_0182",
+   "heldout_fresh4_0187",
+   "heldout_fresh4_0192",
+   "heldout_fresh4_0196",
+   "heldout_fresh4_0201",
+   "heldout_fresh4_0206",
+   "heldout_fresh4_0210",
+   "heldout_fresh4_0215",
+   "heldout_fresh4_0220",
+   "heldout_fresh4_0225",
+   "heldout_fresh4_0229",
+   "heldout_fresh4_0234",
+   "heldout_fresh4_0239",
+   "heldout_fresh4_0243",
+   "heldout_fresh4_0248",
+   "heldout_fresh4_0253",
+   "heldout_fresh4_0257",
+   "heldout_fresh4_0262",
+   "heldout_fresh4_0267",
+   "heldout_fresh4_0271",
+   "heldout_fresh4_0276",
+   "heldout_fresh4_0281",
+   "heldout_fresh4_0285",
+   "heldout_fresh4_0290",
+   "heldout_fresh4_0295"
+  ],
+  "reps": 5,
+  "warmup_pass": 1,
+  "warmup_rows": 2,
+  "warmup_s": 41.20070505142212,
+  "timed_s": 167.05956292152405,
+  "loadavg_start": [
+   2.056640625,
+   2.35498046875,
+   2.60693359375
+  ],
+  "loadavg_end": [
+   6.482421875,
+   4.572265625,
+   3.47119140625
+  ],
+  "host": {
+   "platform": "macOS-27.0.1-arm64-arm-64bit",
+   "python": "3.11.5",
+   "torch": "2.12.1",
+   "device": "mps",
+   "threads": 1,
+   "cpu": "Apple M3 Max"
+  },
+  "ar_ckpt": "/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r2_ar8.pt",
+  "diff_ckpt": "/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/ckpt/r7_m4_s2000.pt",
+  "arms": {
+   "car_copy_range": {
+    "kind": "ar",
+    "cfg": "copy_range",
+    "opts": {
+     "layout": "contig",
+     "copy": true,
+     "copy_formats": false,
+     "trim_punct": true,
+     "num_mode": "range",
+     "num_words": false,
+     "str_cap": "16",
+     "m_num": 6,
+     "max_calls": 2
+    },
+    "max_new": 56,
+    "max_calls": 2,
+    "m_str": 16,
+    "m_num": 6,
+    "jump_forward": true
+   },
+   "m4p_S1": {
+    "kind": "diff",
+    "decoder": "r7_bench:m4p_factory",
+    "S": 1,
+    "cfg": {
+     "ckpt": "ckpt/r7_m4_s2000.pt",
+     "wsrc": "top",
+     "k2": "mean"
+    },
+    "resolved": {
+     "decoder": "r7 m4p",
+     "ckpt": "ckpt/r7_m4_s2000.pt",
+     "wsrc": "top",
+     "k2": "mean"
+    }
+   }
+  },
+  "car_copy_range": {
+   "exact": 0.609375,
+   "names": 0.75,
+   "parse_fail": 0.0,
+   "fwd_row": 5.484375,
+   "pos_row": 16.75,
+   "zero_fwd_rows": 13,
+   "rep_mismatch_rows": 0,
+   "decode_ms_row": 311.40015234268503,
+   "decode_ms_min_row": 307.113330658467,
+   "decode_cpu_ms_row": 256.0703125000002,
+   "forward_ms_row": 310.346614154696,
+   "grammar_ms_row": 0.731412939785514,
+   "expand_ms_row": 0.0,
+   "other_ms_row": 0.3020612566615455,
+   "prefill_ms_row": 125.78261064481921,
+   "prefill_cpu_ms_row": 90.59032812500222,
+   "build_ms_row": 4.386761225759983,
+   "decode_ms_p50": 287.69512474536896,
+   "decode_ms_p90": 588.3740829303861,
+   "ms_per_forward": 56.58741682592748,
+   "decode_incl_build_ms_row": 315.786913568445,
+   "engine": {
+    "t1b/cpu": {
+     "ms": 21.4401120950421
+    },
+    "t2/wall_p10": {
+     "ms": 12.414162847091491
+    },
+    "t4native/wall": {
+     "ms": 39.95217838684283
+    }
+   }
+  },
+  "m4p_S1": {
+   "exact": 0.46875,
+   "names": 0.640625,
+   "parse_fail": 0.015625,
+   "fwd_row": 0.0,
+   "pos_row": 0.0,
+   "zero_fwd_rows": 64,
+   "rep_mismatch_rows": 0,
+   "decode_ms_row": 5.643972566758748,
+   "decode_ms_min_row": 5.401293718023226,
+   "decode_cpu_ms_row": 5.1223750000010115,
+   "forward_ms_row": 0.0,
+   "grammar_ms_row": 5.620518437353894,
+   "expand_ms_row": 0.0,
+   "other_ms_row": 0.02255861909361556,
+   "prefill_ms_row": 72.22521549556404,
+   "prefill_cpu_ms_row": 46.422734374998875,
+   "build_ms_row": 0.001374341081827879,
+   "decode_ms_p50": 5.846082698553801,
+   "decode_ms_p90": 7.215333171188831,
+   "ms_per_forward": 0.0,
+   "decode_incl_build_ms_row": 5.645346907840576,
+   "engine": {
+    "t1b/cpu": {
+     "ms": 0.0,
+     "ms_fl20": 0.0,
+     "ms_fl8": 0.0
+    },
+    "t2/wall_p10": {
+     "ms": 0.0,
+     "ms_fl20": 0.0,
+     "ms_fl8": 0.0
+    },
+    "t4native/wall": {
+     "ms": 0.0,
+     "ms_fl20": 0.0,
+     "ms_fl8": 0.0
+    }
+   },
+   "L_b_mean": 0.0,
+   "speedup_vs_car_copy_range": {
+    "decode_ms": {
+     "ratio": 55.17393088987278,
+     "ci95": [
+      45.89081694849701,
+      64.57527570944097
+     ]
+    },
+    "decode_cpu_ms": {
+     "ratio": 49.990543937128706,
+     "ci95": [
+      41.63686928413633,
+      58.51259660530903
+     ]
+    },
+    "forward_ms": {
+     "ratio": null,
+     "ci95": [
+      null,
+      null
+     ]
+    },
+    "decode_incl_build_ms": {
+     "ratio": 55.93755684524229,
+     "ci95": [
+      46.65575959783909,
+      65.3313754422779
+     ]
+    },
+    "rows_with_forward": 0,
+    "engine": {
+     "t1b/cpu": {
+      "ratio": null,
+      "ci95": [
+       null,
+       null
+      ],
+      "ratio_fl20": null,
+      "ratio_fl8": null
+     },
+     "t2/wall_p10": {
+      "ratio": null,
+      "ci95": [
+       null,
+       null
+      ],
+      "ratio_fl20": null,
+      "ratio_fl8": null
+     },
+     "t4native/wall": {
+      "ratio": null,
+      "ci95": [
+       null,
+       null
+      ],
+      "ratio_fl20": null,
+      "ratio_fl8": null
+     }
+    },
+    "engine_head": {
+     "t1b/cpu": {
+      "ratio": 3.9854287059281224,
+      "ci95": [
+       3.3991203459277424,
+       4.564707288036632
+      ],
+      "ar_ms": 22.49365028303114,
+      "arm_ms": 5.643972566758748
+     },
+     "t2/wall_p10": {
+      "ratio": 2.386209513915981,
+      "ci95": [
+       2.032412736186922,
+       2.7397258626831222
+      ],
+      "ar_ms": 13.467701035080523,
+      "arm_ms": 5.643972566758748
+     },
+     "t4native/wall": {
+      "ratio": 7.2653996967212136,
+      "ci95": [
+       6.162648793290317,
+       8.363817295271366
+      ],
+      "ar_ms": 41.00571657483186,
+      "arm_ms": 5.643972566758748
+     }
+    },
+    "prefill_decode_ms": {
+     "ratio": 5.614322864617568,
+     "ci95": [
+      4.923315270531834,
+      6.318958399205474
+     ],
+     "ar_ms": 437.18276298750425,
+     "arm_ms": 77.86918806232279
+    }
+   }
+  },
+  "verification": {
+   "m4p_S1": {
+    "file": "/Users/baydogan/Desktop/les/University/Machine Learning/TermProject/experiments/diffsan/eval_r7_r7p_m4p.json",
+    "rows": 64,
+    "text_equal": 64,
+    "forwards_equal": 64,
+    "mismatch_ids": []
+   },
+   "car_copy_range": {
+    "file": "./eval_r7_r7p_r2_ar8.json",
+    "rows": 64,
+    "text_equal": 64,
+    "forwards_equal": 64,
+    "chunks_equal": 64,
+    "mismatch_ids": []
+   }
+  },
+  "ar_lead_fused": true
+ },
+ "rows": [
+  {
+   "id": "heldout_fresh4_0000",
+   "prompt_len": 665,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"living_room\",\"action\":\"on\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     2934,
+     8122,
+     5015,
+     301,
+     612,
+     327,
+     1065,
+     300,
+     5710,
+     8122,
+     1065,
+     301,
+     947,
+     300,
+     290,
+     847,
+     11
+    ],
+    "forwards": 5,
+    "positions": 18,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 287.69512474536896,
+    "decode_ms_min": 283.32899883389473,
+    "decode_cpu_ms": 236.75599999999974,
+    "forward_ms": 286.8361664004624,
+    "grammar_ms": 0.5876696668565273,
+    "expand_ms": 0.0,
+    "other_ms": 0.2887491136789322,
+    "prefill_ms": 129.90549998357892,
+    "prefill_cpu_ms": 90.78799999999632,
+    "build_ms": 0.8075842633843422,
+    "decode_ms_reps": [
+     290.748,
+     283.773,
+     287.695,
+     283.329,
+     290.971
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 22.221561062431544
+     },
+     "t2/wall_p10": {
+      "ms": 12.499058674698796
+     },
+     "t4native/wall": {
+      "ms": 39.85313036692223
+     }
+    },
+    "chunks": [
+     3,
+     2,
+     6,
+     6,
+     1
+    ],
+    "forced": 17,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 6.736124865710735,
+    "decode_ms_min": 6.575375329703093,
+    "decode_cpu_ms": 6.233999999999185,
+    "forward_ms": 0.0,
+    "grammar_ms": 6.713875103741884,
+    "expand_ms": 0.0,
+    "other_ms": 0.02224976196885109,
+    "prefill_ms": 77.25254213437438,
+    "prefill_cpu_ms": 47.17899999999986,
+    "build_ms": 0.00162515789270401,
+    "decode_ms_reps": [
+     7.321,
+     6.575,
+     6.878,
+     6.596,
+     6.736
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0004",
+   "prompt_len": 665,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"dim\",\"brightness_percent\":8}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     2934,
+     8122,
+     5015,
+     301,
+     612,
+     327,
+     1065,
+     300,
+     6827,
+     301,
+     947,
+     300,
+     3915,
+     301,
+     4222,
+     8122,
+     3658,
+     288,
+     8160,
+     572,
+     11
+    ],
+    "forwards": 9,
+    "positions": 22,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 502.3015420883894,
+    "decode_ms_min": 493.2240000925958,
+    "decode_cpu_ms": 413.14200000000056,
+    "forward_ms": 500.84387604147196,
+    "grammar_ms": 1.1175037361681461,
+    "expand_ms": 0.0,
+    "other_ms": 0.3610774874687195,
+    "prefill_ms": 131.54283305630088,
+    "prefill_cpu_ms": 92.8299999999993,
+    "build_ms": 0.806417316198349,
+    "decode_ms_reps": [
+     502.302,
+     506.1,
+     507.418,
+     499.485,
+     493.224
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 29.530409912376776
+     },
+     "t2/wall_p10": {
+      "ms": 17.367348614457836
+     },
+     "t4native/wall": {
+      "ms": 59.43856966046003
+     }
+    },
+    "chunks": [
+     3,
+     2,
+     6,
+     4,
+     1,
+     1,
+     3,
+     1,
+     1
+    ],
+    "forced": 17,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"dim\",\"brightness_percent\":8}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     2934,
+     8122,
+     5015,
+     301,
+     612,
+     327,
+     1065,
+     300,
+     6827,
+     301,
+     947,
+     300,
+     3915,
+     301,
+     4222,
+     8122,
+     3658,
+     288,
+     8160,
+     572,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 6.581749767065048,
+    "decode_ms_min": 6.245292257517576,
+    "decode_cpu_ms": 6.058000000003005,
+    "forward_ms": 0.0,
+    "grammar_ms": 6.559458095580339,
+    "expand_ms": 0.0,
+    "other_ms": 0.024292152374982834,
+    "prefill_ms": 76.78754068911076,
+    "prefill_cpu_ms": 46.78899999999686,
+    "build_ms": 0.0016246922314167023,
+    "decode_ms_reps": [
+     6.966,
+     6.941,
+     6.245,
+     6.378,
+     6.582
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0009",
+   "prompt_len": 666,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"on\",\"color\":\"cool white\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     2934,
+     8122,
+     5015,
+     301,
+     612,
+     327,
+     1065,
+     300,
+     6817,
+     8113,
+     301,
+     947,
+     300,
+     290,
+     301,
+     4699,
+     300,
+     6735,
+     2690,
+     847,
+     11
+    ],
+    "forwards": 8,
+    "positions": 22,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 453.60312471166253,
+    "decode_ms_min": 448.2539580203593,
+    "decode_cpu_ms": 373.4350000000006,
+    "forward_ms": 452.40191649645567,
+    "grammar_ms": 0.7764147594571114,
+    "expand_ms": 0.0,
+    "other_ms": 0.40216511115431786,
+    "prefill_ms": 133.68383422493935,
+    "prefill_cpu_ms": 94.0480000000008,
+    "build_ms": 0.8237077854573727,
+    "decode_ms_reps": [
+     473.186,
+     453.603,
+     448.254,
+     457.48,
+     450.923
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 27.70532269989047
+     },
+     "t2/wall_p10": {
+      "ms": 15.728539879518076
+     },
+     "t4native/wall": {
+      "ms": 54.93206608707557
+     }
+    },
+    "chunks": [
+     3,
+     2,
+     6,
+     5,
+     1,
+     1,
+     2,
+     2
+    ],
+    "forced": 18,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"on\",\"color\":\"green\"}},{\"name\":\"control_fan\",\"arguments\":{\"room\":\"study\",\"action\":\"on\",\"speed\":\"high\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     2934,
+     8122,
+     5015,
+     301,
+     612,
+     327,
+     1065,
+     300,
+     6817,
+     8113,
+     301,
+     947,
+     300,
+     290,
+     301,
+     4699,
+     300,
+     1744,
+     284,
+     1968,
+     379,
+     300,
+     2934,
+     8122,
+     8112,
+     289,
+     301,
+     612,
+     327,
+     1065,
+     300,
+     6817,
+     8113,
+     301,
+     947,
+     300,
+     290,
+     301,
+     3121,
+     300,
+     2681,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 9.023833088576794,
+    "decode_ms_min": 8.587667252868414,
+    "decode_cpu_ms": 8.42500000000257,
+    "forward_ms": 0.0,
+    "grammar_ms": 8.991917595267296,
+    "expand_ms": 0.0,
+    "other_ms": 0.023250002413988113,
+    "prefill_ms": 78.23912473395467,
+    "prefill_cpu_ms": 47.84499999999525,
+    "build_ms": 0.00125030055642128,
+    "decode_ms_reps": [
+     9.024,
+     9.38,
+     8.588,
+     9.205,
+     8.776
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0014",
+   "prompt_len": 666,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"set_thermostat\",\"arguments\":{\"temperature\":20}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     722,
+     8122,
+     710,
+     5596,
+     301,
+     612,
+     327,
+     2180,
+     288,
+     1982,
+     572,
+     11
+    ],
+    "forwards": 4,
+    "positions": 13,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 226.58066684380174,
+    "decode_ms_min": 222.74620784446597,
+    "decode_cpu_ms": 186.81399999999826,
+    "forward_ms": 225.5900837481022,
+    "grammar_ms": 0.6402111612260342,
+    "expand_ms": 0.0,
+    "other_ms": 0.24516787379980087,
+    "prefill_ms": 129.58220904693007,
+    "prefill_cpu_ms": 89.47799999999972,
+    "build_ms": 0.797708984464407,
+    "decode_ms_reps": [
+     243.505,
+     226.581,
+     229.536,
+     222.746,
+     223.019
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 16.963098849945236
+     },
+     "t2/wall_p10": {
+      "ms": 9.934569939759037
+     },
+     "t4native/wall": {
+      "ms": 30.602114293537785
+     }
+    },
+    "chunks": [
+     3,
+     8,
+     1,
+     1
+    ],
+    "forced": 13,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 5.901166703552008,
+    "decode_ms_min": 5.742750130593777,
+    "decode_cpu_ms": 5.292000000004293,
+    "forward_ms": 0.0,
+    "grammar_ms": 5.879541393369436,
+    "expand_ms": 0.0,
+    "other_ms": 0.02162531018257141,
+    "prefill_ms": 78.56700010597706,
+    "prefill_cpu_ms": 48.09399999999897,
+    "build_ms": 0.001416075974702835,
+    "decode_ms_reps": [
+     5.901,
+     5.743,
+     5.954,
+     5.952,
+     5.826
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0018",
+   "prompt_len": 665,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"study\",\"action\":\"on\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     2934,
+     8122,
+     8112,
+     289,
+     301,
+     612,
+     327,
+     1065,
+     300,
+     6817,
+     8113,
+     301,
+     947,
+     300,
+     290,
+     847,
+     11
+    ],
+    "forwards": 5,
+    "positions": 18,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 290.07633309811354,
+    "decode_ms_min": 287.27304097265005,
+    "decode_cpu_ms": 239.59799999999376,
+    "forward_ms": 289.21112371608615,
+    "grammar_ms": 0.5715838633477688,
+    "expand_ms": 0.0,
+    "other_ms": 0.3089550882577896,
+    "prefill_ms": 130.96704194322228,
+    "prefill_cpu_ms": 91.2620000000075,
+    "build_ms": 0.8161249570548534,
+    "decode_ms_reps": [
+     296.485,
+     289.205,
+     292.044,
+     287.273,
+     290.076
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 22.221561062431544
+     },
+     "t2/wall_p10": {
+      "ms": 12.499058674698796
+     },
+     "t4native/wall": {
+      "ms": 39.85313036692223
+     }
+    },
+    "chunks": [
+     3,
+     2,
+     7,
+     5,
+     1
+    ],
+    "forced": 17,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"kitchen\",\"action\":\"open\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     2934,
+     8122,
+     1774,
+     4230,
+     301,
+     612,
+     327,
+     1065,
+     300,
+     5369,
+     301,
+     947,
+     300,
+     1470,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 6.431791000068188,
+    "decode_ms_min": 5.797625053673983,
+    "decode_cpu_ms": 5.902999999996439,
+    "forward_ms": 0.0,
+    "grammar_ms": 6.391250062733889,
+    "expand_ms": 0.0,
+    "other_ms": 0.021167099475860596,
+    "prefill_ms": 77.00749998912215,
+    "prefill_cpu_ms": 47.06099999999935,
+    "build_ms": 0.001334119588136673,
+    "decode_ms_reps": [
+     6.592,
+     6.432,
+     6.337,
+     5.798,
+     6.516
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0023",
+   "prompt_len": 663,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"start\",\"room\":\"bedroom\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1011,
+     8122,
+     322,
+     3531,
+     8122,
+     5553,
+     301,
+     612,
+     327,
+     947,
+     300,
+     1011,
+     301,
+     1065,
+     300,
+     6827,
+     847,
+     11
+    ],
+    "forwards": 5,
+    "positions": 19,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      11
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 282.12170908227563,
+    "decode_ms_min": 280.53674986585975,
+    "decode_cpu_ms": 231.56399999999877,
+    "forward_ms": 281.16712672635913,
+    "grammar_ms": 0.5824174731969833,
+    "expand_ms": 0.0,
+    "other_ms": 0.39553549140691757,
+    "prefill_ms": 132.37454229965806,
+    "prefill_cpu_ms": 93.53899999999271,
+    "build_ms": 0.8375421166419983,
+    "decode_ms_reps": [
+     290.234,
+     285.14,
+     280.537,
+     282.122,
+     280.994
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 23.912373562431544
+     },
+     "t2/wall_p10": {
+      "ms": 13.947539924698798
+     },
+     "t4native/wall": {
+      "ms": 40.54154286692223
+     }
+    },
+    "chunks": [
+     3,
+     11,
+     1,
+     3,
+     1
+    ],
+    "forced": 18,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"start_robot_vacuum\",\"arguments\":{\"action\":\"start\",\"room\":\"bedroom\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1011,
+     8122,
+     322,
+     3531,
+     8122,
+     5553,
+     301,
+     612,
+     327,
+     947,
+     300,
+     1011,
+     301,
+     1065,
+     300,
+     6827,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 6.525874603539705,
+    "decode_ms_min": 6.345875095576048,
+    "decode_cpu_ms": 6.002000000002283,
+    "forward_ms": 0.0,
+    "grammar_ms": 6.498042028397322,
+    "expand_ms": 0.0,
+    "other_ms": 0.02558203414082527,
+    "prefill_ms": 77.48658396303654,
+    "prefill_cpu_ms": 47.47199999999907,
+    "build_ms": 0.0014998950064182281,
+    "decode_ms_reps": [
+     6.499,
+     8.964,
+     6.526,
+     7.866,
+     6.346
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0028",
+   "prompt_len": 664,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"off\"}},{\"name\":\"control_blinds\",\"arguments\":{\"room\":\"living_room\",\"action\":\"open\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     2934,
+     8122,
+     5015,
+     301,
+     612,
+     327,
+     1065,
+     300,
+     6817,
+     8113,
+     301,
+     947,
+     300,
+     1422,
+     1968,
+     379,
+     300,
+     2934,
+     8122,
+     1774,
+     4230,
+     301,
+     612,
+     327,
+     1065,
+     300,
+     5710,
+     8122,
+     1065,
+     301,
+     947,
+     300,
+     1470,
+     847,
+     11
+    ],
+    "forwards": 9,
+    "positions": 35,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      6
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 519.6175831370056,
+    "decode_ms_min": 515.2983339503407,
+    "decode_cpu_ms": 427.1709999999942,
+    "forward_ms": 518.0564592592418,
+    "grammar_ms": 1.0428763926029205,
+    "expand_ms": 0.0,
+    "other_ms": 0.6159567274153233,
+    "prefill_ms": 131.49945717304945,
+    "prefill_cpu_ms": 93.09700000000731,
+    "build_ms": 0.8195000700652599,
+    "decode_ms_reps": [
+     546.452,
+     525.152,
+     519.618,
+     515.683,
+     515.298
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 42.46715991237678
+     },
+     "t2/wall_p10": {
+      "ms": 23.617558614457835
+     },
+     "t4native/wall": {
+      "ms": 74.72404466046002
+     }
+    },
+    "chunks": [
+     3,
+     2,
+     6,
+     5,
+     1,
+     3,
+     2,
+     7,
+     6
+    ],
+    "forced": 31,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"control_lights\",\"arguments\":{\"room\":\"study\",\"action\":\"off\"}},{\"name\":\"control_fan\",\"arguments\":{\"room\":\"study\",\"action\":\"off\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     2934,
+     8122,
+     5015,
+     301,
+     612,
+     327,
+     1065,
+     300,
+     6817,
+     8113,
+     301,
+     947,
+     300,
+     1422,
+     1968,
+     379,
+     300,
+     2934,
+     8122,
+     8112,
+     289,
+     301,
+     612,
+     327,
+     1065,
+     300,
+     6817,
+     8113,
+     301,
+     947,
+     300,
+     1422,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 7.99962505698204,
+    "decode_ms_min": 7.373124826699495,
+    "decode_cpu_ms": 7.47700000000151,
+    "forward_ms": 0.0,
+    "grammar_ms": 7.978750858455896,
+    "expand_ms": 0.0,
+    "other_ms": 0.02458365634083748,
+    "prefill_ms": 77.29670777916908,
+    "prefill_cpu_ms": 47.69600000000196,
+    "build_ms": 0.0012079253792762756,
+    "decode_ms_reps": [
+     8.213,
+     8.0,
+     7.576,
+     7.373,
+     8.278
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0032",
+   "prompt_len": 656,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\",\"speed\":\"medium\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     2934,
+     8122,
+     8112,
+     289,
+     301,
+     612,
+     327,
+     1065,
+     300,
+     6827,
+     301,
+     947,
+     300,
+     290,
+     301,
+     3121,
+     300,
+     2887,
+     847,
+     11
+    ],
+    "forwards": 7,
+    "positions": 21,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 399.4967075996101,
+    "decode_ms_min": 392.3729588277638,
+    "decode_cpu_ms": 326.6749999999945,
+    "forward_ms": 398.36445776745677,
+    "grammar_ms": 0.7498776540160179,
+    "expand_ms": 0.0,
+    "other_ms": 0.37987716495990753,
+    "prefill_ms": 128.97429103031754,
+    "prefill_cpu_ms": 89.780999999995,
+    "build_ms": 0.8098334074020386,
+    "decode_ms_reps": [
+     408.054,
+     395.201,
+     392.373,
+     399.497,
+     401.333
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 26.696610487404158
+     },
+     "t2/wall_p10": {
+      "ms": 15.229186144578316
+     },
+     "t4native/wall": {
+      "ms": 50.71305001369113
+     }
+    },
+    "chunks": [
+     3,
+     2,
+     7,
+     4,
+     1,
+     3,
+     1
+    ],
+    "forced": 18,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"control_fan\",\"arguments\":{\"room\":\"bedroom\",\"action\":\"on\",\"speed\":\"medium\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     2934,
+     8122,
+     8112,
+     289,
+     301,
+     612,
+     327,
+     1065,
+     300,
+     6827,
+     301,
+     947,
+     300,
+     290,
+     301,
+     3121,
+     300,
+     2887,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 5.884500220417976,
+    "decode_ms_min": 5.746291019022465,
+    "decode_cpu_ms": 5.354000000004078,
+    "forward_ms": 0.0,
+    "grammar_ms": 5.862584337592125,
+    "expand_ms": 0.0,
+    "other_ms": 0.02208258956670761,
+    "prefill_ms": 76.56683400273323,
+    "prefill_cpu_ms": 46.79699999999798,
+    "build_ms": 0.0014998950064182281,
+    "decode_ms_reps": [
+     5.791,
+     5.746,
+     5.885,
+     5.992,
+     6.838
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0037",
+   "prompt_len": 653,
+   "car_copy_range": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 0.8787498809397221,
+    "decode_ms_min": 0.4552076570689678,
+    "decode_cpu_ms": 0.37100000000123146,
+    "forward_ms": 0.6750840693712234,
+    "grammar_ms": 0.11145835742354393,
+    "expand_ms": 0.0,
+    "other_ms": 0.11500157415866852,
+    "prefill_ms": 123.20279190316796,
+    "prefill_cpu_ms": 82.7640000000045,
+    "build_ms": 0.8039162494242191,
+    "decode_ms_reps": [
+     0.913,
+     0.816,
+     0.455,
+     1.094,
+     0.879
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0
+     },
+     "t4native/wall": {
+      "ms": 0
+     }
+    },
+    "chunks": [],
+    "forced": 4,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 4.8178331926465034,
+    "decode_ms_min": 4.778666887432337,
+    "decode_cpu_ms": 4.309999999996705,
+    "forward_ms": 0.0,
+    "grammar_ms": 4.798124078661203,
+    "expand_ms": 0.0,
+    "other_ms": 0.019709113985300064,
+    "prefill_ms": 73.06379219517112,
+    "prefill_cpu_ms": 42.096999999998275,
+    "build_ms": 0.0013327226042747498,
+    "decode_ms_reps": [
+     4.829,
+     4.818,
+     4.886,
+     4.797,
+     4.779
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0042",
+   "prompt_len": 663,
+   "car_copy_range": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 0.44499943032860756,
+    "decode_ms_min": 0.41016703471541405,
+    "decode_cpu_ms": 0.3260000000011587,
+    "forward_ms": 0.24558277800679207,
+    "grammar_ms": 0.102293211966753,
+    "expand_ms": 0.0,
+    "other_ms": 0.07983110845088959,
+    "prefill_ms": 121.75120832398534,
+    "prefill_cpu_ms": 81.22499999998922,
+    "build_ms": 0.8241669274866581,
+    "decode_ms_reps": [
+     0.931,
+     0.445,
+     0.84,
+     0.41,
+     0.417
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0
+     },
+     "t4native/wall": {
+      "ms": 0
+     }
+    },
+    "chunks": [],
+    "forced": 4,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 6.13454170525074,
+    "decode_ms_min": 5.9822918847203255,
+    "decode_cpu_ms": 5.622000000002458,
+    "forward_ms": 0.0,
+    "grammar_ms": 6.115125026553869,
+    "expand_ms": 0.0,
+    "other_ms": 0.02404162660241127,
+    "prefill_ms": 72.50133296474814,
+    "prefill_cpu_ms": 41.46199999999567,
+    "build_ms": 0.0012908130884170532,
+    "decode_ms_reps": [
+     6.198,
+     6.076,
+     5.982,
+     6.135,
+     6.207
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0046",
+   "prompt_len": 658,
+   "car_copy_range": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 0.8302908390760422,
+    "decode_ms_min": 0.43833302333950996,
+    "decode_cpu_ms": 0.3640000000046939,
+    "forward_ms": 0.6426251493394375,
+    "grammar_ms": 0.1114564947783947,
+    "expand_ms": 0.0,
+    "other_ms": 0.086209736764431,
+    "prefill_ms": 123.03062481805682,
+    "prefill_cpu_ms": 82.48399999999378,
+    "build_ms": 0.8255001157522202,
+    "decode_ms_reps": [
+     0.916,
+     0.83,
+     0.438,
+     0.47,
+     0.866
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0
+     },
+     "t4native/wall": {
+      "ms": 0
+     }
+    },
+    "chunks": [],
+    "forced": 4,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 5.538458935916424,
+    "decode_ms_min": 5.260040983557701,
+    "decode_cpu_ms": 4.983000000002846,
+    "forward_ms": 0.0,
+    "grammar_ms": 5.5176252499222755,
+    "expand_ms": 0.0,
+    "other_ms": 0.018708407878875732,
+    "prefill_ms": 72.19512481242418,
+    "prefill_cpu_ms": 41.299000000002195,
+    "build_ms": 0.0011669471859931946,
+    "decode_ms_reps": [
+     5.798,
+     5.26,
+     5.381,
+     5.538,
+     6.013
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0051",
+   "prompt_len": 346,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"Django Reinhardt\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1095,
+     8122,
+     4437,
+     301,
+     612,
+     327,
+     1581,
+     300,
+     8133,
+     8123,
+     533,
+     8099,
+     1647,
+     287,
+     8104,
+     619,
+     8094,
+     847,
+     11
+    ],
+    "forwards": 4,
+    "positions": 20,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 236.94225028157234,
+    "decode_ms_min": 231.00195778533816,
+    "decode_cpu_ms": 195.86399999998605,
+    "forward_ms": 235.52074935287237,
+    "grammar_ms": 0.6677885539829731,
+    "expand_ms": 0.0,
+    "other_ms": 0.35883672535419464,
+    "prefill_ms": 123.89641674235463,
+    "prefill_cpu_ms": 94.95599999999627,
+    "build_ms": 3.8835001178085804,
+    "decode_ms_reps": [
+     250.838,
+     231.002,
+     242.786,
+     236.942,
+     232.989
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 23.972223849945237
+     },
+     "t2/wall_p10": {
+      "ms": 13.21462493975904
+     },
+     "t4native/wall": {
+      "ms": 39.00742679353778
+     }
+    },
+    "chunks": [
+     3,
+     8,
+     4,
+     5
+    ],
+    "forced": 20,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"Django Reinhardt\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1095,
+     8122,
+     4437,
+     301,
+     612,
+     327,
+     1581,
+     300,
+     8133,
+     8123,
+     533,
+     8099,
+     1647,
+     287,
+     8104,
+     619,
+     8094,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 4.106500186026096,
+    "decode_ms_min": 4.076000303030014,
+    "decode_cpu_ms": 3.568999999998823,
+    "forward_ms": 0.0,
+    "grammar_ms": 4.086541477590799,
+    "expand_ms": 0.0,
+    "other_ms": 0.0216667540371418,
+    "prefill_ms": 67.65929097309709,
+    "prefill_cpu_ms": 47.71800000000326,
+    "build_ms": 0.0012917444109916687,
+    "decode_ms_reps": [
+     4.076,
+     4.159,
+     4.15,
+     4.106,
+     4.107
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0056",
+   "prompt_len": 341,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"ambient piano\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1095,
+     8122,
+     4437,
+     301,
+     612,
+     327,
+     1581,
+     300,
+     4045,
+     1182,
+     319,
+     1563,
+     8099,
+     847,
+     11
+    ],
+    "forwards": 4,
+    "positions": 16,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 230.74166709557176,
+    "decode_ms_min": 227.31300024315715,
+    "decode_cpu_ms": 189.81899999999996,
+    "forward_ms": 229.85524963587523,
+    "grammar_ms": 0.5372948944568634,
+    "expand_ms": 0.0,
+    "other_ms": 0.27278903871774673,
+    "prefill_ms": 123.14587505534291,
+    "prefill_cpu_ms": 94.25600000001566,
+    "build_ms": 3.249499946832657,
+    "decode_ms_reps": [
+     249.196,
+     229.821,
+     238.015,
+     230.742,
+     227.313
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 18.941348849945236
+     },
+     "t2/wall_p10": {
+      "ms": 10.381914939759037
+     },
+     "t4native/wall": {
+      "ms": 33.42211429353779
+     }
+    },
+    "chunks": [
+     3,
+     8,
+     2,
+     3
+    ],
+    "forced": 16,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"ambient piano\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1095,
+     8122,
+     4437,
+     301,
+     612,
+     327,
+     1581,
+     300,
+     4045,
+     1182,
+     319,
+     1563,
+     8099,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 3.900500014424324,
+    "decode_ms_min": 3.836667165160179,
+    "decode_cpu_ms": 3.3949999999975944,
+    "forward_ms": 0.0,
+    "grammar_ms": 3.8780421018600464,
+    "expand_ms": 0.0,
+    "other_ms": 0.021626707166433334,
+    "prefill_ms": 67.98337493091822,
+    "prefill_cpu_ms": 48.019999999993956,
+    "build_ms": 0.0012917444109916687,
+    "decode_ms_reps": [
+     3.922,
+     3.842,
+     3.901,
+     3.837,
+     4.678
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0060",
+   "prompt_len": 340,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"zydeco\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1095,
+     8122,
+     4437,
+     301,
+     612,
+     327,
+     1581,
+     300,
+     3654,
+     358,
+     1025,
+     847,
+     11
+    ],
+    "forwards": 3,
+    "positions": 14,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 175.25254050269723,
+    "decode_ms_min": 171.7432918958366,
+    "decode_cpu_ms": 143.90400000000625,
+    "forward_ms": 174.45437517017126,
+    "grammar_ms": 0.4930449649691582,
+    "expand_ms": 0.0,
+    "other_ms": 0.2676662988960743,
+    "prefill_ms": 123.73687513172626,
+    "prefill_cpu_ms": 94.91099999999619,
+    "build_ms": 3.261042293161154,
+    "decode_ms_reps": [
+     179.319,
+     171.779,
+     175.725,
+     175.253,
+     171.743
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 16.628386637458927
+     },
+     "t2/wall_p10": {
+      "ms": 9.145976204819277
+     },
+     "t4native/wall": {
+      "ms": 27.754298220153338
+     }
+    },
+    "chunks": [
+     3,
+     8,
+     3
+    ],
+    "forced": 15,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 3.6090421490371227,
+    "decode_ms_min": 3.564292099326849,
+    "decode_cpu_ms": 3.099000000005958,
+    "forward_ms": 0.0,
+    "grammar_ms": 3.588583320379257,
+    "expand_ms": 0.0,
+    "other_ms": 0.021832995116710663,
+    "prefill_ms": 67.5381668843329,
+    "prefill_cpu_ms": 47.663999999997486,
+    "build_ms": 0.00162515789270401,
+    "decode_ms_reps": [
+     3.592,
+     3.564,
+     3.609,
+     3.683,
+     3.614
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0065",
+   "prompt_len": 339,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"the speaker should be at 83\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1095,
+     8122,
+     4437,
+     301,
+     612,
+     327,
+     1581,
+     300,
+     1666,
+     2407,
+     1159,
+     392,
+     556,
+     1162,
+     8154,
+     847,
+     11
+    ],
+    "forwards": 8,
+    "positions": 18,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 443.3862906880677,
+    "decode_ms_min": 437.80741607770324,
+    "decode_cpu_ms": 366.1589999999961,
+    "forward_ms": 442.23612593486905,
+    "grammar_ms": 0.90758316218853,
+    "expand_ms": 0.0,
+    "other_ms": 0.28096185997128487,
+    "prefill_ms": 122.75100033730268,
+    "prefill_cpu_ms": 94.07499999998947,
+    "build_ms": 3.706166986376047,
+    "decode_ms_reps": [
+     463.44,
+     438.331,
+     443.386,
+     437.807,
+     445.23
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 25.20394769989047
+     },
+     "t2/wall_p10": {
+      "ms": 15.312184879518075
+     },
+     "t4native/wall": {
+      "ms": 51.216578587075574
+     }
+    },
+    "chunks": [
+     3,
+     8,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2
+    ],
+    "forced": 14,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"for the karaoke duet\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1095,
+     8122,
+     4437,
+     301,
+     612,
+     327,
+     1581,
+     300,
+     1272,
+     309,
+     381,
+     4358,
+     8099,
+     460,
+     1019,
+     331,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 4.202333744615316,
+    "decode_ms_min": 4.012083169072866,
+    "decode_cpu_ms": 3.6690000000021428,
+    "forward_ms": 0.0,
+    "grammar_ms": 4.1755009442567825,
+    "expand_ms": 0.0,
+    "other_ms": 0.024959444999694824,
+    "prefill_ms": 67.63399997726083,
+    "prefill_cpu_ms": 47.800999999992655,
+    "build_ms": 0.001458916813135147,
+    "decode_ms_reps": [
+     4.202,
+     4.902,
+     4.094,
+     4.573,
+     4.012
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0070",
+   "prompt_len": 343,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"pause_media\",\"arguments\":{}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     4870,
+     8122,
+     1691,
+     301,
+     612,
+     3071,
+     11
+    ],
+    "forwards": 2,
+    "positions": 8,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 116.1319580860436,
+    "decode_ms_min": 115.2584576047957,
+    "decode_cpu_ms": 95.29799999999966,
+    "forward_ms": 115.58729177340865,
+    "grammar_ms": 0.330126378685236,
+    "expand_ms": 0.0,
+    "other_ms": 0.2169143408536911,
+    "prefill_ms": 122.98829155042768,
+    "prefill_cpu_ms": 94.06599999999798,
+    "build_ms": 7.1670422330498695,
+    "decode_ms_reps": [
+     129.167,
+     116.132,
+     115.258,
+     115.269,
+     116.647
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 9.656799424972618
+     },
+     "t2/wall_p10": {
+      "ms": 5.30458746987952
+     },
+     "t4native/wall": {
+      "ms": 16.92094464676889
+     }
+    },
+    "chunks": [
+     3,
+     5
+    ],
+    "forced": 10,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"resume_media\",\"arguments\":{}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     6743,
+     8122,
+     1691,
+     301,
+     612,
+     3071,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 5.157582927495241,
+    "decode_ms_min": 4.8889159224927425,
+    "decode_cpu_ms": 4.651999999992995,
+    "forward_ms": 0.0,
+    "grammar_ms": 5.135458894073963,
+    "expand_ms": 0.0,
+    "other_ms": 0.022124033421278,
+    "prefill_ms": 67.44329212233424,
+    "prefill_cpu_ms": 47.83299999999713,
+    "build_ms": 0.001125037670135498,
+    "decode_ms_reps": [
+     5.361,
+     5.237,
+     5.07,
+     4.889,
+     5.158
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0075",
+   "prompt_len": 336,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"skip_track\",\"arguments\":{}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1641,
+     786,
+     8122,
+     4470,
+     301,
+     612,
+     3071,
+     11
+    ],
+    "forwards": 2,
+    "positions": 9,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      6
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 120.95020897686481,
+    "decode_ms_min": 115.40062539279461,
+    "decode_cpu_ms": 100.33199999999454,
+    "forward_ms": 120.42450020089746,
+    "grammar_ms": 0.3455779515206814,
+    "expand_ms": 0.0,
+    "other_ms": 0.21258043125271797,
+    "prefill_ms": 126.81712489575148,
+    "prefill_cpu_ms": 96.21800000000746,
+    "build_ms": 2.192750107496977,
+    "decode_ms_reps": [
+     121.939,
+     120.95,
+     117.5,
+     115.401,
+     121.02
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 10.774924424972617
+     },
+     "t2/wall_p10": {
+      "ms": 5.927542469879519
+     },
+     "t4native/wall": {
+      "ms": 18.159857146768893
+     }
+    },
+    "chunks": [
+     3,
+     6
+    ],
+    "forced": 11,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"skip_track\",\"arguments\":{}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1641,
+     786,
+     8122,
+     4470,
+     301,
+     612,
+     3071,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 3.2852082513272762,
+    "decode_ms_min": 3.0735000036656857,
+    "decode_cpu_ms": 2.7140000000116515,
+    "forward_ms": 0.0,
+    "grammar_ms": 3.265333827584982,
+    "expand_ms": 0.0,
+    "other_ms": 0.021290965378284454,
+    "prefill_ms": 67.35687516629696,
+    "prefill_cpu_ms": 47.57899999999893,
+    "build_ms": 0.0012498348951339722,
+    "decode_ms_reps": [
+     3.729,
+     3.074,
+     3.24,
+     3.285,
+     3.41
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0079",
+   "prompt_len": 340,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"resume_media\",\"arguments\":{}},{\"name\":\"set_volume\",\"arguments\":{\"level\":58}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     6743,
+     8122,
+     1691,
+     301,
+     612,
+     2019,
+     379,
+     300,
+     722,
+     8122,
+     3406,
+     301,
+     612,
+     327,
+     1635,
+     4841,
+     8160,
+     572,
+     11
+    ],
+    "forwards": 5,
+    "positions": 19,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 285.78041726723313,
+    "decode_ms_min": 281.7139574326575,
+    "decode_cpu_ms": 235.2470000000011,
+    "forward_ms": 284.55374762415886,
+    "grammar_ms": 0.8286251686513424,
+    "expand_ms": 0.0,
+    "other_ms": 0.3633275628089905,
+    "prefill_ms": 119.80487545952201,
+    "prefill_cpu_ms": 90.54500000000587,
+    "build_ms": 5.840209312736988,
+    "decode_ms_reps": [
+     297.889,
+     285.78,
+     290.965,
+     283.637,
+     281.714
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 23.525811062431544
+     },
+     "t2/wall_p10": {
+      "ms": 13.235643674698798
+     },
+     "t4native/wall": {
+      "ms": 41.301930366922235
+     }
+    },
+    "chunks": [
+     3,
+     5,
+     3,
+     7,
+     1
+    ],
+    "forced": 19,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"resume_media\",\"arguments\":{}},{\"name\":\"set_volume\",\"arguments\":{\"level\":58}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     6743,
+     8122,
+     1691,
+     301,
+     612,
+     2019,
+     379,
+     300,
+     722,
+     8122,
+     3406,
+     301,
+     612,
+     327,
+     1635,
+     4841,
+     8160,
+     572,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 4.979666788130999,
+    "decode_ms_min": 4.6353330835700035,
+    "decode_cpu_ms": 4.472999999990179,
+    "forward_ms": 0.0,
+    "grammar_ms": 4.954376257956028,
+    "expand_ms": 0.0,
+    "other_ms": 0.023750122636556625,
+    "prefill_ms": 66.95362506434321,
+    "prefill_cpu_ms": 47.14399999998875,
+    "build_ms": 0.0012079253792762756,
+    "decode_ms_reps": [
+     5.392,
+     4.635,
+     5.655,
+     4.98,
+     4.774
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0084",
+   "prompt_len": 335,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"play_music\",\"arguments\":{\"query\":\"the barista\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1095,
+     8122,
+     4437,
+     301,
+     612,
+     327,
+     1581,
+     300,
+     1666,
+     4341,
+     365,
+     8096,
+     847,
+     11
+    ],
+    "forwards": 4,
+    "positions": 15,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 228.74187538400292,
+    "decode_ms_min": 224.9705004505813,
+    "decode_cpu_ms": 188.69100000000572,
+    "forward_ms": 227.85316640511155,
+    "grammar_ms": 0.5452446639537811,
+    "expand_ms": 0.0,
+    "other_ms": 0.2585393376648426,
+    "prefill_ms": 119.80545800179243,
+    "prefill_cpu_ms": 90.75199999999484,
+    "build_ms": 2.740667201578617,
+    "decode_ms_reps": [
+     231.835,
+     228.742,
+     230.778,
+     226.893,
+     224.971
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 18.604348849945236
+     },
+     "t2/wall_p10": {
+      "ms": 10.526534939759037
+     },
+     "t4native/wall": {
+      "ms": 32.73651429353778
+     }
+    },
+    "chunks": [
+     3,
+     8,
+     1,
+     3
+    ],
+    "forced": 15,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 3.5485001280903816,
+    "decode_ms_min": 3.483874723315239,
+    "decode_cpu_ms": 3.056999999998311,
+    "forward_ms": 0.0,
+    "grammar_ms": 3.5261670127511024,
+    "expand_ms": 0.0,
+    "other_ms": 0.02075033262372017,
+    "prefill_ms": 66.88516587018967,
+    "prefill_cpu_ms": 47.112999999995964,
+    "build_ms": 0.0012088567018508911,
+    "decode_ms_reps": [
+     3.54,
+     3.549,
+     3.563,
+     3.484,
+     3.686
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0089",
+   "prompt_len": 332,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":0}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     722,
+     8122,
+     3406,
+     301,
+     612,
+     327,
+     1635,
+     7991,
+     572,
+     11
+    ],
+    "forwards": 3,
+    "positions": 11,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 169.9270005337894,
+    "decode_ms_min": 168.30158419907093,
+    "decode_cpu_ms": 140.30000000001053,
+    "forward_ms": 169.26212515681982,
+    "grammar_ms": 0.4477454349398613,
+    "expand_ms": 0.0,
+    "other_ms": 0.22829463705420494,
+    "prefill_ms": 120.61620783060789,
+    "prefill_cpu_ms": 91.77599999999586,
+    "build_ms": 1.4540422707796097,
+    "decode_ms_reps": [
+     173.249,
+     172.325,
+     169.385,
+     169.927,
+     168.302
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 13.869011637458925
+     },
+     "t2/wall_p10": {
+      "ms": 7.931056204819277
+     },
+     "t4native/wall": {
+      "ms": 24.380985720153337
+     }
+    },
+    "chunks": [
+     3,
+     7,
+     1
+    ],
+    "forced": 12,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 3.0448748730123043,
+    "decode_ms_min": 2.8123753145337105,
+    "decode_cpu_ms": 2.52100000000155,
+    "forward_ms": 0.0,
+    "grammar_ms": 3.022084478288889,
+    "expand_ms": 0.0,
+    "other_ms": 0.020998995751142502,
+    "prefill_ms": 66.44495809450746,
+    "prefill_cpu_ms": 46.900000000007935,
+    "build_ms": 0.00125030055642128,
+    "decode_ms_reps": [
+     3.045,
+     2.812,
+     3.378,
+     2.95,
+     3.195
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0093",
+   "prompt_len": 339,
+   "car_copy_range": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 0.8924580179154873,
+    "decode_ms_min": 0.4524579271674156,
+    "decode_cpu_ms": 0.3620000000097434,
+    "forward_ms": 0.7066247053444386,
+    "grammar_ms": 0.10675098747015,
+    "expand_ms": 0.0,
+    "other_ms": 0.08687423542141914,
+    "prefill_ms": 112.49137483537197,
+    "prefill_cpu_ms": 81.71700000001181,
+    "build_ms": 5.020583048462868,
+    "decode_ms_reps": [
+     0.928,
+     0.892,
+     0.876,
+     0.92,
+     0.452
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0
+     },
+     "t4native/wall": {
+      "ms": 0
+     }
+    },
+    "chunks": [],
+    "forced": 4,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 4.189250059425831,
+    "decode_ms_min": 4.139792174100876,
+    "decode_cpu_ms": 3.659999999996444,
+    "forward_ms": 0.0,
+    "grammar_ms": 4.171582870185375,
+    "expand_ms": 0.0,
+    "other_ms": 0.01899898052215576,
+    "prefill_ms": 61.88958324491978,
+    "prefill_cpu_ms": 41.12500000000807,
+    "build_ms": 0.0012083910405635834,
+    "decode_ms_reps": [
+     4.15,
+     4.189,
+     4.278,
+     4.14,
+     4.231
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0098",
+   "prompt_len": 337,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":100}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     722,
+     8122,
+     3406,
+     301,
+     612,
+     327,
+     1635,
+     3732,
+     531,
+     572,
+     11
+    ],
+    "forwards": 4,
+    "positions": 12,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 223.80983270704746,
+    "decode_ms_min": 223.33587473258376,
+    "decode_cpu_ms": 184.66399999999794,
+    "forward_ms": 222.90950128808618,
+    "grammar_ms": 0.7234173826873302,
+    "expand_ms": 0.0,
+    "other_ms": 0.24600140750408173,
+    "prefill_ms": 122.02945817261934,
+    "prefill_cpu_ms": 93.13399999999206,
+    "build_ms": 3.2700421288609505,
+    "decode_ms_reps": [
+     233.01,
+     225.332,
+     223.336,
+     223.81,
+     223.8
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 15.844973849945234
+     },
+     "t2/wall_p10": {
+      "ms": 9.311614939759036
+     },
+     "t4native/wall": {
+      "ms": 29.363201793537783
+     }
+    },
+    "chunks": [
+     3,
+     7,
+     1,
+     1
+    ],
+    "forced": 12,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"set_volume\",\"arguments\":{\"level\":1}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     722,
+     8122,
+     3406,
+     301,
+     612,
+     327,
+     1635,
+     3732,
+     572,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 4.082582890987396,
+    "decode_ms_min": 3.9165830239653587,
+    "decode_cpu_ms": 3.5209999999921138,
+    "forward_ms": 0.0,
+    "grammar_ms": 4.060499835759401,
+    "expand_ms": 0.0,
+    "other_ms": 0.024667009711265564,
+    "prefill_ms": 66.82054232805967,
+    "prefill_cpu_ms": 46.81999999999675,
+    "build_ms": 0.0012917444109916687,
+    "decode_ms_reps": [
+     4.083,
+     4.23,
+     3.969,
+     4.628,
+     3.917
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0103",
+   "prompt_len": 656,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"two minutes\"}},{\"name\":\"create_note\",\"arguments\":{\"text\":\"fifteen seconds\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     722,
+     8122,
+     2173,
+     301,
+     612,
+     327,
+     692,
+     8122,
+     1036,
+     300,
+     8094,
+     994,
+     1113,
+     1968,
+     379,
+     300,
+     1799,
+     8122,
+     2870,
+     301,
+     612,
+     327,
+     1037,
+     300,
+     8112,
+     444,
+     449,
+     284,
+     2465,
+     847,
+     11
+    ],
+    "forwards": 9,
+    "positions": 32,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 515.5691672116518,
+    "decode_ms_min": 514.3852918408811,
+    "decode_cpu_ms": 424.98700000000156,
+    "forward_ms": 513.9496270567179,
+    "grammar_ms": 1.1114147491753101,
+    "expand_ms": 0.0,
+    "other_ms": 0.45237457379698753,
+    "prefill_ms": 130.57112507522106,
+    "prefill_cpu_ms": 91.74600000000055,
+    "build_ms": 4.407292231917381,
+    "decode_ms_reps": [
+     548.925,
+     515.335,
+     516.399,
+     515.569,
+     514.385
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 39.50678491237678
+     },
+     "t2/wall_p10": {
+      "ms": 22.403396114457838
+     },
+     "t4native/wall": {
+      "ms": 70.54489466046002
+     }
+    },
+    "chunks": [
+     3,
+     10,
+     2,
+     1,
+     3,
+     2,
+     6,
+     4,
+     1
+    ],
+    "forced": 27,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"set_timer\",\"arguments\":{\"time_human\":\"two minutes\"}},{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"two minutes and fifteen seconds\",\"date_time_human\":\"fifteen seconds\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     722,
+     8122,
+     2173,
+     301,
+     612,
+     327,
+     692,
+     8122,
+     1036,
+     300,
+     8094,
+     994,
+     1113,
+     1968,
+     379,
+     300,
+     1799,
+     8122,
+     2606,
+     301,
+     612,
+     327,
+     1491,
+     300,
+     8094,
+     994,
+     1113,
+     353,
+     321,
+     444,
+     449,
+     284,
+     2465,
+     301,
+     683,
+     8122,
+     692,
+     8122,
+     1036,
+     300,
+     8112,
+     444,
+     449,
+     284,
+     2465,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 6.769416853785515,
+    "decode_ms_min": 5.877584218978882,
+    "decode_cpu_ms": 6.253000000000952,
+    "forward_ms": 0.0,
+    "grammar_ms": 6.7452494986355305,
+    "expand_ms": 0.0,
+    "other_ms": 0.02416735514998436,
+    "prefill_ms": 78.16195813938975,
+    "prefill_cpu_ms": 48.279000000007954,
+    "build_ms": 0.0012498348951339722,
+    "decode_ms_reps": [
+     6.769,
+     7.546,
+     7.241,
+     5.878,
+     6.582
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0107",
+   "prompt_len": 655,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"move the sprinkler\",\"date_time_human\":\"in ninety minutes\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1799,
+     8122,
+     2606,
+     301,
+     612,
+     327,
+     1491,
+     300,
+     5907,
+     309,
+     666,
+     3033,
+     3266,
+     301,
+     683,
+     8122,
+     692,
+     8122,
+     1036,
+     300,
+     287,
+     348,
+     287,
+     3190,
+     1113,
+     847,
+     11
+    ],
+    "forwards": 9,
+    "positions": 28,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 510.2872080169618,
+    "decode_ms_min": 504.40566800534725,
+    "decode_cpu_ms": 418.3400000000006,
+    "forward_ms": 508.6444588378072,
+    "grammar_ms": 1.088503748178482,
+    "expand_ms": 0.0,
+    "other_ms": 0.5002091638743877,
+    "prefill_ms": 130.33575005829334,
+    "prefill_cpu_ms": 91.04900000001237,
+    "build_ms": 4.526167176663876,
+    "decode_ms_reps": [
+     536.205,
+     504.406,
+     504.417,
+     510.287,
+     518.537
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 36.22428491237678
+     },
+     "t2/wall_p10": {
+      "ms": 21.21946611445783
+     },
+     "t4native/wall": {
+      "ms": 66.27609466046002
+     }
+    },
+    "chunks": [
+     3,
+     2,
+     6,
+     1,
+     1,
+     10,
+     1,
+     3,
+     1
+    ],
+    "forced": 23,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"move the sprinkler\",\"date_time_human\":\"in ninety minutes\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1799,
+     8122,
+     2606,
+     301,
+     612,
+     327,
+     1491,
+     300,
+     5907,
+     309,
+     666,
+     3033,
+     3266,
+     301,
+     683,
+     8122,
+     692,
+     8122,
+     1036,
+     300,
+     287,
+     348,
+     287,
+     3190,
+     1113,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 6.06787484139204,
+    "decode_ms_min": 5.855834111571312,
+    "decode_cpu_ms": 5.547999999990338,
+    "forward_ms": 0.0,
+    "grammar_ms": 6.048291921615601,
+    "expand_ms": 0.0,
+    "other_ms": 0.021540559828281403,
+    "prefill_ms": 77.71687489002943,
+    "prefill_cpu_ms": 48.23700000000031,
+    "build_ms": 0.001375097781419754,
+    "decode_ms_reps": [
+     5.856,
+     6.068,
+     5.984,
+     6.224,
+     6.746
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0112",
+   "prompt_len": 654,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"create_calendar_event\",\"arguments\":{\"title\":\"lesson is Monday\",\"start_time_human\":\"at 6:15pm\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1799,
+     8122,
+     3768,
+     8122,
+     2540,
+     301,
+     612,
+     327,
+     1714,
+     300,
+     2175,
+     290,
+     359,
+     489,
+     5411,
+     301,
+     1011,
+     8122,
+     692,
+     8122,
+     1036,
+     300,
+     303,
+     1228,
+     3661,
+     2166,
+     847,
+     11
+    ],
+    "forwards": 10,
+    "positions": 29,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 562.2442499734461,
+    "decode_ms_min": 557.8426653519273,
+    "decode_cpu_ms": 461.19499999998936,
+    "forward_ms": 560.6387900188565,
+    "grammar_ms": 1.1902102269232273,
+    "expand_ms": 0.0,
+    "other_ms": 0.42175501585006714,
+    "prefill_ms": 134.7730839625001,
+    "prefill_cpu_ms": 96.05999999999426,
+    "build_ms": 4.246917087584734,
+    "decode_ms_reps": [
+     598.037,
+     557.843,
+     562.244,
+     560.237,
+     565.258
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 36.46674712486309
+     },
+     "t2/wall_p10": {
+      "ms": 20.83685734939759
+     },
+     "t4native/wall": {
+      "ms": 70.53774823384447
+     }
+    },
+    "chunks": [
+     3,
+     2,
+     8,
+     2,
+     1,
+     2,
+     7,
+     1,
+     1,
+     2
+    ],
+    "forced": 23,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"create_calendar_event\",\"arguments\":{\"title\":\"lesson is\",\"start_time_human\":\"Monday at 6:15pm\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1799,
+     8122,
+     3768,
+     8122,
+     2540,
+     301,
+     612,
+     327,
+     1714,
+     300,
+     2175,
+     290,
+     359,
+     301,
+     1011,
+     8122,
+     692,
+     8122,
+     1036,
+     300,
+     8140,
+     5411,
+     556,
+     1228,
+     3661,
+     2166,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 5.846082698553801,
+    "decode_ms_min": 5.64174959436059,
+    "decode_cpu_ms": 5.357000000003609,
+    "forward_ms": 0.0,
+    "grammar_ms": 5.8244578540325165,
+    "expand_ms": 0.0,
+    "other_ms": 0.021624844521284103,
+    "prefill_ms": 77.21175020560622,
+    "prefill_cpu_ms": 47.32799999999315,
+    "build_ms": 0.0015837140381336212,
+    "decode_ms_reps": [
+     5.846,
+     5.717,
+     6.121,
+     5.642,
+     5.858
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0117",
+   "prompt_len": 656,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"create_calendar_event\",\"arguments\":{\"title\":\"Book signing\",\"start_time_human\":\"tomorrow at 7:15pm\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1799,
+     8122,
+     3768,
+     8122,
+     2540,
+     301,
+     612,
+     327,
+     1714,
+     300,
+     7589,
+     1660,
+     304,
+     301,
+     1011,
+     8122,
+     692,
+     8122,
+     1036,
+     300,
+     5267,
+     556,
+     1361,
+     3661,
+     2166,
+     847,
+     11
+    ],
+    "forwards": 10,
+    "positions": 28,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 559.7322499379516,
+    "decode_ms_min": 555.9759167954326,
+    "decode_cpu_ms": 460.38599999998553,
+    "forward_ms": 558.1744997762144,
+    "grammar_ms": 1.2396243400871754,
+    "expand_ms": 0.0,
+    "other_ms": 0.43504172936081886,
+    "prefill_ms": 131.13266602158546,
+    "prefill_cpu_ms": 92.08900000000142,
+    "build_ms": 7.8792087733745575,
+    "decode_ms_reps": [
+     569.906,
+     557.227,
+     559.732,
+     555.976,
+     593.461
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 36.12974712486309
+     },
+     "t2/wall_p10": {
+      "ms": 20.981477349397586
+     },
+     "t4native/wall": {
+      "ms": 69.85214823384447
+     }
+    },
+    "chunks": [
+     3,
+     2,
+     8,
+     1,
+     2,
+     7,
+     1,
+     1,
+     1,
+     2
+    ],
+    "forced": 22,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"create_calendar_event\",\"arguments\":{\"title\":\"signing happens\",\"start_time_human\":\"tomorrow at 7:15pm\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1799,
+     8122,
+     3768,
+     8122,
+     2540,
+     301,
+     612,
+     327,
+     1714,
+     300,
+     8100,
+     826,
+     304,
+     5140,
+     301,
+     1011,
+     8122,
+     692,
+     8122,
+     1036,
+     300,
+     5267,
+     556,
+     1361,
+     3661,
+     2166,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 7.128666620701551,
+    "decode_ms_min": 7.068542297929525,
+    "decode_cpu_ms": 6.662000000005719,
+    "forward_ms": 0.0,
+    "grammar_ms": 7.105541415512562,
+    "expand_ms": 0.0,
+    "other_ms": 0.02312520518898964,
+    "prefill_ms": 76.93287497386336,
+    "prefill_cpu_ms": 47.341000000002964,
+    "build_ms": 0.0014579854905605316,
+    "decode_ms_reps": [
+     7.069,
+     7.295,
+     7.371,
+     7.107,
+     7.129
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0121",
+   "prompt_len": 659,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"add_task\",\"arguments\":{\"title\":\"patch the bike tire\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1656,
+     8122,
+     8094,
+     2150,
+     301,
+     612,
+     327,
+     1714,
+     300,
+     8108,
+     894,
+     309,
+     7611,
+     286,
+     765,
+     847,
+     11
+    ],
+    "forwards": 6,
+    "positions": 18,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 335.76170774176717,
+    "decode_ms_min": 333.3734576590359,
+    "decode_cpu_ms": 275.55300000000216,
+    "forward_ms": 334.6816683188081,
+    "grammar_ms": 0.8035805076360703,
+    "expand_ms": 0.0,
+    "other_ms": 0.28116442263126373,
+    "prefill_ms": 129.08458290621638,
+    "prefill_cpu_ms": 89.92600000001971,
+    "build_ms": 7.573083974421024,
+    "decode_ms_reps": [
+     373.06,
+     335.762,
+     335.514,
+     333.373,
+     337.456
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 22.69971077491785
+     },
+     "t2/wall_p10": {
+      "ms": 13.086596159638557
+     },
+     "t4native/wall": {
+      "ms": 42.87868394030667
+     }
+    },
+    "chunks": [
+     3,
+     9,
+     2,
+     1,
+     1,
+     2
+    ],
+    "forced": 16,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"add_task\",\"arguments\":{\"title\":\"patch the bike tire\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1656,
+     8122,
+     8094,
+     2150,
+     301,
+     612,
+     327,
+     1714,
+     300,
+     8108,
+     894,
+     309,
+     7611,
+     286,
+     765,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 7.0181661285459995,
+    "decode_ms_min": 6.706083193421364,
+    "decode_cpu_ms": 6.530999999995402,
+    "forward_ms": 0.0,
+    "grammar_ms": 6.99616689234972,
+    "expand_ms": 0.0,
+    "other_ms": 0.021999236196279526,
+    "prefill_ms": 77.63666706159711,
+    "prefill_cpu_ms": 47.76299999998912,
+    "build_ms": 0.001584179699420929,
+    "decode_ms_reps": [
+     7.113,
+     6.706,
+     7.018,
+     7.021,
+     6.821
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0126",
+   "prompt_len": 659,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"tire pressure is 35 psi all around\",\"title\":\"Camper\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1799,
+     8122,
+     2870,
+     301,
+     612,
+     327,
+     1037,
+     300,
+     3082,
+     3885,
+     359,
+     796,
+     8150,
+     319,
+     8100,
+     8097,
+     669,
+     1894,
+     301,
+     1714,
+     300,
+     8136,
+     430,
+     433,
+     847,
+     11
+    ],
+    "forwards": 12,
+    "positions": 27,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 666.7981254868209,
+    "decode_ms_min": 661.1561668105423,
+    "decode_cpu_ms": 547.6309999999955,
+    "forward_ms": 664.9742922745645,
+    "grammar_ms": 1.38083565980196,
+    "expand_ms": 0.0,
+    "other_ms": 0.4332102835178375,
+    "prefill_ms": 128.68933286517859,
+    "prefill_cpu_ms": 88.84299999999712,
+    "build_ms": 7.5655002146959305,
+    "decode_ms_reps": [
+     691.069,
+     676.548,
+     663.725,
+     661.156,
+     666.798
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 36.1322965498357
+     },
+     "t2/wall_p10": {
+      "ms": 21.219784819277113
+     },
+     "t4native/wall": {
+      "ms": 75.75641788061337
+     }
+    },
+    "chunks": [
+     3,
+     2,
+     6,
+     1,
+     1,
+     1,
+     2,
+     3,
+     1,
+     1,
+     3,
+     3
+    ],
+    "forced": 19,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"tire pressure is 35 psi all\",\"title\":\"Camper\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1799,
+     8122,
+     2870,
+     301,
+     612,
+     327,
+     1037,
+     300,
+     3082,
+     3885,
+     359,
+     796,
+     8150,
+     319,
+     8100,
+     8097,
+     669,
+     301,
+     1714,
+     300,
+     8136,
+     430,
+     433,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 7.375167217105627,
+    "decode_ms_min": 7.221375126391649,
+    "decode_cpu_ms": 6.850000000000023,
+    "forward_ms": 0.0,
+    "grammar_ms": 7.349375169724226,
+    "expand_ms": 0.0,
+    "other_ms": 0.023417174816131592,
+    "prefill_ms": 77.31024967506528,
+    "prefill_cpu_ms": 47.56299999999669,
+    "build_ms": 0.0014170072972774506,
+    "decode_ms_reps": [
+     7.3,
+     7.42,
+     7.375,
+     7.449,
+     7.221
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0131",
+   "prompt_len": 648,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"rotate the mattress\",\"date_time_human\":\"remind me to rotate the mattress\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1799,
+     8122,
+     2606,
+     301,
+     612,
+     327,
+     1491,
+     300,
+     6773,
+     408,
+     309,
+     325,
+     2718,
+     739,
+     301,
+     683,
+     8122,
+     692,
+     8122,
+     1036,
+     300,
+     8086,
+     409,
+     326,
+     7520,
+     408,
+     309,
+     325,
+     2718,
+     739,
+     847,
+     11
+    ],
+    "forwards": 12,
+    "positions": 33,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 670.3805010765791,
+    "decode_ms_min": 665.0109998881817,
+    "decode_cpu_ms": 551.8900000000002,
+    "forward_ms": 668.4224181808531,
+    "grammar_ms": 1.309501938521862,
+    "expand_ms": 0.0,
+    "other_ms": 0.5114995874464512,
+    "prefill_ms": 131.53670821338892,
+    "prefill_cpu_ms": 92.23799999999471,
+    "build_ms": 1.799707766622305,
+    "decode_ms_reps": [
+     700.113,
+     684.676,
+     665.011,
+     670.381,
+     667.895
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 42.826171549835706
+     },
+     "t2/wall_p10": {
+      "ms": 25.071902319277104
+     },
+     "t4native/wall": {
+      "ms": 82.59394288061337
+     }
+    },
+    "chunks": [
+     3,
+     2,
+     6,
+     2,
+     1,
+     10,
+     1,
+     1,
+     1,
+     2,
+     1,
+     3
+    ],
+    "forced": 25,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 4.568540956825018,
+    "decode_ms_min": 4.436375107616186,
+    "decode_cpu_ms": 4.058000000000561,
+    "forward_ms": 0.0,
+    "grammar_ms": 4.54745814204216,
+    "expand_ms": 0.0,
+    "other_ms": 0.022165942937135696,
+    "prefill_ms": 77.12941709905863,
+    "prefill_cpu_ms": 47.69799999999691,
+    "build_ms": 0.0015832483768463135,
+    "decode_ms_reps": [
+     4.761,
+     4.546,
+     4.826,
+     4.436,
+     4.569
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0135",
+   "prompt_len": 656,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"what for later\",\"date_time_human\":\"tomorrow at 8am\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1799,
+     8122,
+     2606,
+     301,
+     612,
+     327,
+     1491,
+     300,
+     7942,
+     394,
+     2899,
+     301,
+     683,
+     8122,
+     692,
+     8122,
+     1036,
+     300,
+     5267,
+     556,
+     1162,
+     430,
+     847,
+     11
+    ],
+    "forwards": 9,
+    "positions": 25,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 508.6091668345034,
+    "decode_ms_min": 498.49604209885,
+    "decode_cpu_ms": 417.7349999999933,
+    "forward_ms": 507.2104185819626,
+    "grammar_ms": 1.066539902240038,
+    "expand_ms": 0.0,
+    "other_ms": 0.4061702638864517,
+    "prefill_ms": 131.95745833218098,
+    "prefill_cpu_ms": 93.55399999999747,
+    "build_ms": 8.567165583372116,
+    "decode_ms_reps": [
+     513.167,
+     510.071,
+     498.496,
+     503.909,
+     508.609
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 32.69865991237678
+     },
+     "t2/wall_p10": {
+      "ms": 19.122583614457827
+     },
+     "t4native/wall": {
+      "ms": 62.94541966046002
+     }
+    },
+    "chunks": [
+     3,
+     2,
+     6,
+     1,
+     1,
+     8,
+     1,
+     1,
+     2
+    ],
+    "forced": 20,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"create_reminder\",\"arguments\":{\"message\":\"I'll tell you what\",\"date_time_human\":\"tomorrow at 8am\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1799,
+     8122,
+     2606,
+     301,
+     612,
+     327,
+     1491,
+     300,
+     8130,
+     8121,
+     760,
+     3315,
+     428,
+     963,
+     301,
+     683,
+     8122,
+     692,
+     8122,
+     1036,
+     300,
+     5267,
+     556,
+     1162,
+     430,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 7.348666898906231,
+    "decode_ms_min": 7.02595803886652,
+    "decode_cpu_ms": 6.8349999999952615,
+    "forward_ms": 0.0,
+    "grammar_ms": 7.326750084757805,
+    "expand_ms": 0.0,
+    "other_ms": 0.02420833334326744,
+    "prefill_ms": 76.95324998348951,
+    "prefill_cpu_ms": 47.341000000002964,
+    "build_ms": 0.0012917444109916687,
+    "decode_ms_reps": [
+     7.373,
+     7.263,
+     7.398,
+     7.026,
+     7.349
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0140",
+   "prompt_len": 647,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"my latest note\",\"title\":\"my latest\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1799,
+     8122,
+     2870,
+     301,
+     612,
+     327,
+     1037,
+     300,
+     3084,
+     5591,
+     1878,
+     301,
+     1714,
+     300,
+     3084,
+     5591,
+     847,
+     11
+    ],
+    "forwards": 9,
+    "positions": 19,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 504.7940011136234,
+    "decode_ms_min": 500.9943749755621,
+    "decode_cpu_ms": 414.1529999999847,
+    "forward_ms": 503.4530437551439,
+    "grammar_ms": 0.992918387055397,
+    "expand_ms": 0.0,
+    "other_ms": 0.29716361314058304,
+    "prefill_ms": 130.97595889121294,
+    "prefill_cpu_ms": 91.99300000001642,
+    "build_ms": 1.7448333092033863,
+    "decode_ms_reps": [
+     524.776,
+     501.48,
+     504.794,
+     517.227,
+     500.994
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 26.584909912376776
+     },
+     "t2/wall_p10": {
+      "ms": 16.038798614457832
+     },
+     "t4native/wall": {
+      "ms": 55.85536966046003
+     }
+    },
+    "chunks": [
+     3,
+     2,
+     6,
+     1,
+     1,
+     1,
+     3,
+     1,
+     1
+    ],
+    "forced": 14,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"create_note\",\"arguments\":{\"text\":\"my latest note into Spanish\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1799,
+     8122,
+     2870,
+     301,
+     612,
+     327,
+     1037,
+     300,
+     3084,
+     5591,
+     1878,
+     1091,
+     2144,
+     6202,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 4.8725418746471405,
+    "decode_ms_min": 4.6320422552526,
+    "decode_cpu_ms": 4.299000000003161,
+    "forward_ms": 0.0,
+    "grammar_ms": 4.8507507890462875,
+    "expand_ms": 0.0,
+    "other_ms": 0.021084677428007126,
+    "prefill_ms": 77.08091707900167,
+    "prefill_cpu_ms": 47.570999999990704,
+    "build_ms": 0.0014170072972774506,
+    "decode_ms_reps": [
+     5.083,
+     4.855,
+     4.873,
+     4.632,
+     4.873
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0145",
+   "prompt_len": 655,
+   "car_copy_range": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 0.533833634108305,
+    "decode_ms_min": 0.44504227116703987,
+    "decode_cpu_ms": 0.3470000000049822,
+    "forward_ms": 0.27691666036844254,
+    "grammar_ms": 0.10537542402744293,
+    "expand_ms": 0.0,
+    "other_ms": 0.09025074541568756,
+    "prefill_ms": 122.91816668584943,
+    "prefill_cpu_ms": 82.48199999999883,
+    "build_ms": 5.837833974510431,
+    "decode_ms_reps": [
+     0.87,
+     0.534,
+     0.842,
+     0.445,
+     0.46
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0
+     },
+     "t4native/wall": {
+      "ms": 0
+     }
+    },
+    "chunks": [],
+    "forced": 4,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 6.0559166595339775,
+    "decode_ms_min": 5.607458297163248,
+    "decode_cpu_ms": 5.523999999994089,
+    "forward_ms": 0.0,
+    "grammar_ms": 6.03062566369772,
+    "expand_ms": 0.0,
+    "other_ms": 0.020709354430437088,
+    "prefill_ms": 72.78912467882037,
+    "prefill_cpu_ms": 41.99599999999748,
+    "build_ms": 0.0013327226042747498,
+    "decode_ms_reps": [
+     6.117,
+     6.023,
+     6.056,
+     5.607,
+     6.086
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0150",
+   "prompt_len": 439,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":75}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     722,
+     8122,
+     2345,
+     301,
+     612,
+     327,
+     2180,
+     288,
+     4320,
+     572,
+     11
+    ],
+    "forwards": 5,
+    "positions": 12,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 282.7150821685791,
+    "decode_ms_min": 279.61104083806276,
+    "decode_cpu_ms": 233.99700000000223,
+    "forward_ms": 281.75649838522077,
+    "grammar_ms": 0.7432093843817711,
+    "expand_ms": 0.0,
+    "other_ms": 0.21591642871499062,
+    "prefill_ms": 123.92699997872114,
+    "prefill_cpu_ms": 91.48099999998749,
+    "build_ms": 4.695917014032602,
+    "decode_ms_reps": [
+     302.692,
+     280.745,
+     279.611,
+     282.856,
+     282.715
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 15.921686062431544
+     },
+     "t2/wall_p10": {
+      "ms": 9.301643674698795
+     },
+     "t4native/wall": {
+      "ms": 32.55319286692223
+     }
+    },
+    "chunks": [
+     3,
+     2,
+     5,
+     1,
+     1
+    ],
+    "forced": 11,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 4.847875330597162,
+    "decode_ms_min": 4.669167101383209,
+    "decode_cpu_ms": 4.347000000009871,
+    "forward_ms": 0.0,
+    "grammar_ms": 4.824418108910322,
+    "expand_ms": 0.0,
+    "other_ms": 0.023457221686840057,
+    "prefill_ms": 70.64537517726421,
+    "prefill_cpu_ms": 47.35300000000109,
+    "build_ms": 0.0014170072972774506,
+    "decode_ms_reps": [
+     4.957,
+     4.669,
+     4.933,
+     4.828,
+     4.848
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0154",
+   "prompt_len": 443,
+   "car_copy_range": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 0.916376244276762,
+    "decode_ms_min": 0.8370834402740002,
+    "decode_cpu_ms": 0.354999999998995,
+    "forward_ms": 0.6668330170214176,
+    "grammar_ms": 0.11245859786868095,
+    "expand_ms": 0.0,
+    "other_ms": 0.09862519800662994,
+    "prefill_ms": 114.17629150673747,
+    "prefill_cpu_ms": 80.18300000000522,
+    "build_ms": 7.968416903167963,
+    "decode_ms_reps": [
+     0.974,
+     0.859,
+     0.973,
+     0.916,
+     0.837
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0
+     },
+     "t4native/wall": {
+      "ms": 0
+     }
+    },
+    "chunks": [],
+    "forced": 4,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 6.017457693815231,
+    "decode_ms_min": 5.798291880637407,
+    "decode_cpu_ms": 5.514000000005126,
+    "forward_ms": 0.0,
+    "grammar_ms": 5.9973327443003654,
+    "expand_ms": 0.0,
+    "other_ms": 0.019792933017015457,
+    "prefill_ms": 65.00958278775215,
+    "prefill_cpu_ms": 41.0839999999979,
+    "build_ms": 0.0012498348951339722,
+    "decode_ms_reps": [
+     6.089,
+     5.919,
+     6.017,
+     6.081,
+     5.798
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0159",
+   "prompt_len": 440,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"control_coffee_maker\",\"arguments\":{\"action\":\"brew\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     2934,
+     8122,
+     6535,
+     8122,
+     8107,
+     1526,
+     301,
+     612,
+     327,
+     947,
+     300,
+     1800,
+     8118,
+     847,
+     11
+    ],
+    "forwards": 3,
+    "positions": 16,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      11
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 175.66250078380108,
+    "decode_ms_min": 173.97224996238947,
+    "decode_cpu_ms": 145.14400000001615,
+    "forward_ms": 174.92474988102913,
+    "grammar_ms": 0.4743281751871109,
+    "expand_ms": 0.0,
+    "other_ms": 0.2750069834291935,
+    "prefill_ms": 125.16900012269616,
+    "prefill_cpu_ms": 93.10899999999833,
+    "build_ms": 6.556415930390358,
+    "decode_ms_reps": [
+     205.155,
+     175.663,
+     177.755,
+     173.972,
+     174.145
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 18.656199137458927
+     },
+     "t2/wall_p10": {
+      "ms": 10.44983745481928
+     },
+     "t4native/wall": {
+      "ms": 29.12831072015334
+     }
+    },
+    "chunks": [
+     3,
+     11,
+     2
+    ],
+    "forced": 17,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"control_coffee_maker\",\"arguments\":{\"action\":\"brew\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     2934,
+     8122,
+     6535,
+     8122,
+     8107,
+     1526,
+     301,
+     612,
+     327,
+     947,
+     300,
+     1800,
+     8118,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 6.060874555259943,
+    "decode_ms_min": 5.875667091459036,
+    "decode_cpu_ms": 5.486000000004765,
+    "forward_ms": 0.0,
+    "grammar_ms": 6.039791274815798,
+    "expand_ms": 0.0,
+    "other_ms": 0.021416693925857544,
+    "prefill_ms": 70.59637503698468,
+    "prefill_cpu_ms": 47.422999999994886,
+    "build_ms": 0.0012917444109916687,
+    "decode_ms_reps": [
+     5.876,
+     6.154,
+     6.061,
+     6.245,
+     5.963
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0164",
+   "prompt_len": 437,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"start_dishwasher\",\"arguments\":{\"cycle\":\"eco\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1011,
+     8122,
+     8102,
+     979,
+     5480,
+     301,
+     612,
+     327,
+     4688,
+     300,
+     7812,
+     847,
+     11
+    ],
+    "forwards": 4,
+    "positions": 14,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 226.2332090176642,
+    "decode_ms_min": 225.8998746983707,
+    "decode_cpu_ms": 185.7180000000085,
+    "forward_ms": 225.45083379372954,
+    "grammar_ms": 0.5257497541606426,
+    "expand_ms": 0.0,
+    "other_ms": 0.28866715729236603,
+    "prefill_ms": 124.23537531867623,
+    "prefill_cpu_ms": 92.13100000000907,
+    "build_ms": 4.535958636552095,
+    "decode_ms_reps": [
+     250.787,
+     226.233,
+     226.007,
+     225.9,
+     248.503
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 17.486223849945233
+     },
+     "t2/wall_p10": {
+      "ms": 9.903579939759037
+     },
+     "t4native/wall": {
+      "ms": 31.497601793537783
+     }
+    },
+    "chunks": [
+     3,
+     7,
+     3,
+     1
+    ],
+    "forced": 14,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"start_dishwasher\",\"arguments\":{\"cycle\":\"eco\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1011,
+     8122,
+     8102,
+     979,
+     5480,
+     301,
+     612,
+     327,
+     4688,
+     300,
+     7812,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 5.490791983902454,
+    "decode_ms_min": 5.035167094320059,
+    "decode_cpu_ms": 5.048000000002162,
+    "forward_ms": 0.0,
+    "grammar_ms": 5.465959198772907,
+    "expand_ms": 0.0,
+    "other_ms": 0.02483278512954712,
+    "prefill_ms": 71.60220807418227,
+    "prefill_cpu_ms": 48.56500000001063,
+    "build_ms": 0.001458916813135147,
+    "decode_ms_reps": [
+     5.777,
+     5.491,
+     5.621,
+     5.035,
+     5.478
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0168",
+   "prompt_len": 437,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"get_appliance_status\",\"arguments\":{\"appliance\":\"oven\"}},{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"plantains\",\"minutes\":11}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     676,
+     8122,
+     6270,
+     4698,
+     8122,
+     1836,
+     301,
+     612,
+     327,
+     6270,
+     4698,
+     300,
+     2345,
+     1968,
+     379,
+     300,
+     722,
+     8122,
+     4101,
+     8122,
+     2173,
+     301,
+     612,
+     327,
+     2247,
+     300,
+     4927,
+     5720,
+     301,
+     1024,
+     288,
+     2730,
+     572,
+     11
+    ],
+    "forwards": 10,
+    "positions": 35,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      12
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 588.3740829303861,
+    "decode_ms_min": 584.7691670060158,
+    "decode_cpu_ms": 466.2129999999962,
+    "forward_ms": 586.3358327187598,
+    "grammar_ms": 1.5432392247021198,
+    "expand_ms": 0.0,
+    "other_ms": 0.5624103359878063,
+    "prefill_ms": 126.90441589802504,
+    "prefill_cpu_ms": 90.76000000001727,
+    "build_ms": 4.741165786981583,
+    "decode_ms_reps": [
+     610.229,
+     587.868,
+     584.769,
+     588.374,
+     614.103
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 43.33187212486308
+     },
+     "t2/wall_p10": {
+      "ms": 24.91699234939759
+     },
+     "t4native/wall": {
+      "ms": 76.98921073384446
+     }
+    },
+    "chunks": [
+     3,
+     12,
+     1,
+     3,
+     2,
+     8,
+     2,
+     2,
+     1,
+     1
+    ],
+    "forced": 29,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"the hot oil\",\"minutes\":11}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     722,
+     8122,
+     4101,
+     8122,
+     2173,
+     301,
+     612,
+     327,
+     2247,
+     300,
+     1666,
+     3068,
+     3607,
+     301,
+     1024,
+     288,
+     2730,
+     572,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 5.178291816264391,
+    "decode_ms_min": 5.137916188687086,
+    "decode_cpu_ms": 4.702000000008866,
+    "forward_ms": 0.0,
+    "grammar_ms": 5.155125167220831,
+    "expand_ms": 0.0,
+    "other_ms": 0.024292152374982834,
+    "prefill_ms": 72.20741687342525,
+    "prefill_cpu_ms": 47.751000000005206,
+    "build_ms": 0.001416075974702835,
+    "decode_ms_reps": [
+     5.808,
+     5.174,
+     5.178,
+     5.138,
+     5.514
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0173",
+   "prompt_len": 439,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"oxtail\",\"minutes\":33}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     722,
+     8122,
+     4101,
+     8122,
+     2173,
+     301,
+     612,
+     327,
+     2247,
+     300,
+     8099,
+     585,
+     689,
+     301,
+     1024,
+     4039,
+     8154,
+     572,
+     11
+    ],
+    "forwards": 7,
+    "positions": 20,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 428.982624784112,
+    "decode_ms_min": 391.7945409193635,
+    "decode_cpu_ms": 348.57499999999675,
+    "forward_ms": 427.0649990066886,
+    "grammar_ms": 1.3297921977937222,
+    "expand_ms": 0.0,
+    "other_ms": 0.38966722786426544,
+    "prefill_ms": 130.4011670872569,
+    "prefill_cpu_ms": 95.26300000001697,
+    "build_ms": 5.595708731561899,
+    "decode_ms_reps": [
+     432.623,
+     410.987,
+     484.648,
+     428.983,
+     391.795
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 25.20623548740416
+     },
+     "t2/wall_p10": {
+      "ms": 14.378971144578315
+     },
+     "t4native/wall": {
+      "ms": 49.05436251369113
+     }
+    },
+    "chunks": [
+     3,
+     2,
+     8,
+     3,
+     2,
+     1,
+     1
+    ],
+    "forced": 17,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"the oxtail needs three hours\",\"minutes\":3}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     722,
+     8122,
+     4101,
+     8122,
+     2173,
+     301,
+     612,
+     327,
+     2247,
+     300,
+     1666,
+     306,
+     585,
+     689,
+     2322,
+     2199,
+     2299,
+     301,
+     1024,
+     4039,
+     572,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 5.880624987185001,
+    "decode_ms_min": 5.185083951801062,
+    "decode_cpu_ms": 5.4239999999907695,
+    "forward_ms": 0.0,
+    "grammar_ms": 5.843251012265682,
+    "expand_ms": 0.0,
+    "other_ms": 0.04400033503770828,
+    "prefill_ms": 70.51029102876782,
+    "prefill_cpu_ms": 47.430000000005634,
+    "build_ms": 0.001375097781419754,
+    "decode_ms_reps": [
+     5.87,
+     6.03,
+     5.881,
+     6.129,
+     5.185
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0178",
+   "prompt_len": 440,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":205}},{\"name\":\"control_coffee_maker\",\"arguments\":{\"action\":\"brew\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     722,
+     8122,
+     2345,
+     301,
+     612,
+     327,
+     2180,
+     288,
+     1982,
+     8150,
+     543,
+     379,
+     300,
+     2934,
+     8122,
+     6535,
+     8122,
+     8107,
+     1526,
+     301,
+     612,
+     327,
+     947,
+     300,
+     1800,
+     8118,
+     847,
+     11
+    ],
+    "forwards": 8,
+    "positions": 27,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      11
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 457.330625038594,
+    "decode_ms_min": 444.9191656894982,
+    "decode_cpu_ms": 377.9299999999921,
+    "forward_ms": 455.4155017249286,
+    "grammar_ms": 1.2810858897864819,
+    "expand_ms": 0.0,
+    "other_ms": 0.41342247277498245,
+    "prefill_ms": 124.58983296528459,
+    "prefill_cpu_ms": 92.23700000001145,
+    "build_ms": 6.813958752900362,
+    "decode_ms_reps": [
+     465.974,
+     444.919,
+     457.331,
+     473.696,
+     449.151
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 34.24088519989047
+     },
+     "t2/wall_p10": {
+      "ms": 19.896101129518073
+     },
+     "t4native/wall": {
+      "ms": 60.995903587075574
+     }
+    },
+    "chunks": [
+     3,
+     2,
+     5,
+     1,
+     1,
+     1,
+     3,
+     11
+    ],
+    "forced": 25,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"set_oven\",\"arguments\":{\"temperature\":205}},{\"name\":\"control_coffee_maker\",\"arguments\":{\"action\":\"brew\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     722,
+     8122,
+     2345,
+     301,
+     612,
+     327,
+     2180,
+     288,
+     1982,
+     8150,
+     543,
+     379,
+     300,
+     2934,
+     8122,
+     6535,
+     8122,
+     8107,
+     1526,
+     301,
+     612,
+     327,
+     947,
+     300,
+     1800,
+     8118,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 6.17529172450304,
+    "decode_ms_min": 5.743665620684624,
+    "decode_cpu_ms": 5.666000000005056,
+    "forward_ms": 0.0,
+    "grammar_ms": 6.1539169400930405,
+    "expand_ms": 0.0,
+    "other_ms": 0.021791085600852966,
+    "prefill_ms": 70.76154183596373,
+    "prefill_cpu_ms": 47.70200000000102,
+    "build_ms": 0.0012079253792762756,
+    "decode_ms_reps": [
+     5.744,
+     6.162,
+     6.41,
+     6.175,
+     6.221
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0182",
+   "prompt_len": 434,
+   "car_copy_range": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 0.8417489007115364,
+    "decode_ms_min": 0.44237496331334114,
+    "decode_cpu_ms": 0.3519999999923584,
+    "forward_ms": 0.6460421718657017,
+    "grammar_ms": 0.12008519843220711,
+    "expand_ms": 0.0,
+    "other_ms": 0.08595827966928482,
+    "prefill_ms": 116.43933271989226,
+    "prefill_cpu_ms": 83.0270000000013,
+    "build_ms": 2.1605421788990498,
+    "decode_ms_reps": [
+     0.842,
+     0.531,
+     0.922,
+     0.442,
+     0.847
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0
+     },
+     "t4native/wall": {
+      "ms": 0
+     }
+    },
+    "chunks": [],
+    "forced": 4,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 3.925375174731016,
+    "decode_ms_min": 3.73008381575346,
+    "decode_cpu_ms": 3.4370000000052414,
+    "forward_ms": 0.0,
+    "grammar_ms": 3.9043338038027287,
+    "expand_ms": 0.0,
+    "other_ms": 0.021041370928287506,
+    "prefill_ms": 65.977125428617,
+    "prefill_cpu_ms": 42.33100000000434,
+    "build_ms": 0.0015832483768463135,
+    "decode_ms_reps": [
+     4.087,
+     3.925,
+     4.015,
+     3.73,
+     3.898
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0187",
+   "prompt_len": 434,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"flour\",\"minutes\":200}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     722,
+     8122,
+     4101,
+     8122,
+     2173,
+     301,
+     612,
+     327,
+     2247,
+     300,
+     1350,
+     588,
+     301,
+     1024,
+     4004,
+     531,
+     572,
+     11
+    ],
+    "forwards": 7,
+    "positions": 19,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 390.28595807030797,
+    "decode_ms_min": 386.4427078515291,
+    "decode_cpu_ms": 320.0029999999856,
+    "forward_ms": 388.9891658909619,
+    "grammar_ms": 0.9777541272342205,
+    "expand_ms": 0.0,
+    "other_ms": 0.3047063946723938,
+    "prefill_ms": 118.88683307915926,
+    "prefill_cpu_ms": 85.77600000000984,
+    "build_ms": 2.8327503241598606,
+    "decode_ms_reps": [
+     405.695,
+     390.286,
+     395.651,
+     388.289,
+     386.443
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 23.90198548740416
+     },
+     "t2/wall_p10": {
+      "ms": 13.642386144578316
+     },
+     "t4native/wall": {
+      "ms": 47.605562513691126
+     }
+    },
+    "chunks": [
+     3,
+     2,
+     8,
+     2,
+     2,
+     1,
+     1
+    ],
+    "forced": 16,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"set_cooking_timer\",\"arguments\":{\"label\":\"grams of flour\",\"minutes\":200}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     722,
+     8122,
+     4101,
+     8122,
+     2173,
+     301,
+     612,
+     327,
+     2247,
+     300,
+     6016,
+     338,
+     1108,
+     588,
+     301,
+     1024,
+     4004,
+     531,
+     572,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 4.748666193336248,
+    "decode_ms_min": 4.471042193472385,
+    "decode_cpu_ms": 4.234000000010951,
+    "forward_ms": 0.0,
+    "grammar_ms": 4.724498838186264,
+    "expand_ms": 0.0,
+    "other_ms": 0.02245791256427765,
+    "prefill_ms": 70.84212498739362,
+    "prefill_cpu_ms": 47.813999999988255,
+    "build_ms": 0.0015418045222759247,
+    "decode_ms_reps": [
+     4.821,
+     4.471,
+     4.782,
+     4.492,
+     4.749
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0192",
+   "prompt_len": 439,
+   "car_copy_range": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 0.8574589155614376,
+    "decode_ms_min": 0.42912503704428673,
+    "decode_cpu_ms": 0.3519999999923584,
+    "forward_ms": 0.6659999489784241,
+    "grammar_ms": 0.10937545448541641,
+    "expand_ms": 0.0,
+    "other_ms": 0.09033316746354103,
+    "prefill_ms": 117.83641716465354,
+    "prefill_cpu_ms": 83.75100000000657,
+    "build_ms": 6.455666851252317,
+    "decode_ms_reps": [
+     0.903,
+     0.446,
+     0.429,
+     0.857,
+     0.912
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0
+     },
+     "t4native/wall": {
+      "ms": 0
+     }
+    },
+    "chunks": [],
+    "forced": 4,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 5.415165796875954,
+    "decode_ms_min": 5.323042161762714,
+    "decode_cpu_ms": 4.872000000005983,
+    "forward_ms": 0.0,
+    "grammar_ms": 5.370374768972397,
+    "expand_ms": 0.0,
+    "other_ms": 0.02050073817372322,
+    "prefill_ms": 65.15091704204679,
+    "prefill_cpu_ms": 41.20199999999841,
+    "build_ms": 0.0016246922314167023,
+    "decode_ms_reps": [
+     5.512,
+     5.415,
+     5.352,
+     5.442,
+     5.323
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0196",
+   "prompt_len": 444,
+   "car_copy_range": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 0.8341670036315918,
+    "decode_ms_min": 0.4288330674171448,
+    "decode_cpu_ms": 0.3249999999894726,
+    "forward_ms": 0.6516249850392342,
+    "grammar_ms": 0.10012229904532433,
+    "expand_ms": 0.0,
+    "other_ms": 0.0785444863140583,
+    "prefill_ms": 115.5538740567863,
+    "prefill_cpu_ms": 81.28499999999406,
+    "build_ms": 9.467792231589556,
+    "decode_ms_reps": [
+     0.879,
+     0.834,
+     0.429,
+     0.43,
+     0.856
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0
+     },
+     "t4native/wall": {
+      "ms": 0
+     }
+    },
+    "chunks": [],
+    "forced": 4,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 6.567750126123428,
+    "decode_ms_min": 6.304458249360323,
+    "decode_cpu_ms": 5.985999999992941,
+    "forward_ms": 0.0,
+    "grammar_ms": 6.550583988428116,
+    "expand_ms": 0.0,
+    "other_ms": 0.019084196537733078,
+    "prefill_ms": 65.79608330503106,
+    "prefill_cpu_ms": 41.83600000000354,
+    "build_ms": 0.0014579854905605316,
+    "decode_ms_reps": [
+     6.405,
+     6.726,
+     6.616,
+     6.568,
+     6.304
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0201",
+   "prompt_len": 467,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"I'll take the van\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     3115,
+     8122,
+     630,
+     8122,
+     1518,
+     301,
+     612,
+     327,
+     1518,
+     8122,
+     2030,
+     300,
+     3653,
+     8099,
+     301,
+     1037,
+     300,
+     8130,
+     8121,
+     760,
+     1586,
+     309,
+     367,
+     847,
+     11
+    ],
+    "forwards": 9,
+    "positions": 26,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      12
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 496.4198744855821,
+    "decode_ms_min": 492.26449988782406,
+    "decode_cpu_ms": 408.6549999999818,
+    "forward_ms": 495.03912683576345,
+    "grammar_ms": 1.036207191646099,
+    "expand_ms": 0.0,
+    "other_ms": 0.374416820704937,
+    "prefill_ms": 127.80416710302234,
+    "prefill_cpu_ms": 94.95500000002721,
+    "build_ms": 8.047999814152718,
+    "decode_ms_reps": [
+     515.145,
+     498.942,
+     493.933,
+     492.264,
+     496.42
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 35.34928491237678
+     },
+     "t2/wall_p10": {
+      "ms": 21.50946361445783
+     },
+     "t4native/wall": {
+      "ms": 64.09905716046003
+     }
+    },
+    "chunks": [
+     3,
+     12,
+     5,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "forced": 21,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"I'll take the van\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     3115,
+     8122,
+     630,
+     8122,
+     1518,
+     301,
+     612,
+     327,
+     1518,
+     8122,
+     2030,
+     300,
+     3653,
+     8099,
+     301,
+     1037,
+     300,
+     8130,
+     8121,
+     760,
+     1586,
+     309,
+     367,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 6.476958282291889,
+    "decode_ms_min": 6.333541125059128,
+    "decode_cpu_ms": 5.975000000006503,
+    "forward_ms": 0.0,
+    "grammar_ms": 6.454584188759327,
+    "expand_ms": 0.0,
+    "other_ms": 0.021583400666713715,
+    "prefill_ms": 71.15987502038479,
+    "prefill_cpu_ms": 47.3609999999951,
+    "build_ms": 0.0012498348951339722,
+    "decode_ms_reps": [
+     6.477,
+     6.334,
+     6.656,
+     6.427,
+     6.541
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0206",
+   "prompt_len": 465,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Dr. Patel\",\"text\":\"the reply for Dr. Patel\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     3115,
+     8122,
+     630,
+     8122,
+     1518,
+     301,
+     612,
+     327,
+     1518,
+     8122,
+     2030,
+     300,
+     7029,
+     8116,
+     7614,
+     318,
+     301,
+     1037,
+     300,
+     1666,
+     4021,
+     394,
+     4192,
+     8116,
+     7614,
+     318,
+     847,
+     11
+    ],
+    "forwards": 9,
+    "positions": 29,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      12
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 499.2451248690486,
+    "decode_ms_min": 496.6634172014892,
+    "decode_cpu_ms": 411.3660000000152,
+    "forward_ms": 497.83754255622625,
+    "grammar_ms": 1.037708017975092,
+    "expand_ms": 0.0,
+    "other_ms": 0.45871082693338394,
+    "prefill_ms": 126.48395821452141,
+    "prefill_cpu_ms": 93.97000000001299,
+    "build_ms": 5.110332742333412,
+    "decode_ms_reps": [
+     509.239,
+     497.208,
+     502.994,
+     499.245,
+     496.663
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 37.922534912376776
+     },
+     "t2/wall_p10": {
+      "ms": 22.610753614457828
+     },
+     "t4native/wall": {
+      "ms": 67.26248216046002
+     }
+    },
+    "chunks": [
+     3,
+     12,
+     7,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2
+    ],
+    "forced": 24,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Dr. Patel\",\"text\":\"read The rash is gone\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     3115,
+     8122,
+     630,
+     8122,
+     1518,
+     301,
+     612,
+     327,
+     1518,
+     8122,
+     2030,
+     300,
+     7029,
+     8116,
+     7614,
+     318,
+     301,
+     1037,
+     300,
+     1252,
+     644,
+     490,
+     1385,
+     359,
+     342,
+     578,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 5.42908301576972,
+    "decode_ms_min": 5.291332956403494,
+    "decode_cpu_ms": 4.920999999995956,
+    "forward_ms": 0.0,
+    "grammar_ms": 5.404375493526459,
+    "expand_ms": 0.0,
+    "other_ms": 0.024707522243261337,
+    "prefill_ms": 71.1907078512013,
+    "prefill_cpu_ms": 47.702999999984286,
+    "build_ms": 0.0012079253792762756,
+    "decode_ms_reps": [
+     5.934,
+     5.429,
+     5.291,
+     5.414,
+     5.474
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0210",
+   "prompt_len": 471,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"dismiss_notification\",\"arguments\":{\"notification_match\":\"Cactus Team\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     2090,
+     2912,
+     8122,
+     1518,
+     301,
+     612,
+     327,
+     1518,
+     8122,
+     2030,
+     300,
+     8136,
+     545,
+     349,
+     2903,
+     430,
+     847,
+     11
+    ],
+    "forwards": 3,
+    "positions": 19,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      11
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 174.90833392366767,
+    "decode_ms_min": 173.9525841549039,
+    "decode_cpu_ms": 143.30600000002391,
+    "forward_ms": 174.03633194044232,
+    "grammar_ms": 0.499082263559103,
+    "expand_ms": 0.0,
+    "other_ms": 0.3650002181529999,
+    "prefill_ms": 127.31224996969104,
+    "prefill_cpu_ms": 94.2229999999995,
+    "build_ms": 6.442250218242407,
+    "decode_ms_reps": [
+     189.04,
+     174.883,
+     175.001,
+     174.908,
+     173.953
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 22.38282413745893
+     },
+     "t2/wall_p10": {
+      "ms": 12.54596245481928
+     },
+     "t4native/wall": {
+      "ms": 33.26482322015334
+     }
+    },
+    "chunks": [
+     3,
+     11,
+     5
+    ],
+    "forced": 20,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Maya\",\"text\":\"buzz is about a meeting\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     3115,
+     8122,
+     630,
+     8122,
+     1518,
+     301,
+     612,
+     327,
+     1518,
+     8122,
+     2030,
+     300,
+     8140,
+     404,
+     8096,
+     301,
+     1037,
+     300,
+     8115,
+     7816,
+     359,
+     782,
+     296,
+     3157,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 5.992999766021967,
+    "decode_ms_min": 5.839833989739418,
+    "decode_cpu_ms": 5.4839999999956035,
+    "forward_ms": 0.0,
+    "grammar_ms": 5.97137538716197,
+    "expand_ms": 0.0,
+    "other_ms": 0.021709129214286804,
+    "prefill_ms": 71.72624999657273,
+    "prefill_cpu_ms": 47.70899999999756,
+    "build_ms": 0.0013327226042747498,
+    "decode_ms_reps": [
+     6.015,
+     5.968,
+     6.382,
+     5.84,
+     5.993
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0215",
+   "prompt_len": 467,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1011,
+     8122,
+     3116,
+     301,
+     612,
+     327,
+     3116,
+     8122,
+     350,
+     300,
+     7173,
+     847,
+     11
+    ],
+    "forwards": 3,
+    "positions": 14,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 171.13579204306006,
+    "decode_ms_min": 168.54574996978045,
+    "decode_cpu_ms": 140.49599999998463,
+    "forward_ms": 170.37216713652015,
+    "grammar_ms": 0.4443344660103321,
+    "expand_ms": 0.0,
+    "other_ms": 0.2632075920701027,
+    "prefill_ms": 127.40279082208872,
+    "prefill_cpu_ms": 94.56000000000131,
+    "build_ms": 4.402250051498413,
+    "decode_ms_reps": [
+     176.97,
+     168.546,
+     171.919,
+     169.289,
+     171.136
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 17.208511637458926
+     },
+     "t2/wall_p10": {
+      "ms": 9.914308704819279
+     },
+     "t4native/wall": {
+      "ms": 27.50177322015334
+     }
+    },
+    "chunks": [
+     3,
+     10,
+     1
+    ],
+    "forced": 15,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"a running workout\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     3115,
+     8122,
+     630,
+     8122,
+     1518,
+     301,
+     612,
+     327,
+     1518,
+     8122,
+     2030,
+     300,
+     3653,
+     8099,
+     301,
+     1037,
+     300,
+     8096,
+     4327,
+     3786,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 5.3979577496647835,
+    "decode_ms_min": 5.267458967864513,
+    "decode_cpu_ms": 4.8659999999927095,
+    "forward_ms": 0.0,
+    "grammar_ms": 5.371417384594679,
+    "expand_ms": 0.0,
+    "other_ms": 0.024957582354545593,
+    "prefill_ms": 71.98079116642475,
+    "prefill_cpu_ms": 48.12300000000391,
+    "build_ms": 0.0014579854905605316,
+    "decode_ms_reps": [
+     5.267,
+     5.992,
+     5.396,
+     5.398,
+     5.771
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0220",
+   "prompt_len": 463,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1011,
+     8122,
+     3116,
+     301,
+     612,
+     327,
+     3116,
+     8122,
+     350,
+     300,
+     7173,
+     847,
+     11
+    ],
+    "forwards": 3,
+    "positions": 14,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 170.83616787567735,
+    "decode_ms_min": 167.69533371552825,
+    "decode_cpu_ms": 140.49100000002568,
+    "forward_ms": 170.0241663493216,
+    "grammar_ms": 0.4530418664216995,
+    "expand_ms": 0.0,
+    "other_ms": 0.352456234395504,
+    "prefill_ms": 127.25345836952329,
+    "prefill_cpu_ms": 94.78099999998335,
+    "build_ms": 4.348624963313341,
+    "decode_ms_reps": [
+     176.041,
+     174.885,
+     170.836,
+     170.29,
+     167.695
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 17.208511637458926
+     },
+     "t2/wall_p10": {
+      "ms": 9.914308704819279
+     },
+     "t4native/wall": {
+      "ms": 27.50177322015334
+     }
+    },
+    "chunks": [
+     3,
+     10,
+     1
+    ],
+    "forced": 15,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"start_workout\",\"arguments\":{\"workout_type\":\"running\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1011,
+     8122,
+     3116,
+     301,
+     612,
+     327,
+     3116,
+     8122,
+     350,
+     300,
+     7173,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 5.260999780148268,
+    "decode_ms_min": 5.060374736785889,
+    "decode_cpu_ms": 4.674999999991769,
+    "forward_ms": 0.0,
+    "grammar_ms": 5.23995840921998,
+    "expand_ms": 0.0,
+    "other_ms": 0.021041370928287506,
+    "prefill_ms": 70.63912507146597,
+    "prefill_cpu_ms": 46.88200000001075,
+    "build_ms": 0.001291278749704361,
+    "decode_ms_reps": [
+     5.06,
+     5.658,
+     5.519,
+     5.156,
+     5.261
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0225",
+   "prompt_len": 467,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"find_my_phone\",\"arguments\":{}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     3448,
+     8122,
+     3084,
+     8122,
+     1783,
+     301,
+     612,
+     3071,
+     11
+    ],
+    "forwards": 2,
+    "positions": 10,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      7
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 118.49150015041232,
+    "decode_ms_min": 116.32466735318303,
+    "decode_cpu_ms": 96.77600000000552,
+    "forward_ms": 117.98779107630253,
+    "grammar_ms": 0.321162398904562,
+    "expand_ms": 0.0,
+    "other_ms": 0.20517082884907722,
+    "prefill_ms": 127.83950008451939,
+    "prefill_cpu_ms": 94.89199999998732,
+    "build_ms": 5.965125281363726,
+    "decode_ms_reps": [
+     120.88,
+     119.515,
+     118.492,
+     117.732,
+     116.325
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 11.893049424972617
+     },
+     "t2/wall_p10": {
+      "ms": 6.550497469879518
+     },
+     "t4native/wall": {
+      "ms": 19.39876964676889
+     }
+    },
+    "chunks": [
+     3,
+     7
+    ],
+    "forced": 12,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"find_my_phone\",\"arguments\":{}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     3448,
+     8122,
+     3084,
+     8122,
+     1783,
+     301,
+     612,
+     3071,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 5.306166131049395,
+    "decode_ms_min": 5.2520837634801865,
+    "decode_cpu_ms": 4.787000000021635,
+    "forward_ms": 0.0,
+    "grammar_ms": 5.276833660900593,
+    "expand_ms": 0.0,
+    "other_ms": 0.023249071091413498,
+    "prefill_ms": 71.37816632166505,
+    "prefill_cpu_ms": 47.4349999999788,
+    "build_ms": 0.0012093223631381989,
+    "decode_ms_reps": [
+     5.252,
+     5.359,
+     5.307,
+     5.306,
+     5.279
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0229",
+   "prompt_len": 467,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Maya\",\"text\":\"Heading\"}},{\"name\":\"end_workout\",\"arguments\":{}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     3115,
+     8122,
+     630,
+     8122,
+     1518,
+     301,
+     612,
+     327,
+     1518,
+     8122,
+     2030,
+     300,
+     8140,
+     404,
+     8096,
+     301,
+     1037,
+     300,
+     2493,
+     5544,
+     1968,
+     379,
+     300,
+     515,
+     8122,
+     3116,
+     301,
+     612,
+     3071,
+     11
+    ],
+    "forwards": 5,
+    "positions": 26,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      12
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 289.6767924539745,
+    "decode_ms_min": 283.523126039654,
+    "decode_cpu_ms": 236.93199999999592,
+    "forward_ms": 288.4172899648547,
+    "grammar_ms": 0.8387938141822815,
+    "expand_ms": 0.0,
+    "other_ms": 0.46695442870259285,
+    "prefill_ms": 124.18491672724485,
+    "prefill_cpu_ms": 91.11899999999196,
+    "build_ms": 6.038333754986525,
+    "decode_ms_reps": [
+     303.284,
+     318.475,
+     287.357,
+     289.677,
+     283.523
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 30.54181106243154
+     },
+     "t2/wall_p10": {
+      "ms": 17.057528674698798
+     },
+     "t4native/wall": {
+      "ms": 48.22910536692223
+     }
+    },
+    "chunks": [
+     3,
+     12,
+     6,
+     2,
+     3
+    ],
+    "forced": 30,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Maya\",\"text\":\"home\"}},{\"name\":\"end_workout\",\"arguments\":{}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     3115,
+     8122,
+     630,
+     8122,
+     1518,
+     301,
+     612,
+     327,
+     1518,
+     8122,
+     2030,
+     300,
+     8140,
+     404,
+     8096,
+     301,
+     1037,
+     300,
+     2525,
+     1968,
+     379,
+     300,
+     515,
+     8122,
+     3116,
+     301,
+     612,
+     3071,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 5.885541904717684,
+    "decode_ms_min": 5.6891669519245625,
+    "decode_cpu_ms": 5.378000000007432,
+    "forward_ms": 0.0,
+    "grammar_ms": 5.862124264240265,
+    "expand_ms": 0.0,
+    "other_ms": 0.02350006252527237,
+    "prefill_ms": 70.9115001372993,
+    "prefill_cpu_ms": 47.07500000000664,
+    "build_ms": 0.0014579854905605316,
+    "decode_ms_reps": [
+     5.689,
+     5.725,
+     6.01,
+     6.412,
+     5.886
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0234",
+   "prompt_len": 457,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"Leaving in five\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     3115,
+     8122,
+     630,
+     8122,
+     1518,
+     301,
+     612,
+     327,
+     1518,
+     8122,
+     2030,
+     300,
+     3653,
+     8099,
+     301,
+     1037,
+     300,
+     3653,
+     1899,
+     324,
+     4074,
+     847,
+     11
+    ],
+    "forwards": 6,
+    "positions": 24,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      12
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 338.6890827678144,
+    "decode_ms_min": 337.4960417859256,
+    "decode_cpu_ms": 279.59599999999796,
+    "forward_ms": 337.3439176939428,
+    "grammar_ms": 0.7790429517626762,
+    "expand_ms": 0.0,
+    "other_ms": 0.4946221597492695,
+    "prefill_ms": 124.57349989563227,
+    "prefill_cpu_ms": 91.53800000001411,
+    "build_ms": 1.2712497264146805,
+    "decode_ms_reps": [
+     348.958,
+     347.679,
+     338.689,
+     337.496,
+     337.652
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 29.75839827491785
+     },
+     "t2/wall_p10": {
+      "ms": 17.223167409638556
+     },
+     "t4native/wall": {
+      "ms": 49.83800894030668
+     }
+    },
+    "chunks": [
+     3,
+     12,
+     5,
+     2,
+     1,
+     1
+    ],
+    "forced": 22,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"Leaving\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     3115,
+     8122,
+     630,
+     8122,
+     1518,
+     301,
+     612,
+     327,
+     1518,
+     8122,
+     2030,
+     300,
+     3653,
+     8099,
+     301,
+     1037,
+     300,
+     3653,
+     1899,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 4.0735420770943165,
+    "decode_ms_min": 3.912209067493677,
+    "decode_cpu_ms": 3.5429999999792017,
+    "forward_ms": 0.0,
+    "grammar_ms": 4.052250180393457,
+    "expand_ms": 0.0,
+    "other_ms": 0.02129189670085907,
+    "prefill_ms": 71.00908271968365,
+    "prefill_cpu_ms": 47.36100000002352,
+    "build_ms": 0.0012498348951339722,
+    "decode_ms_reps": [
+     4.272,
+     4.38,
+     4.064,
+     3.912,
+     4.074
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0239",
+   "prompt_len": 458,
+   "car_copy_range": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 0.8921660482883453,
+    "decode_ms_min": 0.45220833271741867,
+    "decode_cpu_ms": 0.34300000001508124,
+    "forward_ms": 0.6772922351956367,
+    "grammar_ms": 0.10591791942715645,
+    "expand_ms": 0.0,
+    "other_ms": 0.08545815944671631,
+    "prefill_ms": 116.27004109323025,
+    "prefill_cpu_ms": 82.1730000000116,
+    "build_ms": 1.5552500262856483,
+    "decode_ms_reps": [
+     0.892,
+     0.85,
+     0.977,
+     0.452,
+     0.911
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0
+     },
+     "t4native/wall": {
+      "ms": 0
+     }
+    },
+    "chunks": [],
+    "forced": 4,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 3.8143331184983253,
+    "decode_ms_min": 3.6022081039845943,
+    "decode_cpu_ms": 3.323999999992111,
+    "forward_ms": 0.0,
+    "grammar_ms": 3.794582560658455,
+    "expand_ms": 0.0,
+    "other_ms": 0.019750557839870453,
+    "prefill_ms": 65.80737512558699,
+    "prefill_cpu_ms": 41.2550000000067,
+    "build_ms": 0.0013331882655620575,
+    "decode_ms_reps": [
+     3.814,
+     3.602,
+     4.15,
+     3.828,
+     3.789
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0243",
+   "prompt_len": 467,
+   "car_copy_range": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 0.8613341487944126,
+    "decode_ms_min": 0.8411658927798271,
+    "decode_cpu_ms": 0.34300000001508124,
+    "forward_ms": 0.6824582815170288,
+    "grammar_ms": 0.10700011625885963,
+    "expand_ms": 0.0,
+    "other_ms": 0.07924996316432953,
+    "prefill_ms": 117.12274886667728,
+    "prefill_cpu_ms": 82.1990000000028,
+    "build_ms": 8.265375159680843,
+    "decode_ms_reps": [
+     0.886,
+     0.861,
+     0.86,
+     0.841,
+     0.92
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0
+     },
+     "t4native/wall": {
+      "ms": 0
+     }
+    },
+    "chunks": [],
+    "forced": 4,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 5.96262514591217,
+    "decode_ms_min": 5.608791019767523,
+    "decode_cpu_ms": 5.429999999989832,
+    "forward_ms": 0.0,
+    "grammar_ms": 5.94079215079546,
+    "expand_ms": 0.0,
+    "other_ms": 0.019208993762731552,
+    "prefill_ms": 66.67079171165824,
+    "prefill_cpu_ms": 41.793000000012626,
+    "build_ms": 0.0012093223631381989,
+    "decode_ms_reps": [
+     5.978,
+     6.056,
+     5.891,
+     5.609,
+     5.963
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0248",
+   "prompt_len": 463,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Cactus Team\",\"text\":\"Happy birthday\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     3115,
+     8122,
+     630,
+     8122,
+     1518,
+     301,
+     612,
+     327,
+     1518,
+     8122,
+     2030,
+     300,
+     8136,
+     545,
+     349,
+     2903,
+     430,
+     301,
+     1037,
+     300,
+     8141,
+     869,
+     8113,
+     5375,
+     1107,
+     847,
+     11
+    ],
+    "forwards": 5,
+    "positions": 28,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      12
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 287.6398344524205,
+    "decode_ms_min": 285.5593329295516,
+    "decode_cpu_ms": 235.20299999998429,
+    "forward_ms": 286.44512547180057,
+    "grammar_ms": 0.7495786994695663,
+    "expand_ms": 0.0,
+    "other_ms": 0.3964104689657688,
+    "prefill_ms": 124.71387488767505,
+    "prefill_cpu_ms": 92.40599999998267,
+    "build_ms": 2.09349999204278,
+    "decode_ms_reps": [
+     300.956,
+     287.64,
+     285.559,
+     287.456,
+     288.624
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 32.77806106243155
+     },
+     "t2/wall_p10": {
+      "ms": 18.303438674698796
+     },
+     "t4native/wall": {
+      "ms": 50.706930366922236
+     }
+    },
+    "chunks": [
+     3,
+     12,
+     8,
+     3,
+     2
+    ],
+    "forced": 27,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"reply_to_notification\",\"arguments\":{\"notification_match\":\"Leo\",\"text\":\"Uncle Tariq with Happy birthday\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     3115,
+     8122,
+     630,
+     8122,
+     1518,
+     301,
+     612,
+     327,
+     1518,
+     8122,
+     2030,
+     300,
+     3653,
+     8099,
+     301,
+     1037,
+     300,
+     1816,
+     1658,
+     431,
+     1097,
+     8128,
+     471,
+     491,
+     869,
+     8113,
+     5375,
+     1107,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 4.5048329047858715,
+    "decode_ms_min": 4.226832650601864,
+    "decode_cpu_ms": 3.9690000000121017,
+    "forward_ms": 0.0,
+    "grammar_ms": 4.481917712837458,
+    "expand_ms": 0.0,
+    "other_ms": 0.02291519194841385,
+    "prefill_ms": 71.44004199653864,
+    "prefill_cpu_ms": 47.8870000000029,
+    "build_ms": 0.00162515789270401,
+    "decode_ms_reps": [
+     4.792,
+     4.952,
+     4.457,
+     4.227,
+     4.505
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0253",
+   "prompt_len": 609,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Tobias Engel\",\"email\":\"t dot engel@ongel.de\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1799,
+     8122,
+     1220,
+     301,
+     612,
+     327,
+     379,
+     300,
+     8126,
+     607,
+     7957,
+     1402,
+     2171,
+     301,
+     1459,
+     300,
+     8094,
+     299,
+     388,
+     366,
+     2171,
+     8186,
+     290,
+     2171,
+     8116,
+     358,
+     847,
+     11
+    ],
+    "forwards": 16,
+    "positions": 29,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 900.2386680804193,
+    "decode_ms_min": 893.1014155969024,
+    "decode_cpu_ms": 750.2439999999808,
+    "forward_ms": 898.3495393767953,
+    "grammar_ms": 1.5210811980068684,
+    "expand_ms": 0.0,
+    "other_ms": 0.38024550303816795,
+    "prefill_ms": 134.8645011894405,
+    "prefill_cpu_ms": 98.11000000001968,
+    "build_ms": 10.194499976933002,
+    "decode_ms_reps": [
+     907.004,
+     900.239,
+     907.893,
+     897.423,
+     893.101
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 42.98989539978094
+     },
+     "t2/wall_p10": {
+      "ms": 26.803999759036138
+     },
+     "t4native/wall": {
+      "ms": 93.89430717415117
+     }
+    },
+    "chunks": [
+     3,
+     8,
+     3,
+     2,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "forced": 17,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"beekeeper I met is Tobias Engel\",\"email\":\"engel\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1799,
+     8122,
+     1220,
+     301,
+     612,
+     327,
+     379,
+     300,
+     731,
+     8093,
+     460,
+     8093,
+     433,
+     417,
+     559,
+     359,
+     431,
+     607,
+     7957,
+     1402,
+     2171,
+     301,
+     1459,
+     300,
+     1137,
+     318,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 8.278875146061182,
+    "decode_ms_min": 8.075333200395107,
+    "decode_cpu_ms": 7.796000000013237,
+    "forward_ms": 0.0,
+    "grammar_ms": 8.257707580924034,
+    "expand_ms": 0.0,
+    "other_ms": 0.021167565137147903,
+    "prefill_ms": 78.51258385926485,
+    "prefill_cpu_ms": 50.283000000007405,
+    "build_ms": 0.0015837140381336212,
+    "decode_ms_reps": [
+     8.279,
+     8.075,
+     8.553,
+     8.733,
+     8.188
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0257",
+   "prompt_len": 597,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Farida Haidari\",\"phone\":\"93 70 555 0128\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1799,
+     8122,
+     1220,
+     301,
+     612,
+     327,
+     379,
+     300,
+     8153,
+     302,
+     7303,
+     491,
+     1531,
+     1097,
+     301,
+     1783,
+     300,
+     8162,
+     8154,
+     7131,
+     942,
+     3129,
+     8092,
+     954,
+     8134,
+     8160,
+     847,
+     11
+    ],
+    "forwards": 11,
+    "positions": 29,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 613.0977910943329,
+    "decode_ms_min": 604.8779161646962,
+    "decode_cpu_ms": 501.77200000001676,
+    "forward_ms": 611.3757095299661,
+    "grammar_ms": 1.3392064720392227,
+    "expand_ms": 0.0,
+    "other_ms": 0.4144106060266495,
+    "prefill_ms": 130.1516257226467,
+    "prefill_cpu_ms": 93.7020000000075,
+    "build_ms": 3.814083058387041,
+    "decode_ms_reps": [
+     627.719,
+     613.098,
+     604.878,
+     610.13,
+     614.161
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 37.696834337349394
+     },
+     "t2/wall_p10": {
+      "ms": 21.82172108433735
+     },
+     "t4native/wall": {
+      "ms": 74.7008268072289
+     }
+    },
+    "chunks": [
+     3,
+     8,
+     3,
+     3,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     4
+    ],
+    "forced": 22,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Farida Haidari\",\"phone\":\"0128\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1799,
+     8122,
+     1220,
+     301,
+     612,
+     327,
+     379,
+     300,
+     8153,
+     302,
+     7303,
+     491,
+     1531,
+     1097,
+     301,
+     1783,
+     300,
+     954,
+     8134,
+     8160,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 5.592125002294779,
+    "decode_ms_min": 5.300791934132576,
+    "decode_cpu_ms": 5.053000000003749,
+    "forward_ms": 0.0,
+    "grammar_ms": 5.563540849834681,
+    "expand_ms": 0.0,
+    "other_ms": 0.02462463453412056,
+    "prefill_ms": 75.84545807912946,
+    "prefill_cpu_ms": 47.83599999998955,
+    "build_ms": 0.001875218003988266,
+    "decode_ms_reps": [
+     5.552,
+     5.301,
+     5.719,
+     5.592,
+     5.992
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0262",
+   "prompt_len": 605,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Isolde Marchetti\",\"email\":\"isolde.marchetti@vinomail.it\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1799,
+     8122,
+     1220,
+     301,
+     612,
+     327,
+     379,
+     300,
+     1848,
+     368,
+     358,
+     3247,
+     562,
+     8094,
+     292,
+     301,
+     1459,
+     300,
+     320,
+     368,
+     358,
+     8116,
+     2913,
+     562,
+     8094,
+     292,
+     8186,
+     7134,
+     371,
+     689,
+     8116,
+     317,
+     847,
+     11
+    ],
+    "forwards": 20,
+    "positions": 35,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 1118.31995844841,
+    "decode_ms_min": 1106.256874743849,
+    "decode_cpu_ms": 931.5870000000359,
+    "forward_ms": 1116.1452517844737,
+    "grammar_ms": 1.7463406547904015,
+    "expand_ms": 0.0,
+    "other_ms": 0.45016128569841385,
+    "prefill_ms": 131.5631251782179,
+    "prefill_cpu_ms": 95.23300000000745,
+    "build_ms": 9.355999995023012,
+    "decode_ms_reps": [
+     1146.254,
+     1118.32,
+     1128.648,
+     1106.257,
+     1116.738
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 53.502244249726175
+     },
+     "t2/wall_p10": {
+      "ms": 33.79940469879517
+     },
+     "t4native/wall": {
+      "ms": 116.72077146768898
+     }
+    },
+    "chunks": [
+     3,
+     8,
+     3,
+     4,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "forced": 19,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"Isolde Marchetti\",\"email\":\"with the email isolde.marchetti@vinomail.it\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1799,
+     8122,
+     1220,
+     301,
+     612,
+     327,
+     379,
+     300,
+     1848,
+     368,
+     358,
+     3247,
+     562,
+     8094,
+     292,
+     301,
+     1459,
+     300,
+     4360,
+     309,
+     1141,
+     6995,
+     358,
+     8116,
+     2913,
+     562,
+     8094,
+     292,
+     8186,
+     7134,
+     371,
+     689,
+     8116,
+     317,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 7.855208124965429,
+    "decode_ms_min": 7.567333988845348,
+    "decode_cpu_ms": 7.331999999991012,
+    "forward_ms": 0.0,
+    "grammar_ms": 7.831667084246874,
+    "expand_ms": 0.0,
+    "other_ms": 0.02454221248626709,
+    "prefill_ms": 77.39724963903427,
+    "prefill_cpu_ms": 49.89499999999225,
+    "build_ms": 0.0012498348951339722,
+    "decode_ms_reps": [
+     8.041,
+     7.567,
+     8.128,
+     7.74,
+     7.855
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0267",
+   "prompt_len": 598,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":96,\"category\":\"entertainment\",\"merchant\":\"Puzzle Vault\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1429,
+     8122,
+     6510,
+     301,
+     612,
+     327,
+     1928,
+     288,
+     8162,
+     8159,
+     295,
+     2164,
+     300,
+     346,
+     6553,
+     301,
+     726,
+     5576,
+     300,
+     8143,
+     7816,
+     323,
+     701,
+     8096,
+     566,
+     847,
+     11
+    ],
+    "forwards": 11,
+    "positions": 28,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 635.5247083120048,
+    "decode_ms_min": 620.3757920302451,
+    "decode_cpu_ms": 524.2430000000127,
+    "forward_ms": 633.3548366092145,
+    "grammar_ms": 1.6153762117028236,
+    "expand_ms": 0.0,
+    "other_ms": 0.4132874310016632,
+    "prefill_ms": 131.35012472048402,
+    "prefill_cpu_ms": 94.86499999999864,
+    "build_ms": 6.340791936963797,
+    "decode_ms_reps": [
+     642.928,
+     635.525,
+     623.017,
+     636.03,
+     620.376
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 35.983709337349396
+     },
+     "t2/wall_p10": {
+      "ms": 20.544821084337354
+     },
+     "t4native/wall": {
+      "ms": 73.11848930722891
+     }
+    },
+    "chunks": [
+     3,
+     2,
+     5,
+     1,
+     1,
+     1,
+     3,
+     2,
+     4,
+     3,
+     3
+    ],
+    "forced": 21,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":96,\"category\":\"entertainment\",\"merchant\":\"Puzzle Vault\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1429,
+     8122,
+     6510,
+     301,
+     612,
+     327,
+     1928,
+     288,
+     8162,
+     8159,
+     295,
+     2164,
+     300,
+     346,
+     6553,
+     301,
+     726,
+     5576,
+     300,
+     8143,
+     7816,
+     323,
+     701,
+     8096,
+     566,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 7.215333171188831,
+    "decode_ms_min": 6.486541125923395,
+    "decode_cpu_ms": 6.7239999999912925,
+    "forward_ms": 0.0,
+    "grammar_ms": 7.184458896517754,
+    "expand_ms": 0.0,
+    "other_ms": 0.02529192715883255,
+    "prefill_ms": 76.17858424782753,
+    "prefill_cpu_ms": 48.043999999975995,
+    "build_ms": 0.0013336539268493652,
+    "decode_ms_reps": [
+     6.487,
+     7.539,
+     7.215,
+     7.149,
+     7.703
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0271",
+   "prompt_len": 597,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"that meal\",\"meal_type\":\"dinner\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1429,
+     8122,
+     3691,
+     301,
+     612,
+     327,
+     344,
+     300,
+     438,
+     303,
+     4701,
+     301,
+     3691,
+     8122,
+     350,
+     300,
+     5765,
+     847,
+     11
+    ],
+    "forwards": 7,
+    "positions": 20,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 403.4540830180049,
+    "decode_ms_min": 390.6833338551223,
+    "decode_cpu_ms": 333.52299999998536,
+    "forward_ms": 402.067085262388,
+    "grammar_ms": 0.8641714230179787,
+    "expand_ms": 0.0,
+    "other_ms": 0.3353729844093323,
+    "prefill_ms": 127.37841671332717,
+    "prefill_cpu_ms": 90.56000000001063,
+    "build_ms": 5.708083976060152,
+    "decode_ms_reps": [
+     408.34,
+     407.264,
+     394.793,
+     390.683,
+     403.454
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 25.39236048740416
+     },
+     "t2/wall_p10": {
+      "ms": 14.492601144578316
+     },
+     "t4native/wall": {
+      "ms": 49.264250013691125
+     }
+    },
+    "chunks": [
+     3,
+     2,
+     6,
+     2,
+     1,
+     5,
+     1
+    ],
+    "forced": 17,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"log_meal\",\"arguments\":{\"description\":\"ended up being mushroom stroganoff over rice\",\"meal_type\":\"dinner\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1429,
+     8122,
+     3691,
+     301,
+     612,
+     327,
+     344,
+     300,
+     2713,
+     770,
+     1490,
+     1626,
+     8104,
+     1065,
+     400,
+     322,
+     1323,
+     1422,
+     617,
+     755,
+     418,
+     301,
+     3691,
+     8122,
+     350,
+     300,
+     5765,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 6.534249987453222,
+    "decode_ms_min": 6.195167079567909,
+    "decode_cpu_ms": 5.9870000000046275,
+    "forward_ms": 0.0,
+    "grammar_ms": 6.51074992492795,
+    "expand_ms": 0.0,
+    "other_ms": 0.021208543330430984,
+    "prefill_ms": 74.85566707327962,
+    "prefill_cpu_ms": 47.116999999985865,
+    "build_ms": 0.0014170072972774506,
+    "decode_ms_reps": [
+     6.264,
+     6.88,
+     6.534,
+     6.195,
+     6.553
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0276",
+   "prompt_len": 593,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"log_weight\",\"arguments\":{\"weight_kg\":58.6}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1429,
+     8122,
+     6953,
+     301,
+     612,
+     327,
+     6953,
+     8122,
+     7206,
+     4841,
+     4167,
+     8159,
+     572,
+     11
+    ],
+    "forwards": 6,
+    "positions": 15,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 335.6942906975746,
+    "decode_ms_min": 333.33779219537973,
+    "decode_cpu_ms": 276.54400000000123,
+    "forward_ms": 334.3145423568785,
+    "grammar_ms": 1.0632509365677834,
+    "expand_ms": 0.0,
+    "other_ms": 0.28579728677868843,
+    "prefill_ms": 129.19216696172953,
+    "prefill_cpu_ms": 91.64400000000228,
+    "build_ms": 5.83299994468689,
+    "decode_ms_reps": [
+     350.136,
+     333.724,
+     333.338,
+     353.495,
+     335.694
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 20.13389827491785
+     },
+     "t2/wall_p10": {
+      "ms": 11.928112409638555
+     },
+     "t4native/wall": {
+      "ms": 40.01323394030668
+     }
+    },
+    "chunks": [
+     3,
+     2,
+     7,
+     1,
+     1,
+     1
+    ],
+    "forced": 13,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 5.861249752342701,
+    "decode_ms_min": 5.508166272193193,
+    "decode_cpu_ms": 5.293000000023085,
+    "forward_ms": 0.0,
+    "grammar_ms": 5.83937531337142,
+    "expand_ms": 0.0,
+    "other_ms": 0.02187443897128105,
+    "prefill_ms": 75.22316742688417,
+    "prefill_cpu_ms": 47.511999999983345,
+    "build_ms": 0.0012498348951339722,
+    "decode_ms_reps": [
+     5.861,
+     5.997,
+     5.789,
+     5.508,
+     5.955
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0281",
+   "prompt_len": 590,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":64,\"category\":\"transport\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1429,
+     8122,
+     6510,
+     301,
+     612,
+     327,
+     1928,
+     288,
+     8159,
+     8156,
+     295,
+     2164,
+     300,
+     6650,
+     847,
+     11
+    ],
+    "forwards": 8,
+    "positions": 17,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 448.7938326783478,
+    "decode_ms_min": 442.10304226726294,
+    "decode_cpu_ms": 370.08999999997627,
+    "forward_ms": 447.16624869033694,
+    "grammar_ms": 1.304879318922758,
+    "expand_ms": 0.0,
+    "other_ms": 0.3036237321794033,
+    "prefill_ms": 130.36333350464702,
+    "prefill_cpu_ms": 94.2900000000293,
+    "build_ms": 3.9492500945925713,
+    "decode_ms_reps": [
+     461.315,
+     450.195,
+     448.124,
+     442.103,
+     448.794
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 23.49082269989047
+     },
+     "t2/wall_p10": {
+      "ms": 14.035284879518073
+     },
+     "t4native/wall": {
+      "ms": 49.63424108707558
+     }
+    },
+    "chunks": [
+     3,
+     2,
+     5,
+     1,
+     1,
+     1,
+     3,
+     1
+    ],
+    "forced": 13,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 5.396667402237654,
+    "decode_ms_min": 5.376041866838932,
+    "decode_cpu_ms": 4.870000000011032,
+    "forward_ms": 0.0,
+    "grammar_ms": 5.373625084757805,
+    "expand_ms": 0.0,
+    "other_ms": 0.02304231747984886,
+    "prefill_ms": 75.06791595369577,
+    "prefill_cpu_ms": 47.76499999999828,
+    "build_ms": 0.001375097781419754,
+    "decode_ms_reps": [
+     5.534,
+     5.397,
+     5.406,
+     5.385,
+     5.376
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  },
+  {
+   "id": "heldout_fresh4_0285",
+   "prompt_len": 590,
+   "car_copy_range": {
+    "text": "<tool_call>[{\"name\":\"log_expense\",\"arguments\":{\"amount\":1,\"category\":\"groceries\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1429,
+     8122,
+     6510,
+     301,
+     612,
+     327,
+     1928,
+     3732,
+     295,
+     2164,
+     300,
+     1686,
+     1750,
+     674,
+     847,
+     11
+    ],
+    "forwards": 6,
+    "positions": 17,
+    "fwd_shapes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "rep_mismatch": false,
+    "decode_ms": 340.2997492812574,
+    "decode_ms_min": 337.0610410347581,
+    "decode_cpu_ms": 278.26000000001727,
+    "forward_ms": 339.20441614463925,
+    "grammar_ms": 0.8327513933181763,
+    "expand_ms": 0.0,
+    "other_ms": 0.32857945188879967,
+    "prefill_ms": 127.62704165652394,
+    "prefill_cpu_ms": 90.76499999997623,
+    "build_ms": 2.8500831685960293,
+    "decode_ms_reps": [
+     350.087,
+     337.061,
+     338.675,
+     340.3,
+     345.403
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 21.18014827491785
+     },
+     "t2/wall_p10": {
+      "ms": 11.866132409638556
+     },
+     "t4native/wall": {
+      "ms": 41.80420894030668
+     }
+    },
+    "chunks": [
+     3,
+     2,
+     5,
+     1,
+     3,
+     3
+    ],
+    "forced": 15,
+    "exact": false
+   },
+   "m4p_S1": {
+    "text": "<tool_call></tool_call>",
+    "response": [
+     10,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 5.104999989271164,
+    "decode_ms_min": 4.82933409512043,
+    "decode_cpu_ms": 4.577999999980875,
+    "forward_ms": 0.0,
+    "grammar_ms": 5.083915777504444,
+    "expand_ms": 0.0,
+    "other_ms": 0.021084211766719818,
+    "prefill_ms": 75.51254192367196,
+    "prefill_cpu_ms": 47.98100000002137,
+    "build_ms": 0.0013331882655620575,
+    "decode_ms_reps": [
+     5.105,
+     4.829,
+     5.188,
+     4.907,
+     5.273
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0290",
+   "prompt_len": 591,
+   "car_copy_range": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 0.5162488669157028,
+    "decode_ms_min": 0.41337450966238976,
+    "decode_cpu_ms": 0.32900000002200613,
+    "forward_ms": 0.25687506422400475,
+    "grammar_ms": 0.1089596189558506,
+    "expand_ms": 0.0,
+    "other_ms": 0.08483324199914932,
+    "prefill_ms": 120.13699999079108,
+    "prefill_cpu_ms": 81.80099999998447,
+    "build_ms": 3.0816253274679184,
+    "decode_ms_reps": [
+     0.899,
+     0.516,
+     0.413,
+     0.436,
+     0.813
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0
+     },
+     "t4native/wall": {
+      "ms": 0
+     }
+    },
+    "chunks": [],
+    "forced": 4,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[{\"name\":\"create_contact\",\"arguments\":{\"name\":\"my dentist\",\"email\":\"merge the two duplicate contacts for my dentist\"}}]</tool_call>",
+    "response": [
+     10,
+     507,
+     379,
+     300,
+     1799,
+     8122,
+     1220,
+     301,
+     612,
+     327,
+     379,
+     300,
+     3084,
+     299,
+     4636,
+     301,
+     1459,
+     300,
+     726,
+     376,
+     309,
+     1276,
+     1019,
+     505,
+     351,
+     408,
+     7779,
+     394,
+     856,
+     299,
+     4636,
+     847,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 5.179207772016525,
+    "decode_ms_min": 5.038166884332895,
+    "decode_cpu_ms": 4.6780000000126165,
+    "forward_ms": 0.0,
+    "grammar_ms": 5.1605841144919395,
+    "expand_ms": 0.0,
+    "other_ms": 0.019498635083436966,
+    "prefill_ms": 69.64308302849531,
+    "prefill_cpu_ms": 41.109000000005835,
+    "build_ms": 0.0013327226042747498,
+    "decode_ms_reps": [
+     5.209,
+     5.179,
+     5.472,
+     5.038,
+     5.155
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": false
+   }
+  },
+  {
+   "id": "heldout_fresh4_0295",
+   "prompt_len": 598,
+   "car_copy_range": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 0.9270403534173965,
+    "decode_ms_min": 0.45558344572782516,
+    "decode_cpu_ms": 0.36399999999048305,
+    "forward_ms": 0.6934171542525291,
+    "grammar_ms": 0.1098737120628357,
+    "expand_ms": 0.0,
+    "other_ms": 0.09054131805896759,
+    "prefill_ms": 121.80687487125397,
+    "prefill_cpu_ms": 83.31000000001154,
+    "build_ms": 9.355457965284586,
+    "decode_ms_reps": [
+     0.931,
+     0.462,
+     0.927,
+     0.99,
+     0.456
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0
+     },
+     "t4native/wall": {
+      "ms": 0
+     }
+    },
+    "chunks": [],
+    "forced": 4,
+    "exact": true
+   },
+   "m4p_S1": {
+    "text": "<tool_call>[]</tool_call>",
+    "response": [
+     10,
+     3331,
+     11
+    ],
+    "forwards": 0,
+    "positions": 0,
+    "fwd_shapes": [],
+    "rep_mismatch": false,
+    "decode_ms": 7.050540763884783,
+    "decode_ms_min": 7.001082878559828,
+    "decode_cpu_ms": 6.546000000014374,
+    "forward_ms": 0.0,
+    "grammar_ms": 7.0326258428394794,
+    "expand_ms": 0.0,
+    "other_ms": 0.020834151655435562,
+    "prefill_ms": 70.6687499769032,
+    "prefill_cpu_ms": 41.81299999999055,
+    "build_ms": 0.0012079253792762756,
+    "decode_ms_reps": [
+     7.039,
+     7.001,
+     7.09,
+     7.051,
+     7.299
+    ],
+    "engine": {
+     "t1b/cpu": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t2/wall_p10": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     },
+     "t4native/wall": {
+      "ms": 0,
+      "ms_fl20": 0,
+      "ms_fl8": 0
+     }
+    },
+    "L_b": 0,
+    "L_fill": 0,
+    "dec_forwards": 0,
+    "dec_positions": 0,
+    "exact": true
+   }
+  }
+ ]
+}
